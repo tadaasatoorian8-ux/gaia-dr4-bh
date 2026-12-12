@@ -1,0 +1,12 @@
+device=cpu coarse dtype=torch.float32 targets=91 done=0 todo=91 grid=112000 cpu_workers=7
+batch 0: 10 stars, 17.5s (1.75 s/star)
+batch 1: 10 stars, 15.7s (1.57 s/star)
+batch 2: 10 stars, 17.1s (1.71 s/star)
+batch 3: 10 stars, 17.7s (1.77 s/star)
+batch 4: 10 stars, 14.5s (1.45 s/star)
+batch 5: 10 stars, 19.6s (1.96 s/star)
+batch 6: 10 stars, 16.2s (1.62 s/star)
+batch 7: 10 stars, 17.0s (1.70 s/star)
+batch 8: 10 stars, 16.7s (1.67 s/star)
+batch 9: 1 stars, 4.0s (4.00 s/star)
+finished: 91 fitted in 156.3s

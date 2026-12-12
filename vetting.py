@@ -57,23 +57,34 @@ def stage1(D, C):
     D["plx_shift_sigma"] = (D.plx_fit - ref).abs() / sig; D["plx_shift_frac"] = (D.plx_fit - ref).abs() / ref
     D["v_parallax"] = ok & ((D.plx_shift_sigma > 5) | (D.plx_shift_frac > 0.30))
     # aliases
-    sp = pd.DataFrame({k: (np.abs(D.P - v) / v < 0.007) for k, v in SPECIAL_P.items()}); D["alias_special"] = sp.any(axis=1)
+    # special periods: match within the frequency resolution of the data, |1/P - 1/P_s| < 0.5 / t_span (~+-10% at 1 yr, +-5% at 0.5 yr, +-1.7% at 63 d for a 5-yr span)
+    fres = 0.5 / D.t_span.clip(lower=30)
+    sp = pd.DataFrame({k: (np.abs(1 / D.P - 1 / v) < fres) for k, v in SPECIAL_P.items()}); D["alias_special_any"] = sp.any(axis=1)
+    D["alias_special_1yr"] = sp["1yr"]
+    # scanning-law aliases are astrometry-only; an independent RV orbit with K consistent with K_pred(a0, P) (>=3 sigma, omega within 45 deg mod 180)
+    # rescues a non-1-yr special-period match (1 yr is exactly degenerate with parallax, so it is never rescued; the parallax veto still applies)
+    rv_conf = (D.n_rv.fillna(0) >= 8) & (D.K_obs / D.K_obs_err.replace(0, np.nan) >= 3) & D.K_obs.notna() & ((D.K_obs / gf.k_pred(D.a0, D.plx_fit, D.P, D.e, D.inc)).between(0.6, 1.6)) & (D.omega_diff180 < 45)
+    D["alias_rv_rescued"] = D.alias_special_any & ~D.alias_special_1yr & rv_conf
+    D["alias_special"] = D.alias_special_any & ~D.alias_rv_rescued
     D["alias_beat"] = [ok_ and any(alias_related(P, Pa) and da < 16 for Pa, da in ((p1, d1), (p2, d2))) for ok_, P, p1, d1, p2, d2 in
                        zip(ok, D.P, D.P_alt1, D.dchi2_alt1, D.P_alt2, D.dchi2_alt2)]
     D["v_alias"] = ok & (D.alias_special | D.alias_beat)
     D["multimodal"] = ok & ~D.is_unclosed & (D.dchi2_alt1 < 9) & ~D.v_alias       # competing non-alias period (closed orbits only)
     D["v_scanangle"] = ok & (D.P < 365.25) & (D.astro_scanangle_ampl35_over_error >= 5)
-    D["v_eclipsing"] = D.c_eb.astype(bool); D["v_lpv"] = D.c_lpv.astype(bool); D["v_optpair"] = D.c_optpair.astype(bool)
+    D["v_eclipsing"] = D.c_eb.fillna(False).astype(bool); D["v_lpv"] = D.c_lpv.fillna(False).astype(bool); D["v_optpair"] = D.c_optpair.fillna(False).astype(bool)
     th = crowd_thresholds(G, C)
     D["crowd_n"] = (D.ipd_gof_harmonic_amplitude > th["hg_p99"]).astype(int) + (D.ipd_frac_multi_peak > th["mp_p99"]) + (D.ipd_frac_odd_win > np.maximum(th["ow_p99"], 1))
     D["v_crowding"] = D.crowd_n >= 1
     D["v_edge"] = ok & ((D.edge_P == 1) | (D.edge_e == 1))
+    # spike / outlier-driven fits: significance left after removing the 3 most influential transits (e >= 0.95 pile-up diagnosis, pilot/e_pileup_diagnosis.md)
+    D["dBIC_wo_top3"] = (D.gain_total - D.gain_top3) / D.s2_astro.fillna(1) - 7 * np.log(D.n_fov.clip(lower=1))
+    D["v_spike"] = ok & ~(D.dBIC_wo_top3 > 10)
     # masses (bias-corrected parallax; FLAME -> GSP-Phot -> main-sequence M_G)
     D["plx_corr"] = D.plx_fit - D.tentative_parallax_bias.fillna(0)
     D["M_G0"] = D.phot_g_mean_mag + 5 * np.log10(D.plx_corr.clip(lower=1e-3) / 100) - D.ag_gspphot.fillna(0)
     D["M1"] = D.mass_flame.where(D.mass_flame.notna(), D.mass_gspphot); D["M1_src"] = np.where(D.mass_flame.notna(), "flame", np.where(D.mass_gspphot.notna(), "gspphot", "MS_MG"))
     miss = D.M1.isna(); D.loc[miss, "M1"] = mass_of_mg(D.M_G0[miss])
-    D["evolved"] = D.evolved.astype(bool) if "evolved" in D else False
+    D["evolved"] = D.evolved.fillna(False).astype(bool) if "evolved" in D else False
     D["stream"] = np.where(D.evolved, "giant", "ms")
     D["jitter_note"] = D.evolved & (D.P < 75)         # convective photocentre jitter ~6% R* matters for P < 75 d (giants)
     P_yr = D.P / 365.25
@@ -90,8 +101,8 @@ def stage1(D, C):
     D["v_rv"] = ok & D.rv_usable & ((D.K_ratio < 0.6) | (D.K_ratio > 1.6)) & ((D.K_obs - D.K_pred).abs() > 3 * D.K_obs_err)
     return D
 
-PRE = ["v_fit", "v_parallax", "v_alias", "v_scanangle", "v_eclipsing", "v_lpv", "v_crowding", "v_edge"]   # c_optpair / c_cc / c_nlspectro / c_bhcat are flags only
-PHYS = ["v_signif", "v_triple", "v_rv"]
+PRE = ["v_fit", "v_parallax", "v_alias", "v_scanangle", "v_eclipsing", "v_lpv", "v_crowding", "v_edge", "v_spike"]   # c_optpair / c_cc / c_nlspectro / c_bhcat are flags only
+PHYS = ["v_signif", "v_triple", "v_rv", "v_ess"]
 
 def orbit_signal(a, th):
     P, e, Tp = th; o = gf.chi2_batch(a, None, [th], False); p = o["pa"][0]
@@ -99,12 +110,24 @@ def orbit_signal(a, th):
     X = np.cos(E) - e; Y = np.sqrt(1 - e * e) * np.sin(E)
     return np.c_[X * a["s"], Y * a["s"], X * a["c"], Y * a["c"]] @ p[5:9]
 
-def bootstrap(a, r, P, unclosed, n_boot, dev, dt, rng):
-    grid, nP = gf.make_grid(max(P / 3, 5), P * 3, 300)
-    A, R = gf.pack([a] * n_boot, [r] * n_boot, dev, dt); n = len(a["t"])
+BOOT_MAX_BYTES = 1.5e9          # budget for one bootstrap chunk; copies=3.7 is calibrated on BH1 (n=64: 11.1 MB per resample measured) so process peak RSS ~ 0.3 GB + chunk <= ~2 GB
+
+def boot_chunk_size(n_obs, dt, chunk_rows=4, per=112, n_cols=13, copies=3.7):
+    """Resamples per chunk so that chunk_rows*per*n_obs*n_cols*itemsize*copies*chunk <= BOOT_MAX_BYTES (D, DW and the einsum temporaries)."""
+    item = torch.finfo(dt).bits // 8
+    return max(1, int(BOOT_MAX_BYTES // (chunk_rows * per * max(n_obs, 1) * n_cols * item * copies)))
+
+def bootstrap(a, r, P, unclosed, n_boot, dev, dt, rng, chunk=0):
+    """Resample FOV transits (multiplicity weights) n_boot times; fraction whose best period stays within tol of P.
+    ALL resampling draws are made up front from rng, then the scans run in chunks, so the draws (and boot_frac) do not depend on chunk size."""
+    grid, nP = gf.make_grid(max(P / 3, 5), P * 3, 300); n = len(a["t"])
     mult = np.stack([np.bincount(rng.integers(0, n, n), minlength=n) for _ in range(n_boot)])
-    m = torch.zeros_like(A["W"]); m[:, :n] = torch.tensor(mult, dtype=dt, device=dev)
-    Pb = gf.scan(A, R, grid, nP, chunk_rows=4, mult=m)["best_theta"][:, 0]; tol = 0.4 if unclosed else 0.1
+    chunk = chunk or boot_chunk_size(n, dt); Pb = []
+    for c0 in range(0, n_boot, chunk):
+        mc = mult[c0:c0 + chunk]; A, R = gf.pack([a] * len(mc), [r] * len(mc), dev, dt)
+        m = torch.zeros_like(A["W"]); m[:, :n] = torch.tensor(mc, dtype=dt, device=dev)
+        Pb.append(gf.scan(A, R, grid, nP, chunk_rows=4, mult=m)["best_theta"][:, 0]); del A, R, m
+    Pb = np.concatenate(Pb); tol = 0.4 if unclosed else 0.1
     return float(np.mean(np.abs(np.log(Pb / P)) < tol)), np.percentile(Pb, [16, 50, 84])
 
 def plot(a, r, row, th, out):
@@ -121,35 +144,43 @@ def plot(a, r, row, th, out):
         ax[1].set_xlabel("orbital phase"); ax[1].set_ylabel("RV [km/s]"); ax[1].set_title(f"K_obs/K_pred = {row.K_ratio:.2f}", fontsize=9)
     fig.tight_layout(); fig.savefig(out, dpi=100); plt.close(fig)
 
-def vet(D, AST, RV, C, dev="cpu", n_boot=1000, max_post=200, max_boot=50, outdir=None, flags=None, bootstrap_on=True):
+def vet(D, AST, RV, C, dev="cpu", n_boot=1000, max_post=0, ess_min=200, max_boot=50, outdir=None, flags=None, bootstrap_on=True, boot_chunk=0):
     D = stage1(D.copy(), C)
     D["pre_ok"] = ~D[PRE].fillna(False).any(axis=1)
-    for c in ("a0_p05", "a0_p50", "a0_p95", "fM_p05", "fM_p50", "fM_p95", "M2_p05", "M2_p50", "M2_p95", "M2_min", "AMRF_p05", "post_ess", "a0_signif_post", "plx_p50"): D[c] = np.nan
+    for c in ("a0_p05", "a0_p50", "a0_p95", "fM_p05", "fM_p50", "fM_p95", "M2_p05", "M2_p50", "M2_p95", "M2_min", "AMRF_p05", "post_ess", "post_ess_last", "post_rounds", "M2_nonfinite_frac", "M2_gt1000_frac", "a0_signif_post", "plx_p50"): D[c] = np.nan
     D["posterior_done"] = False
-    sl = D[D.pre_ok & (D.a0_signif > 3)].sort_values("dBIC_vs_accel", ascending=False).head(max_post)
+    sl = D[D.pre_ok & (D.a0_signif > 3)].sort_values("dBIC_vs_accel", ascending=False)
+    if max_post and max_post > 0: sl = sl.head(max_post)         # --max-post 0 (default) = every stage-1 survivor
     for idx, row in sl.iterrows():
         a = gf.prewhiten(gf.bin_astro(AST[row.source_id], None if flags is None else flags.get(row.source_id))); r = gf.clean_rv(RV.get(row.source_id))
-        po = gf.posterior(a, r, (row.P, row.e, row.Tp), unclosed=bool(row.is_unclosed), plx_bias=float(row.tentative_parallax_bias if np.isfinite(row.tentative_parallax_bias) else 0), M1=row.M1, seed=int(row.source_id) % 2**31)
+        try:
+            po = gf.posterior(a, r, (row.P, row.e, row.Tp), unclosed=bool(row.is_unclosed), plx_bias=float(row.tentative_parallax_bias if np.isfinite(row.tentative_parallax_bias) else 0), M1=row.M1, seed=int(row.source_id) % 2**31, ess_min=ess_min)
+        except Exception as ex:                      # a failed posterior is recorded, never silently dropped
+            D.loc[idx, "post_error"] = str(ex)[:80]; continue
         for k in ("a0_p05", "a0_p50", "a0_p95", "fM_p05", "fM_p50", "fM_p95", "M2_p05", "M2_p50", "M2_p95", "M2_min", "plx_p50"): D.loc[idx, k] = po.get(k, np.nan)
-        D.loc[idx, "post_ess"] = po["ess"]; D.loc[idx, "a0_signif_post"] = po["a0_p50"] / max((po["a0_p84"] - po["a0_p16"]) / 2, 1e-9)
+        D.loc[idx, "post_ess"] = po["ess"]; D.loc[idx, "post_ess_last"] = po["ess_last"]; D.loc[idx, "post_rounds"] = po["rounds"]; D.loc[idx, "M2_nonfinite_frac"] = po.get("M2_nonfinite_frac", np.nan); D.loc[idx, "M2_gt1000_frac"] = po.get("M2_gt1000_frac", np.nan); D.loc[idx, "a0_signif_post"] = po["a0_p50"] / max((po["a0_p84"] - po["a0_p16"]) / 2, 1e-9)
         amrf = (po["_a0"] / po["_plx"].clip(min=1e-3)) * (po["_P"] / 365.25) ** (-2 / 3) * row.M1 ** (-1 / 3); D.loc[idx, "AMRF_p05"] = np.percentile(amrf, 5)
         D.loc[idx, "posterior_done"] = True
     pd_ = D.posterior_done
     # posterior-based replacements of the physical vetoes
     D.loc[pd_, "v_signif"] = ~((D.a0_signif_post > 5) & (D.dBIC_vs_single > 10) & (D.dBIC_vs_accel > 10))[pd_]
     D.loc[pd_, "v_triple"] = (~D.evolved & ~(D.AMRF_p05 > D.A_triple))[pd_]
+    D["v_ess"] = (pd_ & ~(D.post_ess >= ess_min)).astype(bool)          # posterior ESS gate: percentiles from < ess_min effective draws are not trusted
     D["n_vetoes"] = D[PRE + PHYS].fillna(False).astype(int).sum(axis=1)
     D["survivor"] = D.status.eq("ok") & D.pre_ok & D.posterior_done & ~D[PHYS].fillna(False).any(axis=1)
-    D["in_window"] = D.M2_p50.between(2.0, 7.0); D["in_gap"] = D.M2_p50.between(2.3, 6.4)
+    # closed orbits: point-estimate window on M2_p50. Unclosed orbits (P > span): M2_p50 is prior-driven, so only the LOWER bound counts
+    D["in_window"] = ~D.is_unclosed & D.M2_p50.between(2.0, 7.0); D["in_gap"] = ~D.is_unclosed & D.M2_p50.between(2.3, 6.4)
+    D["lb_window"] = D.is_unclosed & (D.M2_min >= 2.0); D["lb_gap"] = D.is_unclosed & (D.M2_min >= 2.3)
+    D["cand_kind"] = np.where(D.is_unclosed, "lower_bound", "point")
     D["boot_frac"] = np.nan
     if bootstrap_on and outdir:
         os.makedirs(f"{outdir}/plots", exist_ok=True); dt = torch.float64 if dev == "cpu" else torch.float32; rng = np.random.default_rng(3)
         for idx, row in D[D.survivor].sort_values("M2_p50", ascending=False).head(max_boot).iterrows():
             a = gf.prewhiten(gf.bin_astro(AST[row.source_id], None if flags is None else flags.get(row.source_id))); r = gf.clean_rv(RV.get(row.source_id))
-            D.loc[idx, "boot_frac"], _ = bootstrap(a, r, row.P, bool(row.is_unclosed), n_boot, dev, dt, rng)
+            D.loc[idx, "boot_frac"], _ = bootstrap(a, r, row.P, bool(row.is_unclosed), n_boot, dev, dt, rng, boot_chunk)
             plot(a, r, D.loc[idx], (row.P, row.e, row.Tp), f"{outdir}/plots/{int(row.source_id)}.png")
     D["boot_ok"] = D.boot_frac >= 0.8
-    D["candidate"] = D.survivor & D.boot_ok & D.in_window & (D.M2_min >= 1.4)       # M2_min above the max NS mass
+    D["candidate"] = D.survivor & D.boot_ok & (D.M2_gt1000_frac.fillna(0) < 0.05) & ((D.in_window & (D.M2_min >= 1.4)) | D.lb_window)     # closed: M2_p50 in [2,7] and M2_min above max NS mass; unclosed: M2_min >= 2 M_sun
     return D
 
 def funnel(D):
@@ -157,17 +188,19 @@ def funnel(D):
     for v in PRE + PHYS: lines.append(f"{v:18s}{int(D[v].fillna(False).sum())}")
     for v in ("is_unclosed", "multimodal", "evolved", "jitter_note", "needs_ground_rv"): lines.append(f"[flag] {v:11s}{int(D[v].fillna(False).sum())}")
     lines.append(f"total {len(D)}  fitted {int(D.status.eq('ok').sum())}  pass stage-1 {int(D.pre_ok.sum())}  posterior {int(D.posterior_done.sum())}  "
-                 f"survivors {int(D.survivor.sum())}  bootstrap-stable {int(D.boot_ok.sum())}  M2 in [2,7] {int((D.survivor & D.in_window).sum())}  candidates {int(D.candidate.sum())}")
+                 f"survivors {int(D.survivor.sum())}  bootstrap-stable {int(D.boot_ok.sum())}  closed M2 in [2,7] {int((D.survivor & D.in_window).sum())}  unclosed M2_min>=2 {int((D.survivor & D.lb_window).sum())}  candidates {int(D.candidate.sum())}")
     return "\n".join(lines)
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--data", default="data"); ap.add_argument("--n-boot", type=int, default=1000)
-    ap.add_argument("--device"); ap.add_argument("--max-post", type=int, default=200); ap.add_argument("--max-boot", type=int, default=50); ap.add_argument("--cal")
+    ap.add_argument("--device"); ap.add_argument("--max-post", type=int, default=0, help="0 = all stage-1 survivors"); ap.add_argument("--ess-min", type=float, default=200); ap.add_argument("--boot-chunk", type=int, default=0, help="bootstrap resamples per chunk (0 = auto, <=1.5 GB)"); ap.add_argument("--max-boot", type=int, default=50); ap.add_argument("--cal")
     o = ap.parse_args(); dev = gf.pick_device(o.device)
     from run_hunt import load_epochs
-    AST, RVS = load_epochs(o.data)
     D = pd.read_csv(f"{o.data}/results.csv").merge(pd.read_csv(f"{o.data}/targets.csv"), on="source_id", how="left")
-    D = vet(D, AST, RVS, load_cal(o.cal), dev, o.n_boot, o.max_post, o.max_boot, o.data)
+    C = load_cal(o.cal); S1 = stage1(D.copy(), C)                    # only the stage-1 survivors need their epoch files (never load the whole slice)
+    need = S1[~S1[PRE].fillna(False).any(axis=1) & (S1.a0_signif > 3)].source_id
+    AST, RVS = load_epochs(o.data, ids=need if o.max_post == 0 else need.head(o.max_post))
+    D = vet(D, AST, RVS, load_cal(o.cal), dev, o.n_boot, o.max_post, o.ess_min, o.max_boot, o.data, boot_chunk=o.boot_chunk)
     D.to_csv(f"{o.data}/vetted.csv", index=False); D[D.candidate].to_csv(f"{o.data}/candidates.csv", index=False)
     txt = funnel(D); print(txt); open(f"{o.data}/funnel.txt", "w").write(txt + "\n")
 

@@ -1,0 +1,71 @@
+
+=== Gaia BH1  survivor=True  vetoes=[]  flags: unclosed=False multimodal=False evolved=False optpair=True
+  fit: P=185.5 (cat 185.4) e=0.530 (cat 0.432) chi2=85.0 n_fov=64  omega=18.6 omega_RV=6.1 diff180=12.5
+  a0 lin 2.753+-0.032; posterior p05/p50/p95 = 2.629/2.774/2.960  cat a0: nss 2.696  bh 2.651
+  fM post 7.52/8.88/10.82  cat fM_astro 7.66 [7.41,7.91] ; M2 post 9.20/10.62/12.62 (M1=1.00) ; cat M2 from fM_astro 9.28, cat published M2 8.69
+  plx fit 2.050+-0.012 vs ref (0.2 sigma, 0%) ; AMRF 2.056/p05 1.959 vs A_triple 0.564 ; K_obs/K_pred 0.92 ; boot 1.0
+
+=== Gaia BH3  survivor=True  vetoes=[]  flags: unclosed=True multimodal=False evolved=True optpair=False
+  fit: P=4147.7 (cat 4399.6) e=0.726 (cat 0.739) chi2=134.1 n_fov=63  omega=78.1 omega_RV=78.1 diff180=0.1
+  a0 lin 26.931+-0.027; posterior p05/p50/p95 = 26.272/27.065/27.924  cat a0: nss 26.885  bh 28.153
+  fM post 29.35/30.40/31.44  cat fM_astro 30.04 [29.73,31.31] ; M2 post 30.97/32.02/33.12 (M1=0.85) ; cat M2 from fM_astro 31.59, cat published M2 31.11
+  plx fit 1.664+-0.010 vs ref (0.1 sigma, 0%) ; AMRF 3.292/p05 3.257 vs A_triple 0.543 ; K_obs/K_pred 1.01 ; boot 0.995
+
+=== BHOI-123  survivor=False  vetoes=['v_parallax', 'v_alias', 'v_triple']  flags: unclosed=False multimodal=False evolved=False optpair=False
+  fit: P=369.6 (cat 125.1) e=0.475 (cat 0.712) chi2=53.4 n_fov=50  omega=87.2 omega_RV=91.2 diff180=3.9
+  a0 lin 1.350+-0.049; posterior p05/p50/p95 = nan/nan/nan  cat a0: nss 1.314  bh 1.314
+  fM post nan/nan/nan  cat fM_astro 2.56 [2.05,3.16] ; M2 post nan/nan/nan (M1=1.35) ; cat M2 from fM_astro 4.48, cat published M2 4.46
+  plx fit 3.175+-0.051 vs ref (18.9 sigma, 66%) ; AMRF 0.376/p05 nan vs A_triple 0.552 ; K_obs/K_pred 1.08 ; boot nan
+
+=== highRUWE  survivor=False  vetoes=['v_crowding', 'v_edge', 'v_spike', 'v_signif', 'v_rv']  flags: unclosed=False multimodal=False evolved=False optpair=False
+  fit: P=20.9 (cat nan) e=0.970 (cat nan) chi2=45116.1 n_fov=69  omega=281.7 omega_RV=5.6 diff180=83.9
+  a0 lin 2.462+-0.943; posterior p05/p50/p95 = nan/nan/nan  cat a0: nss nan  bh nan
+  fM post nan/nan/nan  cat fM_astro nan [nan,nan] ; M2 post nan/nan/nan (M1=1.06) ; cat M2 from fM_astro 0.01, cat published M2 nan
+  plx fit 2.858+-0.204 vs ref (0.1 sigma, 1%) ; AMRF 5.574/p05 nan vs A_triple 0.560 ; K_obs/K_pred 0.01 ; boot nan
+
+=== posterior ESS gate (ess_min=200), seeds 0 and 7 (pooled ESS of last 3 rounds) ===
+{'star': 'Gaia BH1', 'seed': 0, 'ess': 12470.3, 'ess_last_round': 4205.8, 'rounds': 5, 'ess_ok': True, 'P_p05': 185.281, 'P_p50': 185.482, 'P_p95': 185.681, 'a0_p05': 2.627, 'a0_p50': 2.767, 'a0_p95': 2.97, 'M2_p05': 9.203, 'M2_p50': 10.56, 'M2_p95': 12.747, 'cat_P_nss': np.float64(185.334), 'cat_P_bh': np.float64(185.425), 'cat_a0_nss': np.float64(2.696), 'cat_a0_bh': np.float64(2.651), 'cat_M2_published': np.float64(8.687), 'M2_nonfinite': 0.0, 'M2_gt1000': 0.0, 'P_brackets_nss': np.True_, 'P_brackets_bh': np.True_, 'a0_brackets_nss': np.True_, 'a0_brackets_bh': np.True_, 'M2_brackets_published': np.False_}
+{'star': 'Gaia BH1', 'seed': 7, 'ess': 12175.3, 'ess_last_round': 3973.5, 'rounds': 5, 'ess_ok': True, 'P_p05': 185.276, 'P_p50': 185.483, 'P_p95': 185.687, 'a0_p05': 2.628, 'a0_p50': 2.772, 'a0_p95': 2.966, 'M2_p05': 9.186, 'M2_p50': 10.601, 'M2_p95': 12.708, 'cat_P_nss': np.float64(185.334), 'cat_P_bh': np.float64(185.425), 'cat_a0_nss': np.float64(2.696), 'cat_a0_bh': np.float64(2.651), 'cat_M2_published': np.float64(8.687), 'M2_nonfinite': 0.0, 'M2_gt1000': 0.0, 'P_brackets_nss': np.True_, 'P_brackets_bh': np.True_, 'a0_brackets_nss': np.True_, 'a0_brackets_bh': np.True_, 'M2_brackets_published': np.False_}
+{'star': 'Gaia BH3', 'seed': 0, 'ess': 979.8, 'ess_last_round': 335.9, 'rounds': 5, 'ess_ok': True, 'P_p05': 4009.146, 'P_p50': 4166.978, 'P_p95': 4331.88, 'a0_p05': 26.219, 'a0_p50': 27.031, 'a0_p95': 27.865, 'M2_p05': 30.943, 'M2_p50': 31.977, 'M2_p95': 33.073, 'cat_P_nss': np.float64(4142.853), 'cat_P_bh': np.float64(4399.627), 'cat_a0_nss': np.float64(26.885), 'cat_a0_bh': np.float64(28.153), 'cat_M2_published': np.float64(31.107), 'M2_nonfinite': 0.0, 'M2_gt1000': 0.0, 'P_brackets_nss': np.True_, 'P_brackets_bh': np.False_, 'a0_brackets_nss': np.True_, 'a0_brackets_bh': np.False_, 'M2_brackets_published': np.True_}
+{'star': 'Gaia BH3', 'seed': 7, 'ess': 291.7, 'ess_last_round': 247.8, 'rounds': 8, 'ess_ok': True, 'P_p05': 4006.194, 'P_p50': 4183.674, 'P_p95': 4348.686, 'a0_p05': 26.198, 'a0_p50': 27.115, 'a0_p95': 27.953, 'M2_p05': 30.962, 'M2_p50': 32.03, 'M2_p95': 33.144, 'cat_P_nss': np.float64(4142.853), 'cat_P_bh': np.float64(4399.627), 'cat_a0_nss': np.float64(26.885), 'cat_a0_bh': np.float64(28.153), 'cat_M2_published': np.float64(31.107), 'M2_nonfinite': 0.0, 'M2_gt1000': 0.0, 'P_brackets_nss': np.True_, 'P_brackets_bh': np.False_, 'a0_brackets_nss': np.True_, 'a0_brackets_bh': np.False_, 'M2_brackets_published': np.True_}
+
+=== alias check ===
+  Gaia BH1     P=   185.5 t_span=  1814 alias_special_any=True 1yr=False rv_rescued=True v_alias=False v_parallax=False v_spike=False v_ess=False post_ess=12254.324362635398
+  Gaia BH3     P=  4147.7 t_span=  1861 alias_special_any=False 1yr=False rv_rescued=False v_alias=False v_parallax=False v_spike=False v_ess=False post_ess=998.5176712255513
+  BHOI-123     P=   369.6 t_span=  1868 alias_special_any=True 1yr=True rv_rescued=False v_alias=True v_parallax=True v_spike=False v_ess=False post_ess=nan
+  highRUWE     P=    20.9 t_span=  1868 alias_special_any=False 1yr=False rv_rescued=False v_alias=False v_parallax=False v_spike=True v_ess=False post_ess=nan
+
+=== mixed RV / no-RV float32 smoke test ===
+              non-finite = 0
+  Jacobi scaling d               non-finite = 0
+  scaled Ns                      non-finite = 0
+  scaled rhs                     non-finite = 0
+  Cholesky L (cholesky_ex)       non-finite = 0
+  zero-diagonal columns mapped to scale 1.0: True | no-RV stars: cholesky_ex info == 0 everywhere: True
+  quad                           non-finite = 0
+  solution x                     non-finite = 0
+  covariance                     non-finite = 0
+  scan chi2 pgram (use_rv=False) non-finite = 0
+  best_chi2                      non-finite = 0
+  scan chi2 pgram (use_rv=True)  non-finite = 0
+  best_chi2                      non-finite = 0
+  parity vs CPU float64 reference: max |pgram - ref| = 10.1 (tol 29.6); best P device [295.9 303.4 303.4 303.4] ref [295.9 303.4 303.4 303.4]
+== device=cpu dtype=float64
+  RV weight sum per star (0 = no RV): [12.0, 0.0, 12.0, 0.0]
+  ATA (RV block)                 non-finite = 0
+  Jacobi scaling d               non-finite = 0
+  scaled Ns                      non-finite = 0
+  scaled rhs                     non-finite = 0
+  Cholesky L (cholesky_ex)       non-finite = 0
+  zero-diagonal columns mapped to scale 1.0: True | no-RV stars: cholesky_ex info == 0 everywhere: True
+  quad                           non-finite = 0
+  solution x                     non-finite = 0
+  covariance                     non-finite = 0
+  scan chi2 pgram (use_rv=False) non-finite = 0
+  best_chi2                      non-finite = 0
+  scan chi2 pgram (use_rv=True)  non-finite = 0
+  best_chi2                      non-finite = 0
+  parity vs CPU float64 reference: max |pgram - ref| = 0 (tol 1.48e-05); best P device [295.9 303.4 303.4 303.4] ref [295.9 303.4 303.4 303.4]
+RESULT: PASS (0 NaN/Inf in ATA, scaling, Cholesky, chi2; float32+float64; parity ok)
+
+exit 0

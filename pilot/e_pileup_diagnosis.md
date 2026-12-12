@@ -1,0 +1,23 @@
+# Why 37 pilot fits pile up at e >= 0.95 (the 0.97 cap)
+
+Data: pilot/e_pileup_table.csv (made by diagnose_e_pileup.py on the final float32-coarse pilot fits; pilot/vetted.csv). Population: the 37 of 91 stars with e >= 0.95 AND dBIC_vs_accel > 10 (52 of 91 have e >= 0.95 in total). All numbers below are computed from that table / vetted.csv.
+
+## Method (per star)
+1. chi2 profile versus FIXED e in {0, 0.3, 0.6, 0.8, 0.9, 0.95, 0.97, 0.99}; P (+-60%) and phase re-optimised by grid + Powell each time.
+2. Per-FOV-transit contribution to the improvement of the orbit over the 5-parameter baseline; share carried by the 3 most influential transits (top3_gain_frac).
+3. Standardised residuals of the 5-parameter baseline (outliers that survived the 3-sigma CCD clip); P/t_span; transits within 3% of periastron phase.
+
+## Findings
+- **The optimiser is not the problem; chi2 genuinely keeps falling toward e -> 1.** For all 37 stars the best fixed e is >= 0.97 (34 of 37 prefer the extra step to 0.99). Versus the best fixed e: median delta chi2 is 71 at e = 0, 20.5 at 0.6, 8.7 at 0.8, 3.7 at 0.9, 1.6 at 0.95, 0.7 at 0.97. So e is "unconstrained above ~0.8-0.9" for 19-33 of 37 stars (delta chi2 < 9 at e = 0.8 / 0.9), and the 0.97 cap is a boundary solution, not an optimiser stall. Raising the cap would not fix it (34/37 prefer 0.99).
+- **Two populations.**
+  - 19 stars have P/t_span < 0.1 (P = 21.9-90.0 d, median 35.7 d; median 49 cycles in the span). A razor-thin periastron passage lands on a handful of the ~100 transits (median 6 transits within 3% of periastron phase). These carry most of the gain: top-3-transit share of the improvement is median 0.56 for this group (all 37: 0.37; 18 stars > 0.4, 13 > 0.5). I.e. the orbit is a delta-function spike absorbing a few bad transits.
+  - 7 stars are unclosed (P/t_span 1.03-84.7). Here chi2 is flat from e ~ 0.8-0.97 (delta chi2 <= 9.6) and the top-3 share is low (median 0.27): a long-period orbit is mimicking acceleration/jerk curvature with a single, unsampled periastron. Expected for unclosed fits and not a spike artifact; they are kept out of the candidate list by the edge veto anyway (and unclosed orbits need the lower-bound treatment).
+  - 11 stars lie in between (0.1 <= P/t_span <= 1).
+- **Cause of the spike fits: unmodelled excess scatter + surviving outliers.** All 37 have chi2(5p)/N > 1.4 (36 > 1.5; median 2.43, same as the whole sample, 2.25 median s2_astro) and every one has at least 4 baseline residuals beyond 4 sigma (median 9, max 54; median worst residual 9.8 sigma) after the 3-sigma per-transit CCD clip. Our fit weights use the formal errors; there is no astrometric jitter term, so a spike through a few outliers pays off. The DPAC pipeline adds outlier rejection and an astrometric excess-noise term for exactly this reason (arXiv:2612.04623, summary of improvements: "outlier rejection and use of an astrometric excess noise (jitter)"); and arXiv:2612.02630 reports that errors under-reported by 15% raise false alarms about 190-fold and adds "a noise diagnostic, outlier protection and a per-star error scaling".
+- Not a grid/prior artifact: e is sampled on a 7-point grid (0-0.9) in the coarse scan, and the float64 zoom + Powell polish moves e to 0.97 only where chi2 supports it.
+
+## Fix applied (v2.1)
+- New per-star pipeline columns gain_total, gain_top3, spike_top3_frac (gpu_fit.transit_gain) and a stage-1 veto **v_spike**: dBIC_wo_top3 = (gain_total - gain_top3)/s2 - 7 ln N must exceed 10, i.e. the detection must survive without its 3 most influential transits. In the pilot v_spike flags 24 stars (10 of the 37; all 24 were already caught by v_edge, so it removes 0 additional stars here, but it also protects against spike fits at e < 0.95, which v_edge would miss).
+- v_edge stays: 61 of 91 stars flagged (52 at the e cap, 15 at the P grid edge, overlap exists). Removing v_edge alone would let 8 more stars through the other vetoes (fp_budget.py removal test), so it is doing real work.
+- **Not done (recommended next):** add an astrometric excess-noise / jitter term (estimated per star from the 5p residuals) to the fit weights and a robust (Student-t / Huber) likelihood, then re-profile. Expected effect: the 19 short-period spike fits lose their leverage (their gain is carried by a few > 4 sigma transits); effect on the 7 unclosed fits is nil. Untested - flagged as a hypothesis.
+- Real high-e orbits (e > 0.95) are possible in principle; arXiv:2612.15148 excludes only e > 0.98 (2 sources) from its sample. Our 0.95 flag is stricter, by design; BH1 (e 0.53) and BH3 (e 0.73) are not affected.

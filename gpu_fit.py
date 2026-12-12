@@ -109,12 +109,19 @@ def kepler(M, e, it=30):
     for _ in range(it): E = E - (E - e * torch.sin(E) - M) / (1 - e * torch.cos(E))
     return E
 
-def _solve(NtN, Nty, ridge, want_cov=False):
-    """Jacobi-scaled normal-equation solve. Returns quad = Nty^T NtN^-1 Nty, x, optional cov."""
-    d = torch.sqrt(torch.diagonal(NtN, dim1=-2, dim2=-1).clamp_min(1e-300))
+def _solve_parts(NtN, Nty, ridge):
+    """Jacobi scaling + Cholesky. Zero (or sub-normal) diagonal entries (e.g. the RV block of a star with no RVs in a mixed batch)
+    get scale 1.0 instead of ~0, so Ns = ridge*I rather than 0/0 = NaN in float32 or float64. Returns the intermediates for testing."""
+    diag = torch.diagonal(NtN, dim1=-2, dim2=-1); tiny = torch.finfo(NtN.dtype).tiny
+    d = torch.where(diag > tiny, torch.sqrt(diag.clamp_min(tiny)), torch.ones_like(diag))
     Ns = NtN / (d[..., :, None] * d[..., None, :]) + ridge * torch.eye(NtN.shape[-1], dtype=NtN.dtype, device=NtN.device)
     b = Nty / d
     L, info = torch.linalg.cholesky_ex(Ns)
+    return d, Ns, b, L, info
+
+def _solve(NtN, Nty, ridge, want_cov=False):
+    """Jacobi-scaled normal-equation solve. Returns quad = Nty^T NtN^-1 Nty, x, optional cov."""
+    d, Ns, b, L, info = _solve_parts(NtN, Nty, ridge)
     x = torch.cholesky_solve(b.unsqueeze(-1), L).squeeze(-1)
     quad = torch.where(info == 0, (x * b).sum(-1), torch.zeros_like(b[..., 0]))
     cov = None
@@ -181,6 +188,15 @@ def ti_to_campbell(A, B, F, G):
     wpO = np.arctan2(B - F, A + G); wmO = np.arctan2(-B - F, A - G)
     w = (wpO + wmO) / 2; O = (wpO - wmO) / 2
     return a0, np.degrees(np.arccos(np.clip(v / a0 ** 2, -1, 1))), np.degrees(w) % 360, np.degrees(O) % 360
+
+def transit_gain(a, th):
+    """Per-FOV-transit improvement (chi2 units) of the orbit model at th=(P,e,Tp) over the 5-parameter baseline (astrometry only).
+    A fit whose gain sits in a few transits (outliers or a single periastron spike) is not a credible orbit."""
+    o = chi2_batch(a, None, [th], False); P, e, Tp = th
+    E = kepler(torch.tensor(2 * np.pi * (a["t"] - Tp) / P), torch.tensor(e)).numpy(); X = np.cos(E) - e; Y = np.sqrt(1 - e * e) * np.sin(E)
+    D = np.c_[base_design(a), X * a["s"], Y * a["s"], X * a["c"], Y * a["c"]]
+    res_o = (a["w"] - D @ o["pa"][0]) / a["sig"]; res_5 = a["w"] / a["sig"]       # prewhitened w = residual of the 5-par fit
+    return res_5 ** 2 - res_o ** 2
 
 def ang_diff(a, b, period=360.0):
     return np.abs((a - b + period / 2) % period - period / 2)
@@ -287,74 +303,140 @@ def top_peaks(pg, Pgrid, k=48, sep=0.03):
             if len(out) == k: break
     return out
 
-def fit_batch(stars, rvs, dev, dt, grid, nP, chunk_rows=8, topk=48, refine_top=3, scan_rv=True):
-    """stars: prewhitened astro dicts; rvs: rv dicts/None. Returns list of result dicts (float64-final)."""
+def _fit_star(a, r, th, per, chi_coarse, th_coarse, refine_top, P_lo, P_hi):
+    """CPU float64 stage for ONE star: ridge-free rescoring of the candidate cells th (K*per, 3) + zoom/Powell refinement +
+    derived quantities. Pure numpy/torch on picklable inputs, so it runs in worker processes."""
+    ch = chi2_batch(a, r, th, r is not None)["chi"]; K = len(th) // per
+    best_per = [(float(th[k * per:(k + 1) * per][np.argmin(ch[k * per:(k + 1) * per])][0]), float(ch[k * per:(k + 1) * per].min()),
+                 th[k * per:(k + 1) * per][np.argmin(ch[k * per:(k + 1) * per])]) for k in range(K)]
+    order = np.argsort([b[1] for b in best_per]); chosen = []
+    for k in order:
+        if all(abs(np.log(best_per[k][0] / best_per[q][0])) > 0.1 for q in chosen):
+            chosen.append(k)
+            if len(chosen) == refine_top: break
+    refd = [refine(a, r, tuple(best_per[k][2]), r is not None, iters=4) for k in chosen]
+    j = int(np.argmin([x[1] for x in refd])); th_best, chi_best = refd[j]
+    alts = sorted([(abs(x[1] - chi_best), x[0][0]) for q, x in enumerate(refd) if q != j])
+    d = derive(a, r, th_best, r is not None); d.update(accel_chi2(a))
+    d.update(P_alt1=alts[0][1] if len(alts) > 0 else np.nan, dchi2_alt1=alts[0][0] if len(alts) > 0 else np.nan,
+             P_alt2=alts[1][1] if len(alts) > 1 else np.nan, dchi2_alt2=alts[1][0] if len(alts) > 1 else np.nan,
+             t_span=float(np.ptp(a["t"])), chi2_coarse32=float(chi_coarse), P_coarse32=float(th_coarse[0]), P_min_grid=float(P_lo), P_max_grid=float(P_hi))
+    d["edge_P"] = int(d["P"] < 1.1 * P_lo or d["P"] > 0.9 * P_hi); d["edge_e"] = int(d["e"] >= 0.95)
+    g = transit_gain(a, th_best); top3 = float(np.sort(g)[::-1][:3].sum())
+    d.update(gain_total=float(g.sum()), gain_top3=top3, spike_top3_frac=top3 / max(float(g.sum()), 1e-9))
+    return d
+
+def _fit_star_proc(args):
+    return _fit_star(*args)
+
+def default_cpu_workers():
+    import os
+    return max(1, min(8, (os.cpu_count() or 2) - 1))
+
+_POOL = {}
+_THREAD_VARS = ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS")
+
+def _worker_init():
+    """CPU-only worker: one BLAS/OpenMP thread (no oversubscription across workers) and CUDA must never be touched."""
+    import os
+    for k in _THREAD_VARS: os.environ[k] = "1"
+    os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
+    torch.set_num_threads(1)
+    assert not torch.cuda.is_initialized(), "CUDA initialised inside a CPU worker"
+
+def _get_pool(n):
+    """Persistent spawn-based process pool (spawn: safe with CUDA parents and on Windows; workers use CPU float64 only).
+    The thread-count env vars are set in the parent before any worker is spawned so each worker inherits them BEFORE numpy/torch load
+    (the parent's already-loaded libraries keep their thread counts)."""
+    if n not in _POOL:
+        import os, multiprocessing as mp
+        from concurrent.futures import ProcessPoolExecutor
+        for k in _THREAD_VARS: os.environ[k] = "1"      # kept set: workers may be spawned lazily later and must inherit them before numpy loads
+        _POOL[n] = ProcessPoolExecutor(max_workers=n, mp_context=mp.get_context("spawn"), initializer=_worker_init)
+    return _POOL[n]
+
+def fit_batch(stars, rvs, dev, dt, grid, nP, chunk_rows=8, topk=48, refine_top=3, scan_rv=True, cpu_workers=1):
+    """stars: prewhitened astro dicts; rvs: rv dicts/None. Returns list of result dicts (float64-final).
+    The batched coarse scan runs once on dev (GPU); the float64 top-k rescore + Powell refinement is per star on the CPU and is spread
+    over cpu_workers processes so the GPU is not left waiting on single-threaded refinement. Results are identical for any worker count.
+    NOTE (spawn): scripts that call this with cpu_workers > 1 must guard their entry point with if __name__ == '__main__'."""
     A, R = pack(stars, rvs, dev, dt)
     res = scan(A, R, grid, nP, chunk_rows=chunk_rows, use_rv=scan_rv)
-    per = grid.shape[0] // nP; Pgrid = grid[::per, 0]; out = []
+    per = grid.shape[0] // nP; Pgrid = grid[::per, 0]; args = []
     for i, (a, r) in enumerate(zip(stars, rvs)):
         cands = top_peaks(res["pgram"][i], Pgrid, topk)
-        # float64, ridge-free re-scoring of every (e, phase) cell at each candidate period
         cell = np.concatenate([grid[j * per:(j + 1) * per] for j in cands]); th = np.c_[cell[:, 0], cell[:, 1], cell[:, 2] * cell[:, 0]]
-        ch = chi2_batch(a, r, th, r is not None)["chi"]
-        best_per = [(float(th[k * per:(k + 1) * per][np.argmin(ch[k * per:(k + 1) * per])][0]), float(ch[k * per:(k + 1) * per].min()),
-                     th[k * per:(k + 1) * per][np.argmin(ch[k * per:(k + 1) * per])]) for k in range(len(cands))]
-        order = np.argsort([b[1] for b in best_per]); chosen = []
-        for k in order:
-            if all(abs(np.log(best_per[k][0] / best_per[q][0])) > 0.1 for q in chosen):
-                chosen.append(k)
-                if len(chosen) == refine_top: break
-        refd = [refine(a, r, tuple(best_per[k][2]), r is not None, iters=4) for k in chosen]
-        j = int(np.argmin([x[1] for x in refd])); th_best, chi_best = refd[j]
-        alts = sorted([(abs(x[1] - chi_best), x[0][0]) for q, x in enumerate(refd) if q != j])
-        d = derive(a, r, th_best, r is not None); d.update(accel_chi2(a))
-        d.update(P_alt1=alts[0][1] if len(alts) > 0 else np.nan, dchi2_alt1=alts[0][0] if len(alts) > 0 else np.nan,
-                 P_alt2=alts[1][1] if len(alts) > 1 else np.nan, dchi2_alt2=alts[1][0] if len(alts) > 1 else np.nan,
-                 t_span=float(np.ptp(a["t"])), chi2_coarse32=float(res["best_chi2"][i]), P_coarse32=float(res["best_theta"][i][0]),
-                 P_min_grid=float(Pgrid[0]), P_max_grid=float(Pgrid[-1]))
-        d["edge_P"] = int(d["P"] < 1.1 * Pgrid[0] or d["P"] > 0.9 * Pgrid[-1]); d["edge_e"] = int(d["e"] >= 0.95)
-        out.append(d)
-    return out
+        args.append((a, r, th, per, res["best_chi2"][i], res["best_theta"][i], refine_top, Pgrid[0], Pgrid[-1]))
+    if cpu_workers and cpu_workers > 1 and len(args) > 1:
+        return list(_get_pool(cpu_workers).map(_fit_star_proc, args, chunksize=1))
+    return [_fit_star(*x) for x in args]
 
 # ------------------------------------------------------------------ posterior (nonlinear + linear uncertainty)
 def m2_dark(fM, M1):
-    """Vectorised solve M2^3/(M1+M2)^2 = fM by bisection."""
+    """Vectorised solve M2^3/(M1+M2)^2 = fM by bisection on an exact bracket: since M2^3/(M1+M2)^2 >= M2 - 2 M1,
+    hi = fM + 2 M1 + 1 always satisfies f(hi) >= fM (no fixed cap that can silently leak into percentiles).
+    Non-finite / non-positive fM or M1 returns NaN (caller counts and excludes them)."""
     fM = np.asarray(fM, float); M1 = np.broadcast_to(np.asarray(M1, float), fM.shape)
-    lo = np.full(fM.shape, 1e-4); hi = np.full(fM.shape, 1e3)
-    for _ in range(80):
-        mid = np.sqrt(lo * hi); big = mid ** 3 / (M1 + mid) ** 2 > fM
+    good = np.isfinite(fM) & (fM > 0) & np.isfinite(M1) & (M1 > 0)
+    f = np.where(good, fM, 1.0); m1 = np.where(good, M1, 1.0)
+    lo = np.full(f.shape, 1e-6); hi = f + 2 * m1 + 1.0
+    for _ in range(100):
+        mid = np.sqrt(lo * hi); big = mid ** 3 / (m1 + mid) ** 2 > f
         hi = np.where(big, mid, hi); lo = np.where(big, lo, mid)
-    return np.sqrt(lo * hi)
+    return np.where(good, np.sqrt(lo * hi), np.nan)
 
-def posterior(a, r, theta, unclosed=False, n=8000, rounds=5, plx_bias=0.0, M1=None, M1_sigma_frac=0.10, seed=0, device="cpu"):
-    """Population-MC importance sampling over (ln P, e, phase) with conditional-Gaussian linear parameters.
-    Returns percentile dict for a0, parallax, P, e, f_M and M2 (5/16/50/84/95) [M2 uses M1 ~ N(M1, 10%), bias-corrected parallax]."""
+def posterior(a, r, theta, unclosed=False, n=8000, rounds=5, max_rounds=24, ess_min=200, plx_bias=0.0, M1=None, M1_sigma_frac=0.10, seed=0, device="cpu", n_centers=400):
+    """Adaptive population-MC importance sampling over (ln P, e, phase), conditional-Gaussian linear parameters (incl. parallax).
+    Round 0 uses an inflated Gaussian; later rounds use a kernel-mixture proposal centred on resampled particles of the previous round
+    (follows banana-shaped P-e-Tp posteriors) with a 10% broad-Gaussian defensive component. The last three rounds are pooled with
+    weights proportional to their ESS, so ESS adds. Rounds continue (up to max_rounds, n grows after 8) until pooled ESS >= ess_min;
+    'ess' is the pooled ESS and 'ess_ok' records whether the gate was met.
+    Returns percentile dict for a0, parallax, P, e, f_M and M2 (5/16/50/84/95); M2 uses M1 ~ N(M1, 10%), bias-corrected parallax."""
     rng = np.random.default_rng(seed); P0, e0, Tp0 = theta; ph0 = (Tp0 / P0) % 1
     mu = np.array([np.log(P0), e0, 0.0]); cov = np.diag(np.array([0.5 if unclosed else 0.1, 0.15, 0.08]) ** 2)
     floor = np.diag(np.array([0.002, 0.008, 0.004]) ** 2)
-    use_rv = r is not None; N = len(a["t"])
-    for rd in range(rounds):
-        z = rng.multivariate_normal(mu, cov, size=n); ok = (z[:, 1] >= 0) & (z[:, 1] <= 0.97); z = z[ok]
+    use_rv = r is not None; N = len(a["t"]); pool = []; Z = None; Wt = None; rd = 0
+    def logpdf_gauss(z, m, C):
+        Ci = np.linalg.inv(C); dz = z - m; return -0.5 * np.einsum("ni,ij,nj->n", dz, Ci, dz) - 0.5 * np.log(np.linalg.det(C)) - 1.5 * np.log(2 * np.pi)
+    while True:
+        nn = n if rd < 8 else int(n * 1.5)
+        if Z is None: z = rng.multivariate_normal(mu, cov, size=nn)
+        else:
+            cen = Z[rng.choice(len(Z), size=n_centers, p=Wt)]; K = cov * 0.25; Lk = np.linalg.cholesky(K)
+            nk = int(0.9 * nn); zk = cen[rng.integers(0, n_centers, nk)] + rng.normal(size=(nk, 3)) @ Lk.T
+            Cb = cov * 4.0; zb = rng.multivariate_normal(mu, Cb, size=nn - nk); z = np.vstack([zk, zb])
+        ok = (z[:, 1] >= 0) & (z[:, 1] <= 0.97); z = z[ok]
+        if Z is None: lq = logpdf_gauss(z, mu, cov)
+        else:
+            Ki = np.linalg.inv(K); d = z[:, None, :] - cen[None]; m2 = np.einsum("nmi,ij,nmj->nm", d, Ki, d)
+            lk = -0.5 * m2 - 0.5 * np.log(np.linalg.det(K)) - 1.5 * np.log(2 * np.pi); mx = lk.max(1)
+            lmix = mx + np.log(np.exp(lk - mx[:, None]).mean(1)); lq = np.logaddexp(np.log(0.9) + lmix, np.log(0.1) + logpdf_gauss(z, mu, Cb))
         th = np.c_[np.exp(z[:, 0]), z[:, 1], (ph0 + z[:, 2]) * np.exp(z[:, 0])]
-        o = chi2_batch(a, r, th, use_rv, want_cov=(rd == rounds - 1), device=device)
-        s2 = max(1.0, o["chi_a"].min() / max(N - 12, 1))
-        chi = o["chi_a"] / s2 + o["chi_r"]; lw = -0.5 * (chi - chi.min())
-        dz = z - mu; lq = -0.5 * np.einsum("ni,ij,nj->n", dz, np.linalg.inv(cov), dz)
-        lw = lw - lq; w = np.exp(lw - lw.max()); w /= w.sum(); ess = 1 / (w ** 2).sum()
-        mu = (w[:, None] * z).sum(0); cov = np.cov(z.T, aweights=w) * 1.7 + floor
-    # linear-parameter draws at each theta
-    idx = rng.choice(len(w), size=min(4000, 4 * len(w)), p=w)
-    pa, cova = o["pa"][idx], o["cova"][idx] * s2
+        o = chi2_batch(a, r, th, use_rv, want_cov=True, device=device)
+        chi_a = np.where(np.isfinite(o["chi_a"]), o["chi_a"], np.inf); s2 = max(1.0, chi_a.min() / max(N - 12, 1)); chi = chi_a / s2 + np.where(np.isfinite(o["chi_r"]), o["chi_r"], np.inf)
+        lw = -0.5 * (chi - chi.min()) - lq; lw = np.where(np.isfinite(lw), lw, -np.inf)       # non-finite chi2 / proposal density -> zero weight
+        if not np.isfinite(lw).any(): raise RuntimeError("posterior: no finite importance weights")
+        w = np.exp(lw - lw.max()); w /= w.sum(); ess = 1 / (w ** 2).sum()
+        pool.append(dict(z=z, th=th, w=w, ess=ess, pa=o["pa"], cova=o["cova"] * s2)); pool = pool[-3:]
+        Z, Wt = z, w; mu = (w[:, None] * z).sum(0); cov = np.cov(z.T, aweights=w) * 1.7 + floor; cov = np.nan_to_num(cov, nan=0.0, posinf=0.0, neginf=0.0); cov = (cov + cov.T) / 2; ev, U = np.linalg.eigh(np.nan_to_num(cov, nan=0.0)); cov = (U * np.maximum(ev, 1e-10)) @ U.T; rd += 1
+        ess_pool = sum(p["ess"] for p in pool)
+        if (rd >= rounds and ess_pool >= ess_min) or rd >= max_rounds: break
+    tot = sum(p["ess"] for p in pool); ess_pool = tot
+    wall = np.concatenate([p["w"] * p["ess"] / tot for p in pool]); thall = np.vstack([p["th"] for p in pool])
+    pa_all = np.vstack([p["pa"] for p in pool]); cov_all = np.concatenate([p["cova"] for p in pool])
+    idx = rng.choice(len(wall), size=4000, p=wall / wall.sum())
+    pa, cova = pa_all[idx], cov_all[idx]; th = thall
     sub = [2, 5, 6, 7, 8]; Cs = cova[:, sub][:, :, sub]
     L = np.linalg.cholesky(Cs + 1e-18 * np.eye(5)); dr = pa[:, sub] + np.einsum("nij,nj->ni", L, rng.normal(size=(len(idx), 5)))
     a0, inc, _, _ = ti_to_campbell(dr[:, 3], dr[:, 1], dr[:, 4], dr[:, 2])
     plx = dr[:, 0] + a["p5"][2] - plx_bias; Pd = th[idx, 0]; ee = th[idx, 1]
     fM = (a0 / plx.clip(min=1e-3)) ** 3 / (Pd / 365.25) ** 2
-    out = dict(ess=float(ess), n_draws=len(idx))
-    pct = lambda x, nm: out.update({f"{nm}_p{q:02d}": float(np.percentile(x, q)) for q in (5, 16, 50, 84, 95)})
+    out = dict(ess=float(ess_pool), ess_last=float(pool[-1]["ess"]), ess_ok=bool(ess_pool >= ess_min), rounds=rd, n_draws=len(idx))
+    pct = lambda x, nm: out.update({f"{nm}_p{q:02d}": float(np.nanpercentile(x, q)) for q in (5, 16, 50, 84, 95)})
     pct(a0, "a0"); pct(plx, "plx"); pct(Pd, "P"); pct(ee, "e"); pct(fM, "fM")
     if M1 is not None and np.isfinite(M1):
-        M1d = np.clip(rng.normal(M1, M1_sigma_frac * M1, len(idx)), 0.08, None); M2 = m2_dark(fM, M1d); pct(M2, "M2")
+        M1d = np.clip(rng.normal(M1, M1_sigma_frac * M1, len(idx)), 0.08, None); M2 = m2_dark(fM, M1d)
+        out["M2_nonfinite_frac"] = float(np.mean(~np.isfinite(M2))); out["M2_gt1000_frac"] = float(np.mean(M2 > 1000)); pct(M2, "M2")
         out["M2_min"] = out["M2_p05"]
     out["_a0"] = a0; out["_plx"] = plx; out["_P"] = Pd; out["_e"] = ee; out["_fM"] = fM
     return out

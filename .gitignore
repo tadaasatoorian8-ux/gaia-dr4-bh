@@ -12,3 +12,5 @@ papers/*.html
 count_sample_rows.csv
 data/
 *.log
+docs/_src/
+__pycache__/

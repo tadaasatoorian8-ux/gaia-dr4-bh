@@ -1,0 +1,8 @@
+{'n_boot': 200, 'chunk': 50, 'boot_frac': 1.0, 'pct': [184.81967009599057, 185.50125216319805, 186.1828342304055], 'draw_hash': 12800041674, 'peak_rss_mb': 859.33984375, 'auto_chunk': 167}
+{'n_boot': 200, 'chunk': 100, 'boot_frac': 1.0, 'pct': [184.81967009599057, 185.50125216319805, 186.1828342304055], 'draw_hash': 12800041674, 'peak_rss_mb': 1412.23828125, 'auto_chunk': 167}
+{'n_boot': 100, 'chunk': 100, 'boot_frac': 1.0, 'pct': [184.81967009599057, 184.81967009599057, 186.1828342304055], 'draw_hash': 6400020870, 'peak_rss_mb': 1404.00390625, 'auto_chunk': 167}
+{'n_boot': 100, 'chunk': 33, 'boot_frac': 1.0, 'pct': [184.81967009599057, 184.81967009599057, 186.1828342304055], 'draw_hash': 6400020870, 'peak_rss_mb': 670.35546875, 'auto_chunk': 167}
+{'n_boot': 100, 'chunk': 10, 'boot_frac': 1.0, 'pct': [184.81967009599057, 184.81967009599057, 186.1828342304055], 'draw_hash': 6400020870, 'peak_rss_mb': 451.3828125, 'auto_chunk': 135}
+n_boot=100: chunks [100, 33, 10] boot_frac [1.0, 1.0, 1.0] peak RSS MB [1404, 670, 451]  identical=True
+n_boot=200: chunks [50, 100] boot_frac [1.0, 1.0] peak RSS MB [859, 1412]  identical=True
+RESULT: PASS (identical draws, boot_frac and percentiles for every chunking)
