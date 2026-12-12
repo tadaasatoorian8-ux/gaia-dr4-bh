@@ -56,6 +56,8 @@ def stage1(D, C):
     sig = np.sqrt(D.plx_fit_err.fillna(0) ** 2 + rerr.fillna(0) ** 2 + 0.03 ** 2)
     D["plx_shift_sigma"] = (D.plx_fit - ref).abs() / sig; D["plx_shift_frac"] = (D.plx_fit - ref).abs() / ref
     D["v_parallax"] = ok & ((D.plx_shift_sigma > 5) | (D.plx_shift_frac > 0.30))
+    # bias-corrected parallax (used in RV alias-rescue K_pred and masses)
+    D["plx_corr"] = D.plx_fit - D.tentative_parallax_bias.fillna(0)
     # aliases
     # special periods: match within the frequency resolution of the data, |1/P - 1/P_s| < 0.5 / t_span (~+-10% at 1 yr, +-5% at 0.5 yr, +-1.7% at 63 d for a 5-yr span)
     fres = 0.5 / D.t_span.clip(lower=30)
@@ -63,7 +65,7 @@ def stage1(D, C):
     D["alias_special_1yr"] = sp["1yr"]
     # scanning-law aliases are astrometry-only; an independent RV orbit with K consistent with K_pred(a0, P) (>=3 sigma, omega within 45 deg mod 180)
     # rescues a non-1-yr special-period match (1 yr is exactly degenerate with parallax, so it is never rescued; the parallax veto still applies)
-    rv_conf = (D.n_rv.fillna(0) >= 8) & (D.K_obs / D.K_obs_err.replace(0, np.nan) >= 3) & D.K_obs.notna() & ((D.K_obs / gf.k_pred(D.a0, D.plx_fit, D.P, D.e, D.inc)).between(0.6, 1.6)) & (D.omega_diff180 < 45)
+    rv_conf = (D.n_rv.fillna(0) >= 8) & (D.K_obs / D.K_obs_err.replace(0, np.nan) >= 3) & D.K_obs.notna() & ((D.K_obs / gf.k_pred(D.a0, D.plx_corr, D.P, D.e, D.inc)).between(0.6, 1.6)) & (D.omega_diff180 < 45)
     D["alias_rv_rescued"] = D.alias_special_any & ~D.alias_special_1yr & rv_conf
     D["alias_special"] = D.alias_special_any & ~D.alias_rv_rescued
     D["alias_beat"] = [ok_ and any(alias_related(P, Pa) and da < 16 for Pa, da in ((p1, d1), (p2, d2))) for ok_, P, p1, d1, p2, d2 in
@@ -80,7 +82,6 @@ def stage1(D, C):
     D["dBIC_wo_top3"] = (D.gain_total - D.gain_top3) / D.s2_astro.fillna(1) - 7 * np.log(D.n_fov.clip(lower=1))
     D["v_spike"] = ok & ~(D.dBIC_wo_top3 > 10)
     # masses (bias-corrected parallax; FLAME -> GSP-Phot -> main-sequence M_G)
-    D["plx_corr"] = D.plx_fit - D.tentative_parallax_bias.fillna(0)
     D["M_G0"] = D.phot_g_mean_mag + 5 * np.log10(D.plx_corr.clip(lower=1e-3) / 100) - D.ag_gspphot.fillna(0)
     D["M1"] = D.mass_flame.where(D.mass_flame.notna(), D.mass_gspphot); D["M1_src"] = np.where(D.mass_flame.notna(), "flame", np.where(D.mass_gspphot.notna(), "gspphot", "MS_MG"))
     miss = D.M1.isna(); D.loc[miss, "M1"] = mass_of_mg(D.M_G0[miss])
@@ -198,7 +199,7 @@ def main():
     from run_hunt import load_epochs
     D = pd.read_csv(f"{o.data}/results.csv").merge(pd.read_csv(f"{o.data}/targets.csv"), on="source_id", how="left")
     C = load_cal(o.cal); S1 = stage1(D.copy(), C)                    # only the stage-1 survivors need their epoch files (never load the whole slice)
-    need = S1[~S1[PRE].fillna(False).any(axis=1) & (S1.a0_signif > 3)].source_id
+    need = S1[~S1[PRE].fillna(False).any(axis=1) & (S1.a0_signif > 3)].sort_values("dBIC_vs_accel", ascending=False).source_id
     AST, RVS = load_epochs(o.data, ids=need if o.max_post == 0 else need.head(o.max_post))
     D = vet(D, AST, RVS, load_cal(o.cal), dev, o.n_boot, o.max_post, o.ess_min, o.max_boot, o.data, boot_chunk=o.boot_chunk)
     D.to_csv(f"{o.data}/vetted.csv", index=False); D[D.candidate].to_csv(f"{o.data}/candidates.csv", index=False)

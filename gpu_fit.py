@@ -18,6 +18,8 @@ REF_DAYS = 2739.375          # J2017.5 - J2010.0 [d]; DR4 t_periastron is relati
 NS_PER_DAY = 86400e9
 KMS_PER_AU_YR = 4.740470446
 F64 = torch.float64
+if hasattr(torch.backends, 'cuda') and hasattr(torch.backends.cuda, 'matmul'):
+    torch.backends.cuda.matmul.allow_tf32 = False
 
 def pick_device(pref=None):
     if pref: return pref
@@ -418,7 +420,7 @@ def posterior(a, r, theta, unclosed=False, n=8000, rounds=5, max_rounds=24, ess_
         if not np.isfinite(lw).any(): raise RuntimeError("posterior: no finite importance weights")
         w = np.exp(lw - lw.max()); w /= w.sum(); ess = 1 / (w ** 2).sum()
         pool.append(dict(z=z, th=th, w=w, ess=ess, pa=o["pa"], cova=o["cova"] * s2)); pool = pool[-3:]
-        Z, Wt = z, w; mu = (w[:, None] * z).sum(0); cov = np.cov(z.T, aweights=w) * 1.7 + floor; cov = np.nan_to_num(cov, nan=0.0, posinf=0.0, neginf=0.0); cov = (cov + cov.T) / 2; ev, U = np.linalg.eigh(np.nan_to_num(cov, nan=0.0)); cov = (U * np.maximum(ev, 1e-10)) @ U.T; rd += 1
+        Z, Wt = z, w; mu = (w[:, None] * z).sum(0); cov = (np.cov(z.T, aweights=w) * 1.7 if ess >= 2 else Cb) + floor; cov = np.nan_to_num(cov, nan=0.0, posinf=0.0, neginf=0.0); cov = (cov + cov.T) / 2; ev, U = np.linalg.eigh(np.nan_to_num(cov, nan=0.0)); cov = (U * np.maximum(ev, 1e-10)) @ U.T; rd += 1
         ess_pool = sum(p["ess"] for p in pool)
         if (rd >= rounds and ess_pool >= ess_min) or rd >= max_rounds: break
     tot = sum(p["ess"] for p in pool); ess_pool = tot
