@@ -1,0 +1,9 @@
+# Install PyTorch FIRST, with CUDA 12.8 wheels (needed for RTX 50-series / Blackwell sm_120):
+#   pip install torch --index-url https://download.pytorch.org/whl/cu128
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+requests>=2.31
+astropy>=6.0
+pyarrow>=15
+matplotlib>=3.8

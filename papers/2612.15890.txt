@@ -1,0 +1,830 @@
+ 
+ Triage of the Gaia DR4 astrometric orbits 
+ Skip to main content 
+ Report GitHub Issue 
+ × 
+ Title: 
+ Content selection saved. Describe the issue below: 
+ Description: 
+ Submit without GitHub 
+ Submit in GitHub 
+ Why HTML? 
+ Report Issue 
+ Back to Abstract 
+ Download PDF 
+ Contents 
+ Reading mode 
+ Colour theme 
+ Abstract 
+ 1 Introduction 
+ 2 Triage 
+ 2.1 Astrometric triage 
+ 2.2 Color excess 
+ 3 The GAMS catalog 
+ 3.1 Data and value-added quantities 
+ 3.2 The first version and planned extensions 
+ 4 White dwarfs, neutron stars, and the mass gap 
+ 5 Summary and discussion 
+ Acknowledgements 
+ References 
+ A Calculation of the color excess 
+ B The GAMS catalog 
+ B.1 Structure 
+ B.2 Content of the first version 
+ B.3 Columns 
+ C Caveats on the primary mass reported by Gaia 
+ D Selection of the sources shown 
+ E Vertical motion 
+ License: CC BY 4.0
+arXiv:2612.15890v1 [astro-ph.SR] 09 Dec 2026 
+ Triage of the Gaia DR4 astrometric orbits 
+ I. A living catalog and the first neutron-star harvest
+ S. Shahaf , 
+ † † thanks: These authors contributed equally to this work. † † thanks: Corresponding authors: sashahaf@mpia.de ,
+ naama.hallakoun@weizmann.ac.il 
+ Affiliation: Max-Planck-Institut für Astronomie, Königstuhl 17,
+69117 Heidelberg, Germany
+ N. Hallakoun 1 1 footnotemark: 
+ 1 
+ , 2 2 footnotemark: 
+ 2 
+ Affiliation: Department of Particle Physics and Astrophysics,
+Weizmann Institute of Science, Rehovot 7610001, Israel
+ A. Binnenfeld
+ Affiliation: Department of Astrophysical Sciences, Princeton University,
+Princeton, NJ 08544, USA
+ J. Müller-Horn
+ Affiliation: Max-Planck-Institut für Astronomie, Königstuhl 17,
+69117 Heidelberg, Germany
+ H.-W. Rix
+ Affiliation: Max-Planck-Institut für Astronomie, Königstuhl 17,
+69117 Heidelberg, Germany
+ T. Mazeh
+ Affiliation: School of Physics and Astronomy, Tel Aviv University,
+Tel Aviv 6997801, Israel
+ N. Yamaguchi
+ Affiliation: Department of Astronomy, California Institute of Technology,
+1200 E. California Blvd., Pasadena, CA 91125, USA
+ K. El-Badry
+ Affiliation: Department of Astronomy, California Institute of Technology,
+1200 E. California Blvd., Pasadena, CA 91125, USA
+ Received 
+ Abstract 
+ Gaia DR4 provides astrometric orbits for about 4.3 million stars. Some of their companions are white dwarfs, neutron stars, or black holes. Population studies of such compact companions require that the systems hosting them be distinguished from systems with faint luminous companions. We present the Gaia Astrometric Multiple Systems (GAMS) catalog, a unified and versioned database that standardizes the triage of the companions. Its first preliminary results reveal more than 3600 sources within 2 kpc for which the orbit excludes both types of luminous companion. These sources must therefore host a dark, presumably compact companion. The distribution of the companion masses appears bimodal. About 3200 of the companions have masses below 0.9\,M_{\odot} ; they are on near-circular orbits, as expected for white-dwarf companions. About 500 have masses above 0.9\,M_{\odot} , on orbits with eccentricities of up to 0.9.
+The vertical velocity dispersion of these more massive systems, 20–25 km s -1 , matches that of single field stars of the same primary mass. If they host neutron stars, their formation did not leave them with a large systemic velocity, which disfavors strong natal kicks for most of them. The low dispersion is also consistent with massive white dwarfs or merger products. A subset of this group includes {\sim}\,300 neutron-star candidates, with companion masses of 1.2 – 2.5\,M_{\odot} , about an order of magnitude more than in DR3. Within 2 kpc, we find no credible source in the mass range between these candidates and the systems with black-hole companions, bringing a stringent test of the “mass gap” within reach. The catalog is available and maintained at https://gams-triage.org/ . 
+ Key Words. astrometry –
+binaries: general –
+stars: black holes –
+white dwarfs –
+stars: neutron –
+catalogs
+ 1 Introduction 
+ Gaia DR3 ( Gaia Collaboration et al., 2023b ) was the first data release with astrometric orbits for a large number of binaries ( Gaia Collaboration et al., 2023a ) . The astrometric mass function, which is a product of the astrometric observables alone, identifies only the most massive dark companions, the black holes ( El-Badry et al., 2023 ; Gaia Collaboration et al., 2024 ; Gaia Collaboration et al., 2026b ) . For lighter companions, the mass function by itself cannot distinguish a compact object from a luminous star. The astrometric triage therefore uses the astrometric mass-ratio function (AMRF; Shahaf et al. 2019 ) to identify the orbits where the companion can be neither a single main-sequence (MS) star nor a close binary of two MS stars, in which case the system would be a hierarchical triple. 
+ In DR3, the triage found about a hundred white-dwarf (WD) candidates and several dozen neutron-star (NS) candidates ( Shahaf et al., 2023 ) . Adding the spectral energy distribution (SED) to the vetting process extended the WD sample to about 3000 candidates ( Shahaf et al., 2024 ) . Spectroscopic follow-up validated the orbits of the WD binaries ( Yamaguchi et al., 2024b ) and of about two dozen NS candidates ( El-Badry et al., 2024b ) . The WD sample contains relatively fewer massive WDs than the field WD population ( Hallakoun et al., 2024 ) , and some of its more massive members may be the products of mergers ( Hallakoun et al., 2026 ) . 
+ Population studies need even larger samples. Gaia DR4 provides astrometric orbits for about 4.3 million sources. With a sample of this size, the search for rare systems turns into a study of populations: of the WD companions and, for the first time, of the NS companions. Follow-up observations remain essential: in DR3, spectroscopic follow-up found a compact object in about 60% of the candidates ( El-Badry et al., 2026 ) . With DR4, many groups will observe the same candidates, and these groups need a common triage that is applied in the same way to every orbit. We therefore present the Gaia Astrometric Multiple Systems (GAMS) catalog, a unified and versioned database that standardizes the triage of the companions. The catalog provides probabilistic classification metrics, from which users select candidates according to their own criteria, and it will be extended in successive, citable versions. The catalog is archived in Zenodo 1 1 
+ 1 
+ https://doi.org/10.5281/zenodo.25026068 , and can be explored online at https://gams-triage.org/ and queried in the Astronomical Data Query Language (ADQL) through a Table Access Protocol (TAP) service. 
+ The first version of the catalog already reveals two populations of dark companions: thousands of WD candidates, and about 300 NS candidates, the latter about an order of magnitude more numerous than in DR3. The masses of the dark companions also bear on an open question: the masses of the known NSs and black holes are separated by a gap ( Özel et al., 2010 ; Farr et al., 2011 ) . No dark companion was found inside this mass gap in DR3 ( El-Badry et al., 2024b ) , but the DR3 sample was too small for this absence to be significant. DR4 allows the test to be repeated with a far larger sample. 
+ 2 Triage 
+ The triage has two parts. The astrometric triage (Section 2.1 ) uses the orbit and the mass of the primary to exclude luminous companions. The color excess (Section 2.2 ) uses the photometry alone to test for light from a companion. 
+ 2.1 Astrometric triage 
+ The astrometric orbit gives the angular semimajor axis of the photocenter, \alpha , the parallax, \varpi , and the period, P . The astrometric mass function, which is a function of these observables, \left(\alpha/\varpi\right)^{3}\left(P/\mathrm{yr}\right)^{-2} , provides a lower limit on the companion mass, but it cannot distinguish a dark companion from a luminous one. For a solar-type primary, NS and WD companions yield mass functions of about 0.5 and 0.1\,M_{\odot} , respectively, and hierarchical triples, in which the companion is itself a close binary, yield values in the same range. Two additional quantities are needed to separate these cases: the mass of the primary and the light contributed by the companion. Following Shahaf et al. (2019) ; Shahaf et al. (2023) , we use the AMRF to test which types of companion can reproduce a measured astrometric orbit. 
+ The AMRF is defined using the three astrometric observables of the astrometric mass function, combined with the mass of the brighter component in the Gaia G band, M_{1} , 
+ \mathcal{A}=\frac{\alpha}{\varpi}\left(\frac{P}{\mathrm{yr}}\right)^{-2/3}\left(\frac{M_{1}}{M_{\odot}}\right)^{-1/3}\equiv\Gamma\left(\frac{M_{1}}{M_{\odot}}\right)^{-1/3}, 
+ (1) 
+ where \Gamma^{3} is the astrometric mass function. Here \varpi is the parallax of the orbit minus the bias of the Gaia DR4 parallaxes, the tentative_parallax_bias of gaia_source . The bias is described in the DR4 catalog validation ( Fabricius et al., 2026 , Sect. 4.1.1) , to which we refer for its definition and its limits. We keep the two factors separate, because \Gamma is determined by the orbit alone, whereas M_{1} comes from an independent estimate. In terms of the properties of the binary, the AMRF depends on two unknown quantities, 
+ \mathcal{A}=\frac{q}{(1+q)^{2/3}}\left[1-\frac{\mathcal{S}\,(1+q)}{q\,(1+\mathcal{S})}\right], 
+ (2) 
+ namely the mass ratio, q=M_{2}/M_{1} , where M_{2} is the companion mass, and the G -band flux ratio of the companion to the primary, \mathcal{S} . For an MS companion, \mathcal{S} increases with q , so the AMRF of a binary with such a companion cannot exceed a maximum value, \mathcal{A}_{\text{{ms}}} . The corresponding maximum for a companion that is a close binary of two equal-mass MS stars, \mathcal{A}_{\text{{tr}}} , defines the limit for hierarchical triples (hereafter the triple limit; see Figure 1 ). Both maxima depend on the properties of the primary, \boldsymbol{\theta}=(M_{1},Z,t,A_{V}) , namely its mass, metallicity, age, and extinction, because these properties determine the flux ratio of an MS companion of a given mass. 
+ The value of the AMRF relative to these two limits divides the orbits into three classes, 
+ \text{class}=\begin{cases}\text{I}&\text{if }\mathcal{A}\leq\mathcal{A}_{\text{{ms}}},\\
+\text{II}&\text{if }\mathcal{A}_{\text{{ms}}}<\mathcal{A}\leq\mathcal{A}_{\text{{tr}}},\\
+\text{III}&\text{if }\mathcal{A}>\mathcal{A}_{\text{{tr}}}.\end{cases} 
+ (3) 
+ In class I, the AMRF is compatible with a single MS companion. In class II, a single MS companion is excluded, but a close binary of two MS stars is not. In class III, both are excluded. A class therefore states which types of companion the AMRF rules out, not what the companion is. Figure 1 shows the AMRF and the two limits for the DR4 orbits (panel b) whose primary has a mass estimate within the mass range over which the limits are defined and is not flagged as evolved. Panel (a) shows the DR3 orbits, triaged with the same recipe. 
+ Figure 1: AMRF versus the primary mass for the Gaia DR3 (a) and DR4 (b) astrometric orbits with a triage result (gray density, logarithmic scale, the same in both panels; the number of orbits is given in each panel). The DR3 orbits are triaged with the same recipe as the DR4 orbits. The solid line is the MS limit, \mathcal{A}_{\text{{ms}}} , and the dashed line is the triple limit, \mathcal{A}_{\text{{tr}}} ; both are the conservative limits of Shahaf et al. (2023) . Orbits above the dashed line are in class III. See Appendix C for a discussion of the artifacts seen in the M_{1} distribution. 
+ By equation ( 1 ), an orbit is compatible with an MS companion only if \Gamma\leq M_{1}^{1/3}\mathcal{A}_{\text{{ms}}} , with M_{1} in solar masses. The properties of the primary are inferred jointly and are correlated, so we describe them by their joint probability distribution, \pi(\boldsymbol{\theta}) . The probability that an orbit lies below the limit k is 
+ P_{k}=\int F_{\Gamma}\!\left[M_{1}^{1/3}\mathcal{A}_{k}(\boldsymbol{\theta})\right]\pi(\boldsymbol{\theta})\,\mathrm{d}\boldsymbol{\theta}, 
+ (4) 
+ where k is ms or tr , and F_{\Gamma} is the cumulative distribution function of \Gamma . We evaluate the integral numerically, as Section 3.2 describes. We take F_{\Gamma}(x)=\Phi[(x-\Gamma)/\sigma_{\Gamma}] , where \Phi is the standard normal cumulative distribution function. The uncertainty \sigma_{\Gamma} is obtained by first-order propagation of the uncertainties of \alpha , \varpi , and P , including their covariances. The DR3 triage relied on random draws of the orbital elements ( Shahaf et al., 2023 ) . We do not use such draws, because for a near-circular orbit they overestimate both \Gamma and its uncertainty. The catalog lists P_{\text{{ms}}} and P_{\text{{tr}}} . A threshold chosen by the user, p_{0} , converts these probabilities into a class: an MS companion is excluded when P_{\text{{ms}}}<p_{0} , and a close pair of MS stars when P_{\text{{tr}}}<p_{0} . 
+ 2.2 Color excess 
+ The astrometric triage rules out a luminous companion on the basis of the orbit. The color of the system provides an independent test. A luminous companion adds light, mostly at red wavelengths, whereas a WD adds almost none at optical wavelengths. Shahaf et al. (2024) applied this test to the orbits for which a single MS companion is excluded: a red color excess indicated a probable triple, and the absence of a red excess a probable WD companion. 
+ The color excess, CE, is the excess of the observed, dereddened \mathrm{BP}-\mathrm{RP} color over the color of a single MS star of the same absolute G magnitude, metallicity, and age, 
+ \mathrm{CE}=(\mathrm{BP}-\mathrm{RP})_{0}-(\mathrm{BP}-\mathrm{RP})_{\mathrm{MS}}(M_{G},Z,t), 
+ (5) 
+ which is positive when the system is redder than the single star. The color of the single star is taken from an isochrone, and the excess is corrected by a zero point that is measured from single field stars (Appendix A ). In what follows, the color excess refers to the corrected value. For each system, the catalog lists the excess before and after this correction, and its uncertainty. As with p_{0} , the user chooses the threshold that separates the systems with a red excess from those without. 
+ The color excess is only a simple proxy for the light of a companion: it assumes that the primary is a single MS star, and it uses a single color. Moreover, the extinction and the metallicity come from a fit that also assumes a single star. These fitted parameters can therefore absorb part of the light of a companion, in which case the excess is underestimated. Later versions of the catalog will replace this proxy with a joint fit of the primary and each type of companion to the full SED. 
+ 3 The GAMS catalog 
+ The catalog ingests the Gaia astrometric orbits and supporting data, such as the color excess. A set of recipes , each of which specifies the limits, the models, and the version of the code, converts these data into value-added quantities, which are stored for each combination of orbit and recipe (Appendix B ). The structure of the catalog is fixed, whereas its content grows: each new version adds orbits and recipes and receives a Zenodo DOI 2 2 
+ 2 
+ The latest version of the catalog is always at https://doi.org/10.5281/zenodo.25026068 , so that it is citable. The online service provides the released files, unchanged, through TAP and a cone search. 
+ 3.1 Data and value-added quantities 
+ The first version ingests the formal orbital solutions of the Gaia DR4 non-single-star tables, and each entry states the type of its orbital solution. The quality of an orbit is described by its significance (the semimajor axis divided by its uncertainty), a goodness-of-fit statistic, and quality flags. 
+ For each orbit, the catalog lists \Gamma , \mathcal{A} , P_{\text{{ms}}} , P_{\text{{tr}}} , and the color excess, with their uncertainties, the flags of the orbit quality ( Halbwachs et al., 2023 ; Gaia Collaboration et al., 2024 ) , and a status that gives the reason whenever a probability is missing (Table 2 ). The probabilities depend on the adopted limits, for which the design of the catalog foresees two kinds of recipe. The baseline recipe uses the conservative limits of the DR3 triage ( Shahaf et al., 2023 ) , which allows a direct comparison with the earlier results. In the second kind of recipe, the limits of each system are computed from its own properties, \boldsymbol{\theta} , which are obtained from a fit to its SED. The first version includes only the baseline limits, applied with two different estimates of M_{1} (Section 3.2 ). The catalog also gives the astrometric periodogram and the coupling of the orbit with the scan angle of Gaia ( Binnenfeld et al., 2023 ; Binnenfeld et al., 2026 ) , which test whether the orbit could be an artifact of the scanning geometry ( Holl et al., 2023 ) . 
+ 3.2 The first version and planned extensions 
+ In the first version of the catalog, the limits are the conservative limits of Shahaf et al. (2023) , which depend on M_{1} only and are defined for 0.2\leq M_{1}/M_{\odot}\leq 2.0 . The distribution \pi(\boldsymbol{\theta}) of equation ( 4 ) then reduces to the distribution of M_{1} alone, which we take to be a split normal distribution whose 16th and 84th percentiles are those of the DR4 non-single star (NSS) tables’ mass estimate (Appendix C ). Only the part of the distribution of M_{1} that lies inside the range of the limits enters the probabilities, and the catalog lists the fraction that lies outside it. A second recipe repeats the triage with the FLAME GSP-Phot mass (Appendix C ) for the primaries that FLAME places on the MS. The color excess uses the Gaia photometry and the GSP-Phot parameters (Appendix A ). In this letter, we provisionally consider a source to have no red excess when its color excess, computed with the 2 Gyr isochrone, is below 2\sigma , and to have a red excess otherwise. Because the uncertainties of bright sources underestimate the scatter of single stars, \sigma is the larger of the uncertainty of the excess and the scatter of single field stars of the same M_{G} (Appendix A ). No color excess is given for sources brighter than M_{G}=4 . 
+ Later versions will replace the conservative limits with limits computed for each primary individually, from a fit to its SED. The SED will be extended to the ultraviolet with GALEX, where a hot WD is easier to detect, and to the infrared with 2MASS, AllWISE, and SPHEREx, where a cool companion contributes most. Later versions will also add orbits that are fitted independently to the DR4 epoch astrometry, with other models or priors or jointly with radial velocities, as well as tests for close neighboring sources, and measurements of various chemical abundances. Finally, they will extend the triage to a wider range of primary masses and to evolved primaries, for which the triage is less sensitive. 
+ 4 White dwarfs, neutron stars, and the mass gap 
+ Figure 2: Companion mass, M_{2} =q_{\min}M_{1} , of the 3644 class-III sources at p_{0}=0.01 of Table 3 , computed under the assumption that the companion is dark ( \mathcal{S}=0 in equation ( 2 ); Section 4 ). (a) Distribution of M_{2} in bins of equal width in \log M_{2} ; the inset shows 0.88 – 2.0\,M_{\odot} in linear bins of 0.075\,M_{\odot} . (b) Eccentricity versus M_{2} . Blue: 25 of the 26 DR4 black holes of Gaia Collaboration et al. (2026b) , plotted at the masses given in that paper; Gaia-BH4, which has a short orbit, is not shown. The black holes among the sources of the sample are drawn only in blue. Orange: the DR3 NS candidates of El-Badry et al. (2024b) , plotted at their DR4 M_{2} (ticks in panel a). Nineteen of the 21 are in the sample (circles). Gaia NS1 (diamond) is in class III but not in the sample, because its DR4 primary mass carries the mass flag M; it is plotted at the M_{2} from that mass. J0553 - 1349 has no DR4 orbit. 
+ Figure 2 shows the companion masses of the sources in the first version of the catalog that are in class III at p_{0}=0.01 and pass the selection of Table 3 . This selection is applied only for the presentation in this letter; no cut is applied to the catalog itself. The triage places in class III every known NS and black-hole companion for which it gives a DR4 result (Appendix D ). In class III, the companion is neither an MS star nor a close binary of two MS stars. We therefore assume that it is dark, setting \mathcal{S}=0 in equation ( 2 ), and obtain its mass as M_{2}=q_{\min}M_{1} , where q_{\min} is the mass ratio that equation ( 2 ) gives for \mathcal{S}=0 . If the companion emits some light, this mass is a lower limit. 
+ The distribution of the companion masses has two peaks. We therefore split the class-III sources at M_{2}=0.9\,M_{\odot} , into 3162 sources below this mass and 482 above it (Table 3 ). The median eccentricity is 0.09 in the low-mass group and 0.52 in the high-mass group. Of the sources in each group for which a color excess is available, about 89% and 90%, respectively, show no red excess (see discussion in Section 5 ). The periods, eccentricities, and sky positions of these sources can be explored in the online catalog. The smallest companion mass that places a source in class III increases with the primary mass, from about 0.4\,M_{\odot} at M_{1}=0.5\,M_{\odot} to about 1.0\,M_{\odot} at M_{1}=0.9\,M_{\odot} , so the two peaks of Figure 2 a are partly a product of the selection. 
+ The selection cannot, however, produce the step in eccentricity at a companion mass of about 0.9\,M_{\odot} . Among the primary sources with M_{1}<0.6\,M_{\odot} , for which the class-III limit lies below 0.5\,M_{\odot} , making the triage sensitive to both low- and high-mass companions, the median eccentricity nevertheless rises from about 0.1 at companion masses below 0.8\,M_{\odot} to about 0.6 above 0.9\,M_{\odot} (106 sources). 
+ When an NS forms, the sudden mass loss and the natal kick change both the orbit and the center-of-mass velocity of the surviving binary. This could, naively, explain the high eccentricities of the systems above 0.9\,M_{\odot} . However, an event that makes the orbit eccentric also gives the binary a systemic velocity. For given component masses and mass loss, the recoil from mass loss scales with the pre-collapse orbital speed ( Blaauw, 1961 ) . A tighter initial orbit therefore gives a larger mass-loss recoil, although the natal kick can either enhance or reduce the net recoil. The dispersion of the vertical motions of the systems relative to the Galactic plane, \sigma_{W} , tests this explanation (Figure 3 ). We measure \sigma_{W} in two ways: from the tangential velocities, which every source has, and from the full space velocity, for the sources with a radial velocity. 
+ Taken as a whole, the population above 0.9\,M_{\odot} is kinematically colder than the population below it. Single field stars of the same primary mass have \sigma_{W}\approx 20  km s -1 , nearly constant from 0.3 to 1\,M_{\odot} (gray band in Figure 3 ). From about 0.7\,M_{\odot} upward, the population above 0.9\,M_{\odot} lies on this band, and the population below it lies about 8–10 km s -1 above. The WD binaries are therefore hotter than single stars of their primary mass, possibly because they are older. Where the primary masses of the two populations overlap, the massive population lies between the band and the WD binaries, and its velocity dispersion agrees with that of the WD binaries to within about 1.5\sigma . The difference between the two populations is therefore not established from the primary mass alone. The tangential measure leaves out the sources that move faster than 150 km s -1 on the sky (Appendix E ). Figure 3 gives their number in each bin. They are about 4–5% of each population, both below and above 0.9\,M_{\odot} , which implies that the population above 0.9\,M_{\odot} has no excess of fast systems that a strong kick would produce.
+Since the population above 0.9\,M_{\odot} moves like single stars of the same mass, most of its \sigma_{W} is probably due to disk heating, and the typical systemic velocity imparted when the companion formed cannot be several times larger than this dispersion. 
+ Figure 3: Vertical velocity dispersion, \sigma_{W} , of the sources of Table 3 (Appendix E ). The dispersion is shown against the primary mass. Filled symbols: \sigma_{W} from the tangential velocities of all sources. Open symbols, offset to the right: \sigma_{W} from the full space velocity of the sources with a radial velocity. Black circles: M_{2}\geq 0.9\,M_{\odot} ; gray squares: M_{2}<0.9\,M_{\odot} . Gray band: \sigma_{W} of single field stars matched to these sources in parallax, G , and |b| , against their FLAME mass. The band spans the two measures of \sigma_{W} . The numbers above the points give, for the filled symbols, the number of sources in each bin and, in parentheses, the number left out by the cut at 150 km s -1 , in the upper row for M_{2}<0.9\,M_{\odot} and in the lower row for M_{2}\geq 0.9\,M_{\odot} . A bin is not drawn with fewer than 25 sources (filled) or 20 sources (open). The horizontal bars give the bin width. 
+ Figure 4: Color-magnitude diagram of the class-III sources of Table 3 (white circles), (a) with M_{2}<0.9\,M_{\odot} and (b) with M_{2}\geq 0.9\,M_{\odot} . Gray: the logarithmic density of the Gaia DR4 sources within 100 pc, with no extinction correction. The subscript 0 holds for the class-III sources only: their magnitude and color are corrected for the extinction of GSP-Phot, and their parallax for the bias. The number of sources is given in each panel. 
+ Figure 4 shows where the primaries of the class-III sources lie in the color-magnitude diagram, against the sources within 100 pc. A luminous MS companion makes a system brighter than a single star of the same color, so a system with such a companion lies above the single-star sequence. In both mass groups the class-III sources lie on the sequence or below it, with few exceptions. The diagram therefore shows no direct sign of a luminous companion. This statement is qualitative; the quantitative test is the color excess (Section 2.2 ). Below 0.9\,M_{\odot} , the primaries lie at M_{G,0}\approx 6 –11, along the lower edge of the sequence. Above 0.9\,M_{\odot} , they lie at M_{G,0}\approx 3 –7, on its blue side. 
+ About 300 sources have companion masses of 1.2– 2.5\,M_{\odot} , which we refer to as the NS range. Its lower edge is at the rise of the distribution in Figure 2 . The DR3 NS candidates ( El-Badry et al., 2024b ) span 1.25– 1.9\,M_{\odot} ; this narrower range alone holds about an order of magnitude more sources than the 21 DR3 candidates. Of the 240 sources in the NS range for which a color excess is available, about 220 show no red excess. The count depends on the threshold: the NS range holds about 230 sources at p_{0}=0.001 and about 500 at p_{0}=0.5 . Above the NS range, the mass gap is nearly empty. Within 2 kpc, no source with an orbit significance above 6 lies between 2.5\,M_{\odot} and the lightest credible source above it, at 7.0\,M_{\odot} (Section 5 ). 
+ 5 Summary and discussion 
+ We presented the GAMS catalog, a unified and versioned database of the triage of the Gaia DR4 astrometric orbits. For each orbit, the catalog lists the triage probabilities and the color excess, but it applies no selection. The first version uses the formal DR4 orbital solutions and the conservative limits of the DR3 triage ( Shahaf et al., 2023 ) . 
+ In the first version, the sources for which both types of luminous companions are excluded form two populations. The population below 0.9\,M_{\odot} is consistent with WD companions, and extends the WD sample of DR3 ( Shahaf et al., 2023 ; Shahaf et al., 2024 ) to the larger volume and the longer baseline of DR4. The population above 0.9\,M_{\odot} differs from the population below it in its eccentricities, and not only in its companion masses. Its NS candidates turn the NS companions of MS stars into a sample for population studies. The mass distribution of these candidates ends near 2.2\,M_{\odot} . Within 2 kpc, the number of sources with an orbit significance above 6 falls by about two orders of magnitude from the companion-mass bin 1.25– 1.5\,M_{\odot} to the bin 2.0– 2.25\,M_{\odot} , and no such source lies between 2.5 and 7.0\,M_{\odot} , the mass of the lightest black hole of the sample. 
+ Eight sources of this sample have companion masses of 7– 17\,M_{\odot} and an orbit significance above 6. If black holes were equally common, per unit \log M_{2} , at lower masses, we would expect a few such sources in the gap. We find none. The probability of this is at most a few percent. This estimate does not account for selection effects, which further studies should include. We consider it suggestive evidence for the mass gap, obtained from dark companions that were all identified by a single triage. 
+ The sample of NS candidates may also constrain how such binaries form. An NS that is now on an orbit with a period of years can have reached this orbit in one of two ways. Either the binary was already wide before the core collapse, or it was close and the collapse widened it. If the binary was already wide, its orbital speed was a few tens of km s -1 , and a natal kick much larger than this speed would have unbound the pair. A kick drawn from the Maxwellian velocity distribution of single pulsars ( Hobbs et al., 2005 ) is below 60 km s -1 with a probability of only about 0.003 ( Baibhav et al., 2026 ) . If the binary was instead close, mass loss and a weak kick could have widened it, but only up to a limit. The new orbit must pass through the position at which the collapse occurred, so its periastron distance, a(1-e) , cannot exceed the separation before the collapse. 
+ The eccentricities constrain the collapse further. Without a kick, the mass loss alone makes the orbit more eccentric the more mass is lost, and it unbinds the binary when more than half of the total mass is lost ( Blaauw, 1961 ) . In that case, a progenitor of a few M_{\odot} would leave either an extremely eccentric orbit or no binary at all. The observed eccentricities, e=0.3 –0.8, therefore favor a kick directed against the orbital motion, as inferred for the DR3 candidates ( Shariat et al., 2026a ) . The systemic velocity is the sum of a term from the kick and a term from the mass loss ( Disberg et al., 2026 ) , and for a kick directed against the orbital motion the two terms add. A collapse should therefore leave the binary with a systemic velocity, whether the final orbit is eccentric or not. Nevertheless, the population above 0.9\,M_{\odot} moves like single field stars of the same primary mass (Figure 3 ; Appendix E ). 
+ The disk-like kinematics of this population show that the collapse did not leave these binaries with a large systemic velocity. For the NSs among them, this favors a formation without a strong kick and without the large recoil of a close binary. The kinematics are consistent with the kick model fitted to the orbits of the DR3 candidates, which predicts a median systemic velocity below the velocity dispersion of the disk ( Shariat et al., 2026a ) . As for individual systems ( Nagarajan and El-Badry, 2025 ) , disk-like kinematics exclude only systemic velocities well above this dispersion. If these binaries were already wide before the collapse, two questions follow: how they avoided a spiral-in when the progenitor became a giant ( El-Badry et al., 2024b ) , and how they then remained bound through the natal kick. 
+ Alternatively, some of the companions may not have formed by core collapse at all. When the inner binary of a triple merges, the merger product can be a massive WD, as proposed for IK Peg ( Hallakoun et al., 2026 ) , marked by barium enrichment of the MS star, or collapse to an NS (Hallakoun et al., in preparation). The physical interpretation of this population therefore remains open. In addition, not all NS candidates are NSs. About 40% of the orbits in the DR3 astrometric candidates were not confirmed by the spectroscopic follow-up ( El-Badry et al., 2026 ) , massive WDs occupy the same mass range ( Yamaguchi et al., 2024a ) , and one candidate near 1.3\,M_{\odot} may be a close pair of WDs ( El-Badry et al., 2026 ) . 
+ Conclusions about these populations, and above all the extraordinary ones, require that the orbits be real with high probability. DR4 improves on DR3 in this respect. Its epoch astrometry allows each orbit to be tested individually. The reliability and the selection effects of the DR4 orbits are, however, still being assessed. 
+ Two caveats apply to the tests of the populations described in this work. First, the kinematic test is limited (Appendix E ). The measure that includes the radial velocity uses only the brighter sources, which have more massive primaries, and for most of them the radial velocity is a mean over the observing epochs that includes part of the orbital motion. The values of \sigma_{W} are therefore tentative. Second, a minority of the sources above 0.9\,M_{\odot} show a red color excess (Section 2.2 ). A luminous companion, such as an inner pair of MS stars, can cause such an excess, but for many of them a mismatched isochrone is the more likely cause. About half have primaries of nearly one solar mass, close to the turn-off mass of the Galactic disk, where age, mass, and metallicity are degenerate on the color-magnitude diagram (compare the two PARSEC isochrones in Figure 6 b). An older, more evolved primary is redder than the young isochrone that we use, and registers as an excess. The same degeneracy affects the primary-mass distribution near one solar mass (Appendix C ). For the sources with lower primary masses, a luminous companion remains possible. 
+ The next versions will address each of these points. They will add orbits fitted independently to the epoch astrometry and tests for spurious orbits. They will replace the DR4 masses and the conservative limits with a fit of each primary, and each type of companion, to its SED, which also tests for the light of a companion. And they will add an astrophysical classification and chemical composition. These steps will test the validity of the mass gap and measure its properties. The first version shows the gap in the counts within 2 kpc. With models of the selection function ( El-Badry et al., 2024a ; Lam et al., 2025 , e.g.,) , the catalog can then serve both the follow-up of individual systems and the study of the WD and NS populations ( Yamaguchi et al., 2026 ; Shariat et al., 2026b , e.g.,) . 
+ Acknowledgements. 
+We thank Chen Tishler and Eli Brody for their help in setting up the https://gams-triage.org/ website. We thank Morgan Fouesneau, Boaz Katz, Dan Maoz, and Eran Ofek for helpful discussions. We thank Mitchel Stoop for organizing the productive MPIA Gaia Fest which enabled this work.
+N.H. acknowledges support from the Planning & Budgeting Committee of the Israeli Council for Higher Education.
+S.S., J.M.H. and H.W.R. acknowledge support from the European Research Council for the ERC Advanced Grant (101054731).
+This work has made use of data from the European Space Agency (ESA) mission Gaia ( https://www.cosmos.esa.int/gaia ), processed by the Gaia Data Processing and Analysis Consortium (DPAC, https://www.cosmos.esa.int/web/gaia/dpac/consortium ). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement.
+This work made use of astroquery ( Ginsburg et al., 2019 ) , Astropy ( Astropy Collaboration et al., 2013 ; Astropy Collaboration et al., 2018 ; Astropy Collaboration et al., 2022 ) , NumPy ( Harris et al., 2020 ) , SciPy ( Virtanen et al., 2020 ) , Matplotlib ( Hunter, 2007 ) , and TOPCAT ( Taylor, 2005 ) .
+ References 
+ Arenou et al. (2026) 
+ F. Arenou, C. Babusiaux, Y. Damerdji, et al. 
+ Gaia DR4 documentation Chapter 11: Non-single stars .
+ In Gaia DR4 documentation ,
+ Note: Online at https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu4nss/index.html 
+ Cited by: Appendix C .
+ Astropy Collaboration et al. (2018) 
+ Astropy Collaboration, A. M. Price-Whelan, B. M. Sipőcz, H. M. Günther, P. L. Lim, S. M. Crawford, S. Conseil, D. L. Shupe, M. W. Craig, N. Dencheva, A. Ginsburg, J. T. VanderPlas, L. D. Bradley, D. Pérez-Suárez, M. de Val-Borro, T. L. Aldcroft, K. L. Cruz, T. P. Robitaille, E. J. Tollerud, C. Ardelean, T. Babej, Y. P. Bach, M. Bachetti, A. V. Bakanov, S. P. Bamford, G. Barentsen, P. Barmby, A. Baumbach, K. L. Berry, F. Biscani, M. Boquien, K. A. Bostroem, L. G. Bouma, G. B. Brammer, E. M. Bray, H. Breytenbach, H. Buddelmeijer, D. J. Burke, G. Calderone, J. L. Cano Rodríguez, M. Cara, J. V. M. Cardoso, S. Cheedella, Y. Copin, L. Corrales, D. Crichton, D. D’Avella, C. Deil, É. Depagne, J. P. Dietrich, A. Donath, M. Droettboom, N. Earl, T. Erben, S. Fabbro, L. A. Ferreira, T. Finethy, R. T. Fox, L. H. Garrison, S. L. J. Gibbons, D. A. Goldstein, R. Gommers, J. P. Greco, P. Greenfield, A. M. Groener, F. Grollier, A. Hagen, P. Hirst, D. Homeier, A. J. Horton, G. Hosseinzadeh, L. Hu, J. S. Hunkeler, Ž. Ivezić, A. Jain, T. Jenness, G. Kanarek, S. Kendrew, N. S. Kern, W. E. Kerzendorf, A. Khvalko, J. King, D. Kirkby, A. M. Kulkarni, A. Kumar, A. Lee, D. Lenz, S. P. Littlefair, Z. Ma, D. M. Macleod, M. Mastropietro, C. McCully, S. Montagnac, B. M. Morris, M. Mueller, S. J. Mumford, D. Muna, N. A. Murphy, S. Nelson, G. H. Nguyen, J. P. Ninan, M. Nöthe, S. Ogaz, S. Oh, J. K. Parejko, N. Parley, S. Pascual, R. Patil, A. A. Patil, A. L. Plunkett, J. X. Prochaska, T. Rastogi, V. Reddy Janga, J. Sabater, P. Sakurikar, M. Seifert, L. E. Sherbert, H. Sherwood-Taylor, A. Y. Shih, J. Sick, M. T. Silbiger, S. Singanamalla, L. P. Singer, P. H. Sladen, K. A. Sooley, S. Sornarajah, O. Streicher, P. Teuben, S. W. Thomas, G. R. Tremblay, J. E. H. Turner, V. Terrón, M. H. van Kerkwijk, A. de la Vega, L. L. Watkins, B. A. Weaver, J. B. Whitmore, J. Woillez, V. Zabalza, and Astropy Contributors 
+ The Astropy Project: Building an Open-science Project and Status of the v2.0 Core Package .
+ AJ 156 ( 3 ), pp. 123 .
+ External Links: Document ,
+ 1801.02634 ,
+ ADS entry 
+ Cited by: Appendix E ,
+ §5 .
+ Astropy Collaboration et al. (2022) 
+ Astropy Collaboration, A. M. Price-Whelan, P. L. Lim, N. Earl, N. Starkman, L. Bradley, D. L. Shupe, A. A. Patil, L. Corrales, C. E. Brasseur, M. Nöthe, A. Donath, E. Tollerud, B. M. Morris, A. Ginsburg, E. Vaher, B. A. Weaver, J. Tocknell, W. Jamieson, M. H. van Kerkwijk, T. P. Robitaille, B. Merry, M. Bachetti, H. M. Günther, T. L. Aldcroft, J. A. Alvarado-Montes, A. M. Archibald, A. Bódi, S. Bapat, G. Barentsen, J. Bazán, M. Biswas, M. Boquien, D. J. Burke, D. Cara, M. Cara, K. E. Conroy, S. Conseil, M. W. Craig, R. M. Cross, K. L. Cruz, F. D’Eugenio, N. Dencheva, H. A. R. Devillepoix, J. P. Dietrich, A. D. Eigenbrot, T. Erben, L. Ferreira, D. Foreman-Mackey, R. Fox, N. Freij, S. Garg, R. Geda, L. Glattly, Y. Gondhalekar, K. D. Gordon, D. Grant, P. Greenfield, A. M. Groener, S. Guest, S. Gurovich, R. Handberg, A. Hart, Z. Hatfield-Dodds, D. Homeier, G. Hosseinzadeh, T. Jenness, C. K. Jones, P. Joseph, J. B. Kalmbach, E. Karamehmetoglu, M. Kałuszyński, M. S. P. Kelley, N. Kern, W. E. Kerzendorf, E. W. Koch, S. Kulumani, A. Lee, C. Ly, Z. Ma, C. MacBride, J. M. Maljaars, D. Muna, N. A. Murphy, H. Norman, R. O’Steen, K. A. Oman, C. Pacifici, S. Pascual, J. Pascual-Granado, R. R. Patil, G. I. Perren, T. E. Pickering, T. Rastogi, B. R. Roulston, D. F. Ryan, E. S. Rykoff, J. Sabater, P. Sakurikar, J. Salgado, A. Sanghi, N. Saunders, V. Savchenko, L. Schwardt, M. Seifert-Eckert, A. Y. Shih, A. S. Jain, G. Shukla, J. Sick, C. Simpson, S. Singanamalla, L. P. Singer, J. Singhal, M. Sinha, B. M. Sipőcz, L. R. Spitler, D. Stansby, O. Streicher, J. Šumak, J. D. Swinbank, D. S. Taranu, N. Tewary, G. R. Tremblay, M. de Val-Borro, S. J. Van Kooten, Z. Vasović, S. Verma, J. V. de Miranda Cardoso, P. K. G. Williams, T. J. Wilson, B. Winkel, W. M. Wood-Vasey, R. Xue, P. Yoachim, C. Zhang, A. Zonca, and Astropy Project Contributors 
+ The Astropy Project: Sustaining and Growing a Community-oriented Open-source Project and the Latest Major Release (v5.0) of the Core Package .
+ ApJ 935 ( 2 ), pp. 167 .
+ External Links: Document ,
+ 2206.14220 ,
+ ADS entry 
+ Cited by: Appendix E ,
+ §5 .
+ Astropy Collaboration et al. (2013) 
+ Astropy Collaboration, T. P. Robitaille, E. J. Tollerud, P. Greenfield, M. Droettboom, E. Bray, T. Aldcroft, M. Davis, A. Ginsburg, A. M. Price-Whelan, W. E. Kerzendorf, A. Conley, N. Crighton, K. Barbary, D. Muna, H. Ferguson, F. Grollier, M. M. Parikh, P. H. Nair, H. M. Unther, C. Deil, J. Woillez, S. Conseil, R. Kramer, J. E. H. Turner, L. Singer, R. Fox, B. A. Weaver, V. Zabalza, Z. I. Edwards, K. Azalee Bostroem, D. J. Burke, A. R. Casey, S. M. Crawford, N. Dencheva, J. Ely, T. Jenness, K. Labrie, P. L. Lim, F. Pierfederici, A. Pontzen, A. Ptak, B. Refsdal, M. Servillat, and O. Streicher 
+ Astropy: A community Python package for astronomy .
+ A&A 558 , pp. A33 .
+ External Links: Document ,
+ 1307.6212 ,
+ ADS entry 
+ Cited by: Appendix E ,
+ §5 .
+ Baibhav et al. (2026) 
+ V. Baibhav, A. Gruzinov, and Y. Levin 
+ Pulsar Rockets and Gaia Neutron Star Binaries .
+ ApJ 1002 ( 1 ), pp. 67 .
+ External Links: Document ,
+ 2507.05602 ,
+ ADS entry 
+ Cited by: §5 .
+ Binnenfeld et al. (2026) 
+ A. Binnenfeld, S. Shahaf, R. I. Anderson, H.-W. Rix, and S. Zucker 
+ Mitigating scanning-induced systematics in HIPPARCOS and implications for Gaia astrometry .
+ A&A 715 , pp. A330 .
+ External Links: Document ,
+ 2611.08282 ,
+ ADS entry 
+ Cited by: §3.1 .
+ Binnenfeld et al. (2023) 
+ A. Binnenfeld, S. Shahaf, and S. Zucker 
+ Model-independent periodogram for scanning astrometry .
+ A&A 675 , pp. A124 .
+ External Links: Document ,
+ 2306.05063 ,
+ ADS entry 
+ Cited by: §3.1 .
+ Blaauw (1961) 
+ A. Blaauw 
+ On the origin of the O- and B-type stars with high velocities (the “run-away” stars), and some related problems .
+ Bull. Astron. Inst. Netherlands 15 , pp. 265–290 .
+ External Links: ADS entry 
+ Cited by: §4 ,
+ §5 .
+ Bovy (2015) 
+ J. Bovy 
+ galpy: A python Library for Galactic Dynamics .
+ ApJS 216 ( 2 ), pp. 29 .
+ External Links: Document ,
+ 1412.3451 ,
+ ADS entry 
+ Cited by: Appendix E .
+ Bressan et al. (2012) 
+ A. Bressan, P. Marigo, Léo. Girardi, B. Salasnich, C. Dal Cero, S. Rubele, and A. Nanni 
+ PARSEC: stellar tracks and isochrones with the PAdova and TRieste Stellar Evolution Code .
+ MNRAS 427 ( 1 ), pp. 127–145 .
+ External Links: Document ,
+ 1208.4498 ,
+ ADS entry 
+ Cited by: Appendix A ,
+ Appendix C .
+ Buder et al. (2025) 
+ S. Buder, J. Kos, X. E. Wang, et al. 
+ The GALAH survey: Data release 4 .
+ PASA 42 , pp. e051 .
+ External Links: Document ,
+ 2409.19858 ,
+ ADS entry 
+ Cited by: Appendix C .
+ Chabrier (2001) 
+ G. Chabrier 
+ The Galactic Disk Mass Budget. I. Stellar Mass Function and Density .
+ ApJ 554 ( 2 ), pp. 1274–1281 .
+ External Links: Document ,
+ astro-ph/0107018 ,
+ ADS entry 
+ Cited by: Appendix C .
+ Chen et al. (2015) 
+ Y. Chen, A. Bressan, L. Girardi, P. Marigo, X. Kong, and A. Lanza 
+ PARSEC evolutionary tracks of massive stars up to 350 M {}_{\odot} at metallicities 0.0001 \leq Z \leq 0.04 .
+ MNRAS 452 ( 1 ), pp. 1068–1080 .
+ External Links: Document ,
+ 1506.01681 ,
+ ADS entry 
+ Cited by: Appendix A .
+ Chen et al. (2014) 
+ Y. Chen, L. Girardi, A. Bressan, P. Marigo, M. Barbieri, and X. Kong 
+ Improving PARSEC models for very low mass stars .
+ MNRAS 444 ( 3 ), pp. 2525–2543 .
+ External Links: Document ,
+ 1409.0322 ,
+ ADS entry 
+ Cited by: Appendix A .
+ Chen et al. (2019) 
+ Y. Chen, L. Girardi, X. Fu, A. Bressan, B. Aringer, P. Dal Tio, G. Pastorelli, P. Marigo, G. Costa, and X. Zhang 
+ YBC: a stellar bolometric corrections database with variable extinction coefficients. Application to PARSEC isochrones .
+ A&A 632 , pp. A105 .
+ External Links: Document ,
+ 1910.09037 ,
+ ADS entry 
+ Cited by: Appendix A .
+ Creevey et al. (2026) 
+ O. L. Creevey, L. Casamiquela, Y. Lebreton, C. Ordenovic, F. Thévenin, M. Fouesneau, R. Andrae, C. A. L. Bailer-Jones, F. Pailler, B. Pichon, C. Babusiaux, A. Barbier, N. Baudeau, N. Brouillet, S. Cassisi, B. Edvardsson, O. Kochukhov, G. Kordopatis, A. C. Lanzafame, A. J. Korn, S. Meszaros, C. Navarrete, C. Robin, R. Sordo, C. Soubiran, and D. R. Reese 
+ Stellar masses and ages in Gaia Data Release 4 from the Final Luminosity Age Mass Estimator algorithm .
+ A&A 714 , pp. A344 .
+ External Links: Document ,
+ 2607.00264 ,
+ ADS entry 
+ Cited by: Appendix C ,
+ Appendix E .
+ Dehnen and Binney (1998) 
+ W. Dehnen and J. J. Binney 
+ Local stellar kinematics from HIPPARCOS data .
+ MNRAS 298 ( 2 ), pp. 387–394 .
+ External Links: Document ,
+ astro-ph/9710077 ,
+ ADS entry 
+ Cited by: Appendix E .
+ Disberg et al. (2026) 
+ P. Disberg, I. Mandel, and R. Hirai 
+ The Kick Velocities of Neutron Stars in Binary Systems .
+ arXiv e-prints , pp. arXiv:2608.19690 .
+ External Links: Document ,
+ 2608.19690 ,
+ ADS entry 
+ Cited by: §5 .
+ El-Badry et al. (2024a) 
+ K. El-Badry, C. Lam, B. Holl, J. Halbwachs, H. Rix, T. Mazeh, and S. Shahaf 
+ A generative model for Gaia astrometric orbit catalogs: selection functions for binary stars, giant planets, and compact object companions .
+ The Open Journal of Astrophysics 7 , pp. 100 .
+ External Links: Document ,
+ 2411.00088 
+ Cited by: §5 .
+ El-Badry et al. (2026) 
+ K. El-Badry, D. W. Latham, H. Rix, A. Bieryla, L. A. Buchhave, S. Shahaf, T. Mazeh, J. Müller-Horn, P. Nagarajan, N. Yamaguchi, C. Y. Lam, D. Rowan, J. D. Simon, J. R. Lu, and H. Isaacson 
+ Spectroscopic follow-up of compact object binary candidates from Gaia DR3: White dwarfs, neutron stars, black holes, and the parallax zeropoint .
+ The Open Journal of Astrophysics 9 , pp. 72274 .
+ External Links: Document ,
+ 2608.06453 ,
+ ADS entry 
+ Cited by: §1 ,
+ §5 .
+ El-Badry et al. (2024b) 
+ K. El-Badry, H. Rix, D. W. Latham, S. Shahaf, T. Mazeh, A. Bieryla, L. A. Buchhave, R. Andrae, N. Yamaguchi, H. Isaacson, A. W. Howard, A. Savino, and I. V. Ilyin 
+ A population of neutron star candidates in wide orbits from Gaia astrometry .
+ The Open Journal of Astrophysics 7 , pp. 58 .
+ External Links: Document ,
+ 2405.00089 
+ Cited by: Appendix D ,
+ §1 ,
+ §1 ,
+ Figure 2 ,
+ §4 ,
+ §5 .
+ El-Badry et al. (2023) 
+ K. El-Badry, H. Rix, E. Quataert, A. W. Howard, H. Isaacson, J. Fuller, K. Hawkins, K. Breivik, K. W. K. Wong, A. C. Rodriguez, C. Conroy, S. Shahaf, T. Mazeh, F. Arenou, K. B. Burdge, D. Bashi, S. Faigler, D. R. Weisz, R. Seeburger, S. Almada Monter, and J. Wojno 
+ A Sun-like star orbiting a black hole .
+ MNRAS 518 ( 1 ), pp. 1057–1085 .
+ External Links: Document ,
+ 2209.06833 ,
+ ADS entry 
+ Cited by: §1 .
+ Fabricius et al. (2026) 
+ C. Fabricius, C. Babusiaux, X. Luri, M. Manteiga, T. Muraveva, C. Reylé, F. Spoto, A. Vallenari, F. Anders, T. Antoja, F. Arenou, C. Boeche, D. Bossini, G. Busso, J. M. Carrasco, F. Figueras, A. Garcia-Serrano, A. Garofalo, Ó. Jiménez-Arranz, C. Jordi, I. N. Kallimanis, G. Lecoutre, A. Masip, A. Mohandasan, L. Monti, P. Ramos, A. C. Robin, M. Romero-Gómez, L. Sairam, M. Schölch, M. Semczuk, M. Weiler, and A. Župić 
+ Gaia Data Release 4 Catalogue validation .
+ arXiv e-prints , pp. arXiv:2612.02792 .
+ External Links: Document ,
+ 2612.02792 ,
+ ADS entry 
+ Cited by: §2.1 .
+ Farr et al. (2011) 
+ W. M. Farr, N. Sravan, A. Cantrell, L. Kreidberg, C. D. Bailyn, I. Mandel, and V. Kalogera 
+ The Mass Distribution of Stellar-mass Black Holes .
+ ApJ 741 , pp. 103 .
+ External Links: Document ,
+ 1011.1459 
+ Cited by: §1 .
+ Gaia Collaboration et al. (2023a) 
+ Gaia Collaboration, F. Arenou, C. Babusiaux, M. A. Barstow, S. Faigler, A. Jorissen, P. Kervella, T. Mazeh, N. Mowlavi, P. Panuzzo, J. Sahlmann, S. Shahaf, A. Sozzetti, N. Bauchet, Y. Damerdji, P. Gavras, P. Giacobbe, E. Gosset, J.-L. Halbwachs, B. Holl, M. G. Lattanzi, N. Leclerc, T. Morel, D. Pourbaix, P. Re Fiorentin, G. Sadowski, D. Ségransan, C. Siopis, D. Teyssier, T. Zwitter, L. Planquart, A. G. A. Brown, A. Vallenari, T. Prusti, J. H. J. de Bruijne, M. Biermann, O. L. Creevey, C. Ducourant, D. W. Evans, L. Eyer, R. Guerra, A. Hutton, C. Jordi, S. A. Klioner, U. L. Lammers, L. Lindegren, X. Luri, F. Mignard, C. Panem, S. Randich, P. Sartoretti, C. Soubiran, P. Tanga, N. A. Walton, C. A. L. Bailer-Jones, U. Bastian, R. Drimmel, F. Jansen, D. Katz, F. van Leeuwen, J. Bakker, C. Cacciari, J. Castañeda, F. De Angeli, C. Fabricius, M. Fouesneau, Y. Frémat, L. Galluccio, A. Guerrier, U. Heiter, E. Masana, R. Messineo, C. Nicolas, K. Nienartowicz, F. Pailler, F. Riclet, W. Roux, G. M. Seabroke, R. Sordo, F. Thévenin, G. Gracia-Abril, J. Portell, M. Altmann, R. Andrae, M. Audard, I. Bellas-Velidis, K. Benson, J. Berthier, R. Blomme, P. W. Burgess, D. Busonero, G. Busso, H. Cánovas, B. Carry, A. Cellino, N. Cheek, G. Clementini, M. Davidson, P. de Teodoro, M. Nuñez Campos, L. Delchambre, A. Dell’Oro, P. Esquej, J. Fernández-Hernández, E. Fraile, D. Garabato, P. García-Lario, R. Haigron, N. C. Hambly, D. L. Harrison, J. Hernández, D. Hestroffer, S. T. Hodgkin, K. Janßen, G. Jevardat de Fombelle, S. Jordan, A. Krone-Martins, A. C. Lanzafame, W. Löffler, O. Marchal, P. M. Marrese, A. Moitinho, K. Muinonen, P. Osborne, E. Pancino, T. Pauwels, A. Recio-Blanco, C. Reylé, M. Riello, L. Rimoldini, T. Roegiers, J. Rybizki, L. M. Sarro, M. Smith, E. Utrilla, M. van Leeuwen, U. Abbas, P. Ábrahám, A. Abreu Aramburu, C. Aerts, J. J. Aguado, M. Ajaj, F. Aldea-Montero, G. Altavilla, M. A. Álvarez, J. Alves, F. Anders, R. I. Anderson, E. Anglada Varela, T. Antoja, D. Baines, S. G. Baker, L. Balaguer-Núñez, E. Balbinot, Z. Balog, C. Barache, D. Barbato, M. Barros, S. Bartolomé, J.-L. Bassilana, U. Becciani, M. Bellazzini, A. Berihuete, M. Bernet, S. Bertone, L. Bianchi, A. Binnenfeld, S. Blanco-Cuaresma, A. Blazere, T. Boch, A. Bombrun, D. Bossini, S. Bouquillon, A. Bragaglia, L. Bramante, E. Breedt, A. Bressan, N. Brouillet, E. Brugaletta, B. Bucciarelli, A. Burlacu, A. G. Butkevich, R. Buzzi, E. Caffau, R. Cancelliere, T. Cantat-Gaudin, R. Carballo, T. Carlucci, M. I. Carnerero, J. M. Carrasco, L. Casamiquela, M. Castellani, A. Castro-Ginard, L. Chaoul, P. Charlot, L. Chemin, V. Chiaramida, A. Chiavassa, N. Chornay, and G. Comoretto 
+ Gaia Data Release 3. Stellar multiplicity, a teaser for the hidden treasure .
+ A&A 674 , pp. A34 .
+ External Links: Document ,
+ 2206.05595 
+ Cited by: §1 .
+ Gaia Collaboration et al. (2026a) 
+ Gaia Collaboration, C. Babusiaux, A. Jorissen, K. Dsilva, et al. 
+ Gaia Data Release 4. Mass-luminosity relation .
+ A&A .
+ Note: in press 
+ External Links: Document 
+ Cited by: Figure 6 ,
+ Appendix C .
+ Gaia Collaboration et al. (2026b) 
+ Gaia Collaboration, T. Mazeh, P. Panuzzo, B. Holl, K. El-Badry, et al. 
+ Gaia Data Release 4: Dormant black holes discovered in binaries .
+ A&A .
+ Note: in press 
+ External Links: Document 
+ Cited by: Appendix D ,
+ §1 ,
+ Figure 2 .
+ Gaia Collaboration et al. (2024) 
+ Gaia Collaboration, P. Panuzzo, T. Mazeh, F. Arenou, B. Holl, E. Caffau, A. Jorissen, C. Babusiaux, P. Gavras, J. Sahlmann, U. Bastian, Ł. Wyrzykowski, L. Eyer, N. Leclerc, N. Bauchet, A. Bombrun, N. Mowlavi, G. M. Seabroke, D. Teyssier, E. Balbinot, A. Helmi, A. G. A. Brown, A. Vallenari, T. Prusti, J. H. J. de Bruijne, A. Barbier, M. Biermann, O. L. Creevey, C. Ducourant, D. W. Evans, R. Guerra, A. Hutton, C. Jordi, S. A. Klioner, U. Lammers, L. Lindegren, X. Luri, F. Mignard, C. Nicolas, S. Randich, P. Sartoretti, R. Smiljanic, P. Tanga, N. A. Walton, C. Aerts, C. A. L. Bailer-Jones, M. Cropper, R. Drimmel, F. Jansen, D. Katz, M. G. Lattanzi, C. Soubiran, F. Thévenin, F. van Leeuwen, R. Andrae, M. Audard, J. Bakker, R. Blomme, J. Castañeda, F. De Angeli, C. Fabricius, M. Fouesneau, Y. Frémat, L. Galluccio, A. Guerrier, U. Heiter, E. Masana, R. Messineo, K. Nienartowicz, F. Pailler, F. Riclet, W. Roux, R. Sordo, G. Gracia-Abril, J. Portell, M. Altmann, K. Benson, J. Berthier, P. W. Burgess, D. Busonero, G. Busso, C. Cacciari, H. Cánovas, J. M. Carrasco, B. Carry, A. Cellino, N. Cheek, G. Clementini, Y. Damerdji, M. Davidson, P. de Teodoro, L. Delchambre, A. Dell’Oro, E. Fraile Garcia, D. Garabato, P. García-Lario, R. Haigron, N. C. Hambly, D. L. Harrison, D. Hatzidimitriou, J. Hernández, D. Hestroffer, S. T. Hodgkin, S. Jamal, G. Jevardat de Fombelle, S. Jordan, A. Krone-Martins, A. C. Lanzafame, W. Löffler, A. Lorca, O. Marchal, P. M. Marrese, A. Moitinho, K. Muinonen, M. Nuñez Campos, I. Oreshina-Slezak, P. Osborne, E. Pancino, T. Pauwels, A. Recio-Blanco, M. Riello, L. Rimoldini, A. C. Robin, T. Roegiers, L. M. Sarro, M. Schultheis, M. Smith, A. Sozzetti, E. Utrilla, M. van Leeuwen, K. Weingrill, U. Abbas, P. Ábrahám, A. Abreu Aramburu, S. Ahmed, G. Altavilla, M. A. Álvarez, F. Anders, R. I. Anderson, E. Anglada Varela, T. Antoja, S. Baig, D. Baines, S. G. Baker, L. Balaguer-Núñez, Z. Balog, C. Barache, M. Barros, M. A. Barstow, S. Bartolomé, D. Bashi, J.-L. Bassilana, N. Baudeau, U. Becciani, L. R. Bedin, I. Bellas-Velidis, M. Bellazzini, W. Beordo, M. Bernet, C. Bertolotto, S. Bertone, L. Bianchi, A. Binnenfeld, S. Blanco-Cuaresma, J. Bland-Hawthorn, A. Blazere, T. Boch, D. Bossini, S. Bouquillon, A. Bragaglia, J. Braine, E. Bratsolis, E. Breedt, A. Bressan, N. Brouillet, E. Brugaletta, B. Bucciarelli, A. G. Butkevich, R. Buzzi, A. Camut, R. Cancelliere, T. Cantat-Gaudin, D. Capilla Guilarte, R. Carballo, T. Carlucci, M. I. Carnerero, J. Carretero, S. Carton, L. Casamiquela, A. Casey, M. Castellani, A. Castro-Ginard, L. Ceraj, V. Cesare, P. Charlot, C. Chaudet, L. Chemin, A. Chiavassa, N. Chornay, and D. Chosson 
+ Discovery of a dormant 33 solar-mass black hole in pre-release Gaia astrometry .
+ A&A 686 , pp. L2 .
+ External Links: Document ,
+ 2404.10486 ,
+ ADS entry 
+ Cited by: Table 2 ,
+ item 3 ,
+ §1 ,
+ §3.1 .
+ Gaia Collaboration et al. (2023b) 
+ Gaia Collaboration, A. Vallenari, A. G. A. Brown, T. Prusti, J. H. J. de Bruijne, F. Arenou, C. Babusiaux, M. Biermann, O. L. Creevey, C. Ducourant, D. W. Evans, L. Eyer, R. Guerra, A. Hutton, C. Jordi, S. A. Klioner, U. L. Lammers, L. Lindegren, X. Luri, F. Mignard, C. Panem, D. Pourbaix, S. Randich, P. Sartoretti, C. Soubiran, P. Tanga, N. A. Walton, C. A. L. Bailer-Jones, U. Bastian, R. Drimmel, F. Jansen, D. Katz, M. G. Lattanzi, F. van Leeuwen, J. Bakker, C. Cacciari, J. Castañeda, F. De Angeli, C. Fabricius, M. Fouesneau, Y. Frémat, L. Galluccio, A. Guerrier, U. Heiter, E. Masana, R. Messineo, N. Mowlavi, C. Nicolas, K. Nienartowicz, F. Pailler, P. Panuzzo, F. Riclet, W. Roux, G. M. Seabroke, R. Sordo, F. Thévenin, G. Gracia-Abril, J. Portell, D. Teyssier, M. Altmann, R. Andrae, M. Audard, I. Bellas-Velidis, K. Benson, J. Berthier, R. Blomme, P. W. Burgess, D. Busonero, G. Busso, H. Cánovas, B. Carry, A. Cellino, N. Cheek, G. Clementini, Y. Damerdji, M. Davidson, P. de Teodoro, M. Nuñez Campos, L. Delchambre, A. Dell’Oro, P. Esquej, J. Fernández-Hernández, E. Fraile, D. Garabato, P. García-Lario, E. Gosset, R. Haigron, J.-L. Halbwachs, N. C. Hambly, D. L. Harrison, J. Hernández, D. Hestroffer, S. T. Hodgkin, B. Holl, K. Janßen, G. Jevardat de Fombelle, S. Jordan, A. Krone-Martins, A. C. Lanzafame, W. Löffler, O. Marchal, P. M. Marrese, A. Moitinho, K. Muinonen, P. Osborne, E. Pancino, T. Pauwels, A. Recio-Blanco, C. Reylé, M. Riello, L. Rimoldini, T. Roegiers, J. Rybizki, L. M. Sarro, C. Siopis, M. Smith, A. Sozzetti, E. Utrilla, M. van Leeuwen, U. Abbas, P. Ábrahám, A. Abreu Aramburu, C. Aerts, J. J. Aguado, M. Ajaj, F. Aldea-Montero, G. Altavilla, M. A. Álvarez, J. Alves, F. Anders, R. I. Anderson, E. Anglada Varela, T. Antoja, D. Baines, S. G. Baker, L. Balaguer-Núñez, E. Balbinot, Z. Balog, C. Barache, D. Barbato, M. Barros, M. A. Barstow, S. Bartolomé, J.-L. Bassilana, N. Bauchet, U. Becciani, M. Bellazzini, A. Berihuete, M. Bernet, S. Bertone, L. Bianchi, A. Binnenfeld, S. Blanco-Cuaresma, A. Blazere, T. Boch, A. Bombrun, D. Bossini, S. Bouquillon, A. Bragaglia, L. Bramante, E. Breedt, A. Bressan, N. Brouillet, E. Brugaletta, B. Bucciarelli, A. Burlacu, A. G. Butkevich, R. Buzzi, E. Caffau, R. Cancelliere, T. Cantat-Gaudin, R. Carballo, T. Carlucci, M. I. Carnerero, J. M. Carrasco, L. Casamiquela, M. Castellani, A. Castro-Ginard, L. Chaoul, P. Charlot, L. Chemin, V. Chiaramida, A. Chiavassa, N. Chornay, G. Comoretto, G. Contursi, W. J. Cooper, T. Cornez, S. Cowell, F. Crifo, M. Cropper, M. Crosta, C. Crowley, C. Dafonte, A. Dapergolas, M. David, P. David, P. de Laverny, F. De Luise, and R. De March 
+ Gaia Data Release 3. Summary of the content and survey properties .
+ A&A 674 , pp. A1 .
+ External Links: Document ,
+ 2208.00211 ,
+ ADS entry 
+ Cited by: §1 .
+ Ginsburg et al. (2019) 
+ A. Ginsburg, B. M. Sipőcz, C. E. Brasseur, P. S. Cowperthwaite, M. W. Craig, C. Deil, J. Guillochon, G. Guzman, S. Liedtke, P. Lian Lim, K. E. Lockhart, M. Mommert, B. M. Morris, H. Norman, M. Parikh, M. V. Persson, T. P. Robitaille, J. Segovia, L. P. Singer, E. J. Tollerud, M. de Val-Borro, I. Valtchanov, J. Woillez, Astroquery Collaboration, and a subset of astropy Collaboration 
+ astroquery: An Astronomical Web-querying Package in Python .
+ AJ 157 ( 3 ), pp. 98 .
+ External Links: Document ,
+ 1901.04520 ,
+ ADS entry 
+ Cited by: §5 .
+ Halbwachs et al. (2023) 
+ J. Halbwachs, D. Pourbaix, F. Arenou, L. Galluccio, P. Guillout, N. Bauchet, O. Marchal, G. Sadowski, and D. Teyssier 
+ Gaia Data Release 3. Astrometric binary star processing .
+ A&A 674 , pp. A9 .
+ External Links: Document ,
+ 2206.05726 
+ Cited by: Table 2 ,
+ §3.1 .
+ Hallakoun and Maoz (2021) 
+ N. Hallakoun and D. Maoz 
+ A bottom-heavy initial mass function for the likely-accreted blue-halo stars of the Milky Way .
+ MNRAS 507 ( 1 ), pp. 398–413 .
+ External Links: Document ,
+ 2009.05047 ,
+ ADS entry 
+ Cited by: Appendix A .
+ Hallakoun et al. (2026) 
+ N. Hallakoun, S. Shahaf, S. Ben-Ami, O. Ironi, P. Rekhi, and H. Rix 
+ IK Pegasi and the Double-merger Path to Type Ia Supernovae .
+ ApJ 997 ( 2 ), pp. L48 .
+ External Links: Document ,
+ 2601.08903 
+ Cited by: §1 ,
+ §5 .
+ Hallakoun et al. (2024) 
+ N. Hallakoun, S. Shahaf, T. Mazeh, S. Toonen, and S. Ben-Ami 
+ A Deficit of Massive White Dwarfs in Gaia Astrometric Binaries .
+ ApJ 970 ( 1 ), pp. L11 .
+ External Links: Document ,
+ 2311.17145 
+ Cited by: §1 .
+ Harris et al. (2020) 
+ C. R. Harris, K. J. Millman, S. J. van der Walt, R. Gommers, P. Virtanen, D. Cournapeau, E. Wieser, J. Taylor, S. Berg, N. J. Smith, R. Kern, M. Picus, S. Hoyer, M. H. van Kerkwijk, M. Brett, A. Haldane, J. F. del Río, M. Wiebe, P. Peterson, P. Gérard-Marchant, K. Sheppard, T. Reddy, W. Weckesser, H. Abbasi, C. Gohlke, and T. E. Oliphant 
+ Array programming with NumPy .
+ Nature 585 ( 7825 ), pp. 357–362 .
+ External Links: Document ,
+ 2006.10256 ,
+ ADS entry 
+ Cited by: §5 .
+ Hobbs et al. (2005) 
+ G. Hobbs, D. R. Lorimer, A. G. Lyne, and M. Kramer 
+ A statistical study of 233 pulsar proper motions .
+ MNRAS 360 ( 3 ), pp. 974–992 .
+ External Links: Document ,
+ ADS entry 
+ Cited by: §5 .
+ Holl et al. (2023) 
+ B. Holl, C. Fabricius, J. Portell, L. Lindegren, P. Panuzzo, M. Bernet, J. Castañeda, G. Jevardat de Fombelle, M. Audard, C. Ducourant, D. L. Harrison, D. W. Evans, G. Busso, A. Sozzetti, E. Gosset, F. Arenou, F. De Angeli, M. Riello, L. Eyer, L. Rimoldini, P. Gavras, N. Mowlavi, K. Nienartowicz, I. Lecoeur-Taïbi, P. García-Lario, and D. Pourbaix 
+ Gaia Data Release 3. Gaia scan-angle-dependent signals and spurious periods .
+ A&A 674 , pp. A25 .
+ External Links: Document ,
+ 2212.11971 
+ Cited by: §3.1 .
+ Hunter (2007) 
+ J. D. Hunter 
+ Matplotlib: A 2D Graphics Environment .
+ Computing in Science and Engineering 9 ( 3 ), pp. 90–95 .
+ External Links: Document ,
+ ADS entry 
+ Cited by: §5 .
+ Lam et al. (2025) 
+ C. Y. Lam, K. El-Badry, and J. D. Simon 
+ A Fast, Analytic Empirical Model of the Gaia Data Release 3 Astrometric Orbit Catalog Selection Function .
+ ApJ 987 ( 2 ), pp. 215 .
+ External Links: Document ,
+ 2411.00654 
+ Cited by: §5 .
+ Nagarajan and El-Badry (2025) 
+ P. Nagarajan and K. El-Badry 
+ Mixed Origins: Strong Natal Kicks for Some Black Holes and None for Others .
+ PASP 137 ( 3 ), pp. 034203 .
+ External Links: Document ,
+ 2411.16847 ,
+ ADS entry 
+ Cited by: §5 .
+ Özel et al. (2010) 
+ F. Özel, D. Psaltis, R. Narayan, and J. E. McClintock 
+ The Black Hole Mass Distribution in the Galaxy .
+ ApJ 725 , pp. 1918–1927 .
+ External Links: Document ,
+ 1006.2834 
+ Cited by: §1 .
+ Riello et al. (2021) 
+ M. Riello, F. De Angeli, D. W. Evans, P. Montegriffo, J. M. Carrasco, G. Busso, L. Palaversa, P. W. Burgess, C. Diener, M. Davidson, N. Rowell, C. Fabricius, C. Jordi, M. Bellazzini, E. Pancino, D. L. Harrison, C. Cacciari, F. van Leeuwen, N. C. Hambly, S. T. Hodgkin, P. J. Osborne, G. Altavilla, M. A. Barstow, A. G. A. Brown, M. Castellani, S. Cowell, F. De Luise, G. Gilmore, G. Giuffrida, S. Hidalgo, G. Holland, S. Marinoni, C. Pagani, A. M. Piersimoni, L. Pulone, S. Ragaini, M. Rainer, P. J. Richards, N. Sanna, N. A. Walton, M. Weiler, and A. Yoldas 
+ Gaia Early Data Release 3. Photometric content and validation .
+ A&A 649 , pp. A3 .
+ External Links: Document ,
+ 2012.01916 ,
+ ADS entry 
+ Cited by: Appendix A .
+ Salaris et al. (1993) 
+ M. Salaris, A. Chieffi, and O. Straniero 
+ The alpha-enhanced isochrones and their impact on the FITS to the Galactic globular cluster system .
+ ApJ 414 , pp. 580 .
+ External Links: Document ,
+ ADS entry 
+ Cited by: Appendix C .
+ Shahaf et al. (2023) 
+ S. Shahaf, D. Bashi, T. Mazeh, S. Faigler, F. Arenou, K. El-Badry, and H. W. Rix 
+ Triage of the Gaia DR3 astrometric orbits - I. A sample of binaries with probable compact companions .
+ MNRAS 518 ( 2 ), pp. 2991–3003 .
+ External Links: Document ,
+ 2209.00828 ,
+ ADS entry 
+ Cited by: §B.2 ,
+ §1 ,
+ Figure 1 ,
+ §2.1 ,
+ §2.1 ,
+ §3.1 ,
+ §3.2 ,
+ §5 ,
+ §5 .
+ Shahaf et al. (2024) 
+ S. Shahaf, N. Hallakoun, T. Mazeh, S. Ben-Ami, P. Rekhi, K. El-Badry, and S. Toonen 
+ Triage of the Gaia DR3 astrometric orbits. II. A census of white dwarfs .
+ MNRAS 529 ( 4 ), pp. 3729–3743 .
+ External Links: Document ,
+ 2309.15143 ,
+ ADS entry 
+ Cited by: Appendix A ,
+ Appendix A ,
+ Appendix A ,
+ §1 ,
+ §2.2 ,
+ §5 .
+ Shahaf et al. (2019) 
+ S. Shahaf, T. Mazeh, S. Faigler, and B. Holl 
+ Triage of astrometric binaries - how to find triple systems and dormant black hole secondaries in the Gaia orbits .
+ MNRAS 487 ( 4 ), pp. 5610–5617 .
+ External Links: Document ,
+ 1905.08542 ,
+ ADS entry 
+ Cited by: §1 ,
+ §2.1 .
+ Shariat et al. (2026a) 
+ C. Shariat, K. El-Badry, and S. Naoz 
+ A concordance model of neutron star kicks .
+ arXiv e-prints , pp. arXiv:2610.04005 .
+ External Links: Document ,
+ 2610.04005 ,
+ ADS entry 
+ Cited by: §5 ,
+ §5 .
+ Shariat et al. (2026b) 
+ C. Shariat, N. Yamaguchi, K. El-Badry, and T. J. Maccarone 
+ Gaia neutron stars: demographics, birth rates, and connections to other neutron star populations .
+ arXiv e-prints , pp. arXiv:2610.00454 .
+ External Links: Document ,
+ 2610.00454 
+ Cited by: §5 .
+ Tang et al. (2014) 
+ J. Tang, A. Bressan, P. Rosenfield, A. Slemer, P. Marigo, L. Girardi, and L. Bianchi 
+ New PARSEC evolutionary tracks of massive stars at low metallicity: testing canonical stellar evolution in nearby star-forming dwarf galaxies .
+ MNRAS 445 ( 4 ), pp. 4287–4305 .
+ External Links: Document ,
+ 1410.1745 ,
+ ADS entry 
+ Cited by: Appendix A .
+ Taylor (2005) 
+ M. B. Taylor 
+ TOPCAT & STIL: Starlink Table/VOTable Processing Software .
+ In Astronomical Data Analysis Software and Systems XIV , P. Shopbell, M. Britton, and R. Ebert (Eds.) ,
+ Astronomical Society of the Pacific Conference Series , Vol. 347 , pp. 29 .
+ External Links: ADS entry 
+ Cited by: §5 .
+ Ulla et al. (2026) 
+ A. Ulla, O. L. Creevey, C. A. L. Bailer-Jones, et al. 
+ Gaia DR4 documentation Chapter 16: Astrophysical parameters .
+ In Gaia DR4 documentation ,
+ Note: Online at https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu8par/index.html 
+ Cited by: Appendix A .
+ Virtanen et al. (2020) 
+ P. Virtanen, R. Gommers, T. E. Oliphant, M. Haberland, T. Reddy, D. Cournapeau, E. Burovski, P. Peterson, W. Weckesser, J. Bright, S. J. van der Walt, M. Brett, J. Wilson, K. J. Millman, N. Mayorov, A. R. J. Nelson, E. Jones, R. Kern, E. Larson, C. J. Carey, İ. Polat, Y. Feng, E. W. Moore, J. VanderPlas, D. Laxalde, J. Perktold, R. Cimrman, I. Henriksen, E. A. Quintero, C. R. Harris, A. M. Archibald, A. H. Ribeiro, F. Pedregosa, P. van Mulbregt, and SciPy 1. 0 Contributors 
+ SciPy 1.0: fundamental algorithms for scientific computing in Python .
+ Nature Methods 17 , pp. 261–272 .
+ External Links: Document ,
+ 1907.10121 ,
+ ADS entry 
+ Cited by: §5 .
+ Yamaguchi et al. (2026) 
+ N. Yamaguchi, K. El-Badry, R. Essick, A. Farah, C. Shariat, and S. Shahaf 
+ Beyond what’s observed: hierarchical inference of Gaia astrometric compact-object binaries .
+ arXiv e-prints , pp. arXiv:2609.35999 .
+ External Links: Document ,
+ 2609.35999 
+ Cited by: §5 .
+ Yamaguchi et al. (2024a) 
+ N. Yamaguchi, K. El-Badry, J. Fuller, D. W. Latham, P. A. Cargile, T. Mazeh, S. Shahaf, A. Bieryla, L. A. Buchhave, and M. Hobson 
+ Wide post-common envelope binaries containing ultramassive white dwarfs: evidence for efficient envelope ejection in massive asymptotic giant branch stars .
+ MNRAS 527 ( 4 ), pp. 11719–11739 .
+ External Links: Document ,
+ 2309.15905 ,
+ ADS entry 
+ Cited by: §5 .
+ Yamaguchi et al. (2024b) 
+ N. Yamaguchi, K. El-Badry, N. R. Rees, S. Shahaf, T. Mazeh, and R. Andrae 
+ Wide Post-common Envelope Binaries from Gaia: Orbit Validation and Formation Models .
+ PASP 136 ( 8 ), pp. 084202 .
+ External Links: Document ,
+ 2405.06020 
+ Cited by: §1 .
+ Zhang et al. (2023) 
+ X. Zhang, G. M. Green, and H. Rix 
+ Parameters of 220 million stars from Gaia BP/RP spectra .
+ MNRAS 524 ( 2 ), pp. 1855–1884 .
+ External Links: Document ,
+ 2303.03420 ,
+ ADS entry 
+ Cited by: Appendix A .
+ Appendix A Calculation of the color excess 
+ Table 1: Selection of the field stars used for the zero point of the color excess (Appendix A ): the query of the Gaia DR4 archive that defines the field sample, and the cuts that keep the single stars. A source with a missing value fails the criteria marked with an asterisk and passes the others. 
+ Table 
+ Criterion 
+ Field sample (4 098 295 stars) 
+ gaia_source 
+ 0\leq\texttt{random\_index}<9.6\times 10^{7} 
+ \texttt{parallax}>0.4  mas 
+ \texttt{parallax\_over\_error}>10 
+ \texttt{phot\_g\_mean\_mag}<18 
+ \texttt{ruwe}<1.4 
+ ap_xp 
+ an entry 
+ Single stars 
+ gaia_source 
+ \texttt{ruwe}<1.2^{*} 
+ \texttt{ipd\_frac\_multi\_peak}\leq 2^{*} 
+ \texttt{ipd\_frac\_odd\_win}\leq 5^{*} 
+ \texttt{ipd\_gof\_harmonic\_amplitude}<0.25^{*} 
+ \texttt{rv\_renormalised\_gof}\leq 4 , or 
+ \texttt{rv\_nb\_transits}<5 
+ rv_assumed_sb2 not true 
+ has_systemic_rv not true 
+ \texttt{rv\_single\_outlier\_probability}<0.5 
+ all_source_flags 
+ \texttt{non\_single\_star}=0^{*} 
+ \texttt{sea\_env\_flag}=0 
+ The color excess of equation ( 5 ) is computed for each system from the Gaia DR4 photometry, the parallax of the orbital solution, and the GSP-Phot parameters ( Ulla et al., 2026 ) , with the code SEDer . The parallax is corrected for the DR4 parallax bias (Section 2.1 ), for the orbits and for the field stars. 
+ The inputs are the G magnitude, the observed \mathrm{BP}-\mathrm{RP} color, the parallax, the metallicity, [\mathrm{M/H}] , the extinction in the G band, A_{G} , and the reddening, E(\mathrm{BP}-\mathrm{RP}) . The last three come from GSP-Phot in this version. Negative values of the extinction are set to zero. A missing metallicity is replaced by 0.0\pm 0.25 , and a metallicity outside the isochrone grid is clipped to its edge; both cases are flagged. The uncertainty of each GSP-Phot parameter is half the interval between its 16th and 84th percentiles. 
+ The absolute magnitude is M_{G}=G+5\log_{10}(\varpi/100\,\mathrm{mas})-A_{G} , and the dereddened color is (\mathrm{BP}-\mathrm{RP})_{0}=\mathrm{BP}-\mathrm{RP}-E(\mathrm{BP}-\mathrm{RP}) . The color of the single star is read, at the same M_{G} , from the MS of the PARSEC v1.2S isochrone ( Bressan et al., 2012 ; Chen et al., 2014 ; Tang et al., 2014 ; Chen et al., 2015 ) with the metallicity of the system, in the Gaia EDR3 passbands ( Riello et al., 2021 ) with the YBC bolometric corrections ( Chen et al., 2019 ) . The isochrones are taken at 23 ages between 1.0 and 12.6 Gyr, equally spaced in \log t , with no interpolation in age. As in Shahaf et al. (2024) , each isochrone is used up to its 1.17\,M_{\odot} star, beyond which stars begin to evolve off the MS. No color excess is given for a system at a given age in three cases: if the system is brighter than that star, as are most systems with M_{G}\lesssim 4 ; if M_{G} does not decrease monotonically with mass along that part of the isochrone; or if fewer than half of the random draws of the system (see below) fall within that part. 
+ The uncertainties of the parallax, the photometry, and the GSP-Phot parameters are propagated with 100 random draws for each system, with a single random deviate shared by A_{G} and E(\mathrm{BP}-\mathrm{RP}) . The excess and its uncertainty are the mean and the standard deviation of the valid draws. The catalog gives the excess at each age, and two summaries: the value at 2 Gyr (the isochrone at 1.995 Gyr), the age used by Shahaf et al. (2024) , and the smallest value over the ages. Since an older isochrone is redder at the same M_{G} , the smallest value is the most conservative test for a red excess. As the minimum of 23 noisy estimates, it is also biased to the blue, which makes the test more conservative still. The uncertainty of the smallest value is the uncertainty of the excess at the age of the minimum, and does not include the uncertainty due to the choice of age. 
+ The excess is corrected by a zero point measured from single field stars. The field sample is a random subset of Gaia DR4, 4 098 295 stars with GSP-Phot parameters, \varpi>0.4  mas, \varpi/\sigma_{\varpi}>10 , and G<18 . We keep the stars with no sign of a companion: a RUWE below 1.2, no multiple peaks or harmonic distortion of the image, no variability or outliers in the radial velocity, and no flag as a non-single star. Table 1 lists both selections in full. The excess of the about 2.5 million remaining stars is computed as for the orbits. So that the field sample matches, in G and in distance, the orbits that have an excess at 2 Gyr, each field star is weighted by the ratio of the fraction of these orbits to the fraction of the field stars in its cell of G (0.25 mag) and \log_{10}(1/\varpi) (0.05 dex), with the weights capped at 20 times their median. In each 0.5 mag bin of M_{G} with an effective number of stars of at least 500, the zero point is the peak of the weighted histogram of the excess, in steps of 0.01 mag smoothed over five steps. At 2 Gyr, the zero point varies from +0.025  mag at M_{G}=4 to -0.075  mag at M_{G}=7 and back to +0.025  mag at M_{G}=11 . The zero point is measured at each age and subtracted from the excess at that age, at the M_{G} of the system, interpolated between the bins. The zero point is defined for 4\leq M_{G}<12 ; outside this range, no corrected excess is given. The corrected smallest value is the smallest corrected excess over the ages, and its age can differ from that of the smallest uncorrected excess. The catalog lists the excess both before and after this correction. 
+ The uncertainty of the excess includes only the measurement errors that the draws propagate. The corrected excesses of the single field stars scatter more widely than these uncertainties imply, most of all for the bright, precisely measured stars: on the blue side of the distribution, which is free of the unresolved binaries that pass the cuts, the ratio of the corrected excess to its uncertainty has a half-width of 3.6 instead of 1. We therefore also give the scatter of the single stars, \sigma_{\mathrm{field}} : in each bin of M_{G} , the distance below the zero point that contains 68% of the weighted field stars bluer than it, interpolated in M_{G} like the zero point. With \sigma=\max(\sigma_{\mathrm{CE}},\sigma_{\mathrm{field}}) , where \sigma_{\mathrm{CE}} is the uncertainty of the excess, the half-width becomes 0.95 and 0.9% of the field stars lie more than 2\sigma below the zero point. The threshold adopted in Section 3.2 uses this \sigma at 2 Gyr. \sigma_{\mathrm{field}} describes the spread of single stars around the zero point, not the uncertainty of the zero point, which is small and is not included. 
+ The excess differs from that of Shahaf et al. (2024) in four ways. It uses the Gaia \mathrm{BP}-\mathrm{RP} color instead of the synthetic B-I , the GSP-Phot metallicity and extinction instead of the XP metallicities of Zhang et al. (2023) and the three-dimensional dust maps, the PARSEC isochrones through SEDer instead of stam ( Hallakoun and Maoz, 2021 ) , and a zero point from single field stars. Shahaf et al. (2024) applied no zero point; instead, they set the threshold on the probability of a positive excess at the largest such probability among the systems with a measured excess below 0.01 mag. 
+ Appendix B The GAMS catalog 
+ B.1 Structure 
+ The catalog is a database with one schema per Gaia release, in three layers (Figure 5 ). The Gaia data layer holds the astrometry and the photometry of each source, as published, together with a table of orbits that has one entry for each orbital solution of the source, with the \Gamma of that solution. The supporting-data layer holds the quantities that depend on a method, such as the primary mass, the GSP-Phot and GSP-Spec parameters, and the color excess, with one table per method, so that two estimates of the same quantity can coexist. The value-added layer has one entry for each combination of orbital solution and recipe (Section 3 ); an entry in which every value would be missing is not stored. Two browse tables have one row for each source, for its main solution: one joins the Gaia data with the default recipe, and the other joins them with the best recipe available for that source. A new method adds a table or a recipe; columns are never renamed or removed. Reference tables record what each table, column, and recipe must cite. 
+ Gaia data astrometry and photometry of each source; its orbital solutions, with \Gamma Supporting data method-dependent quantities, e.g., the primary mass, GSP-Phot, and the color excess Value-added quantities for each orbital solution and recipe: \mathcal{A} , q_{\min} , P_{\text{{ms}}} , P_{\text{{tr}}} Recipes limits, models, code version Default table main solution of each source and the default recipe Best-available table main solution of each source and its best recipe Reference tables what each table, column, and recipe must cite 
+ Figure 5: Structure of the GAMS catalog. The Gaia data and the supporting data are the inputs. Each recipe turns them into the value-added quantities (thick frame), for each orbital solution and recipe. The browse tables join the Gaia data and the supporting data of each source with its main solution and one recipe. The reference tables (dotted frame) record the citations that each table, column, and recipe requires. 
+ B.2 Content of the first version 
+ The first version holds the 4 337 754 formal astrometric orbital solutions of the DR4 non-single-star tables, which belong to 4 237 595 sources. A source with more than one solution has one entry for each in the table of orbits and in the value-added quantities, and a flag marks its main solution, which is the solution that appears in the browse tables and that is used in Section 4 . The first version has two recipes, both of which use the conservative limits of Shahaf et al. (2023) . The default recipe applies these limits with the NSS M_{1} , and the second recipe with the FLAME GSP-Phot mass, as released (Appendix C ); the second recipe gives probabilities only for the primaries that FLAME places on the MS. The best-available table takes the default recipe where its status is ok , and otherwise the second recipe where its status is ok . 
+ The distribution of M_{1} is two half-normal distributions joined at the catalog value, with the widths of the published lower and upper intervals (Section 3.2 ). The integral of equation ( 4 ) is evaluated as the mean over 64 values of M_{1} , namely the quantiles of this distribution at the cumulative probabilities (i+1/2)/64 , i=0,\ldots,63 , leaving out the values outside 0.2 – 2.0\,M_{\odot} . A source for which all 64 values lie outside this range, or which has no \Gamma or no mass estimate, has no probabilities, and its status gives the reason. For a source with the flag M of the DR4 table nss_masses , the probabilities are still given, and its status records the flag; for the 2 734 393 sources with the status ok , the probabilities exist and the mass has no flag M. The quadrature involves no random draws, so the same input always gives the same probabilities. For orbits near a limit, the 99th percentile of the error that this quadrature introduces in P_{\text{{ms}}} and P_{\text{{tr}}} is 0.0012, compared with 0.018 and 0.031 for 1000 random draws of M_{1} . Both \Gamma and the DR4 mass estimate depend on the parallax of the orbital solution, but we treat them as independent. For the DR3 orbits, accounting for the shared parallax changes P_{\text{{ms}}} by less than 0.013 for 99.9% of the orbits, with no preferred sign. 
+ The color excess is computed for the main solution of each source (Appendix A ), at each of the 23 ages and in the two summaries, each before and after the correction by the zero point. The individual cuts that make up the flags of the orbit quality (Section 3.1 ) are also given separately. Each release records the files of the Gaia archive from which it was built, with their checksums, and the version of the code. 
+ Each later version will add a paragraph to the documentation of the release, which will state the orbits added, the recipes added, and the number of orbits that each quantity covers. 
+ B.3 Columns 
+ Table 2 lists the main columns of the browse tables of the first version. The color excess at each of the 23 ages, without and with the zero point, is in the table of the color excess only ( ce_by_age , ce_corr_by_age ), and each file records the version of the catalog. The catalog also repeats the Gaia columns used by the triage and by the color excess, such as the photometry, the RUWE, the image parameters, and the GSP-Phot and GSP-Spec parameters, under their Gaia names. 
+ Table 2: Main columns of the browse tables of the first version. 
+ Column 
+ Unit 
+ Description 
+ source_id 
+ – 
+ Gaia DR4 source identifier 
+ nss_solution_type 
+ – 
+ Orbital solution used (Section 3.1 ) 
+ main_solution 
+ – 
+ Main solution of the source 
+ period , eccentricity 
+ d, – 
+ Orbital elements 
+ significance 
+ – 
+ Semimajor axis over its uncertainty 
+ parallax_nss 
+ mas 
+ Parallax of the orbit 
+ tentative_parallax_bias 
+ mas 
+ Parallax bias of the source 
+ parallax_corrected 
+ mas 
+ Parallax of the orbit minus the bias, the \varpi of equation ( 1 ) 
+ Gamma , sigma_Gamma 
+ M_{\odot}^{1/3} 
+ \Gamma and \sigma_{\Gamma} , equation ( 1 ) 
+ M1 
+ M_{\odot} 
+ M_{1} of the recipe 
+ M1_lower , M1_upper 
+ M_{\odot} 
+ Bounds of its published interval 
+ m1_flag 
+ – 
+ Flags of the DR4 mass estimate 
+ AMRF , sigma_AMRF 
+ – 
+ \mathcal{A} , equation ( 1 ), and its uncertainty 
+ q_min 
+ – 
+ q_{\min} , mass ratio for a dark companion 
+ P_MS , P_TR 
+ – 
+ P_{\text{{ms}}} and P_{\text{{tr}}} , equation ( 4 ) 
+ fraction_outside 
+ – 
+ Fraction of the values of M_{1} outside 0.2– 2.0\,M_{\odot} 
+ status 
+ – 
+ Reason when a probability is missing 
+ q_dr3_all 
+ – 
+ Passes the cuts of Halbwachs et al. (2023) 
+ q_nss41_orbit_cuts 
+ – 
+ Passes the cuts of Gaia Collaboration et al. (2024) 
+ ce_2gyr , ce_min 
+ mag 
+ CE at 2 Gyr and smallest CE over the ages, equation ( 5 ), without the zero point 
+ ce_corr_2gyr , ce_corr_min 
+ mag 
+ The same, corrected by the zero point (Appendix A ) 
+ ce_*_error 
+ mag 
+ Their uncertainties 
+ ce_zp_sigma_2gyr 
+ mag 
+ \sigma_{\mathrm{field}} at 2 Gyr, the scatter of single field stars at the M_{G} of the system (Appendix A ) 
+ recipe 
+ – 
+ Recipe of the row (best-available table) 
+ Appendix C Caveats on the primary mass reported by Gaia 
+ The triage depends on M_{1} in two ways: through the AMRF of equation ( 1 ), \mathcal{A}\propto M_{1}^{-1/3} , and through the limits. In the first version, M_{1} is the mass estimate of the DR4 NSS tables ( Arenou et al., 2026 , Sect. 11.9.2) , which we refer to as the NSS M_{1} . For almost all the astrometric orbits, this mass comes from a Bayesian match of M_{G} and the dereddened \mathrm{BP}-\mathrm{RP} color to the PARSEC isochrones ( Bressan et al., 2012 ) , with the mass function of Chabrier (2001) and a constant star-formation rate as priors, and a metallicity prior centered on the GSP-Spec or GSP-Phot metallicity of the star. Isochrone points with [\mathrm{M/H}]>0.5-0.05\,t/\mathrm{Gyr} are removed, so the solar-metallicity isochrones end at 10 Gyr. This mass estimate assumes that the companion adds no light. 
+ The distribution of the NSS M_{1} has an excess with sharp edges at 0.88– 1.00\,M_{\odot} (Figure 6 a). This range contains 1.04 million of the 4.0 million sources with a mass estimate, twice the number given by a smooth fit to the distribution on both sides (a quadratic in \log N at 0.70– 1.30\,M_{\odot} , fitted outside 0.86– 1.02\,M_{\odot} ), and the number of sources per 0.02\,M_{\odot} rises by 50% from 0.86–0.88 to 0.88– 0.90\,M_{\odot} . The FLAME masses of the same sources, which are derived from the GSP-Phot parameters with the BaSTI models ( Creevey et al., 2026 , FLAME GSP-Phot;) , show a weaker excess at higher masses: 1.2 times the fit at 0.88– 1.00\,M_{\odot} , and 1.3 times at 1.00– 1.06\,M_{\odot} . Along the upper MS, the median NSS M_{1} stays within 0.88– 1.00\,M_{\odot} from M_{G,0}=5.25 to 3.75, a factor of four in luminosity (Figure 6 b). Over the same range, the median FLAME GSP-Phot mass rises from 0.92 to 1.09\,M_{\odot} , and the SB2 relation, the mean relation between mass and M_{G} that Gaia Collaboration et al. (2026a) fitted to the dynamical masses of nearby double-lined systems, rises from 0.95 to 1.22\,M_{\odot} . At M_{G,0}=4.0 –4.25, the median NSS M_{1} is 0.96\,M_{\odot} , the median FLAME GSP-Phot mass 1.05\,M_{\odot} , and the SB2 relation gives 1.16\,M_{\odot} . The SB2 relation is calibrated on systems within 70 pc, and need not hold for the older populations among the DR4 orbits. 
+ We suggest that the excess comes from the isochrone match near the turn-off of old stars. There, a star can match either a more massive MS star or a less massive star that has begun to evolve; the mass-function prior favors the lower mass, and the lowest mass that can have evolved within the allowed ages sets a lower bound on the assigned mass. In the PARSEC isochrones, core hydrogen burning ends at 0.99\,M_{\odot} for solar metallicity at 10 Gyr, the oldest age allowed at this metallicity, and at 0.89 and 0.88\,M_{\odot} for [\mathrm{M/H}]=-0.2 and -0.3 at 12.6 Gyr, the oldest age of our grid. These masses match the edges of the excess. For old stars, such masses are correct: the 2133 turn-off stars of GALAH DR4 ( Buder et al., 2025 ) with [\mathrm{Mg/Fe}]>0.15 and an age above 10 Gyr have a median [\mathrm{Fe/H}] of -0.41 and a median [\mathrm{Mg/Fe}] of +0.26 , which correspond to [\mathrm{M/H}]=-0.23 in models with solar-scaled abundances ( Salaris et al., 1993 ) , and the 12.6 Gyr isochrone of [\mathrm{M/H}]=-0.2 follows the low-mass side of the excess (Figure 6 b). The excess is therefore partly real and partly an artifact, in proportions that we cannot yet determine. The distribution of the NSS M_{1} has three smaller features, measured against smooth fits to the neighboring masses: a deficit of about one sixth at 0.74– 0.77\,M_{\odot} , a dip to 0.70 of the fit at 1.44– 1.50\,M_{\odot} , and a bump of 1.29 times the fit at 1.52– 1.56\,M_{\odot} . The FLAME GSP-Phot masses show neither the dip nor the bump (Figure 6 a). 
+ Figure 6: The DR4 primary mass (Appendix C ); the band marks the excess at 0.88– 1.00\,M_{\odot} . (a) Distribution of the primary mass of the DR4 non-single-star tables (NSS M_{1} , black) and of the FLAME mass derived from the GSP-Phot parameters (FLAME GSP-Phot, blue), for the 3 995 699 sources that have both, including those with the mass flag M. (b) M_{G,0} , the absolute magnitude computed with the bias-corrected parallax of equation ( 1 ) and corrected for the GSP-Phot extinction, against the NSS M_{1} for the sources with \varpi/\sigma_{\varpi}>10 (gray, logarithmic density). The lines give the median NSS M_{1} (black) and the median FLAME GSP-Phot mass (blue) in bins of 0.25 mag of M_{G,0} ; the PARSEC isochrones of 2 Gyr and [\mathrm{M/H}]=0 (green) and of 12.6 Gyr and [\mathrm{M/H}]=-0.2 (yellow, dashed), from the MS to the base of the red-giant branch; and the SB2 relation (red, dash-dotted), the mean relation between mass and M_{G} that Gaia Collaboration et al. (2026a) fitted to the dynamical masses of double-lined systems with astrometric orbits within 70 pc, read from their Fig. 14. 
+ An underestimated M_{1} raises \mathcal{A} and can move a source to a higher class. To bound the effect, we raised M_{1} and its bounds by a common factor for every source with 0.88<M_{1}/M_{\odot}<1.00 and repeated the triage. Among the sources that pass the cuts of Table 3 other than the class, at p_{0}=0.01 , 27% of the class-II sources and 3% (102) of the class-III sources have M_{1} within the excess. Raising M_{1} by 10% moves 15% of these class-II sources to class I and 14% of these class-III sources to class II; raising it by 15% moves 21% and 23%, respectively. Because part of the excess is real, these fractions are upper limits. The companion mass is affected as well. For a dark companion at a fixed mass function, \mathrm{d}\ln M_{2}/\mathrm{d}\ln M_{1}=2M_{1}/(3M_{1}+M_{2}) , which is 0.5 for equal masses, so an M_{1} that is 10% too low makes M_{2} about 5% too low. Of the class-III sources of Table 3 with M_{2}=0.85 – 1.2\,M_{\odot} , 9% have M_{1} in the excess. All 102 class-III sources with M_{1} in the excess have M_{2}\geq 0.9\,M_{\odot} , where they are 21% of the high-mass group. Later versions of the catalog will replace the NSS M_{1} with a fit of the primary and each type of companion to the full SED (Section 3.2 ), and will validate the masses on the systems with dynamical masses. 
+ Appendix D Selection of the sources shown 
+ Table 3 lists the cuts that give the sources of Figure 2 and of Section 4 , with the number of sources after each cut. Each cut applies to the sources left by the cut above it: 
+ 1. 
+ Each source with an astrometric orbit in Gaia DR4 enters once, with its main orbital solution; the 4 337 754 orbits belong to 4 237 595 sources. 
+ 2. 
+ The source has \Gamma and a DR4 mass estimate, M_{1} , without the mass flag M, and the distribution of M_{1} overlaps the range of the limits, 0.2 – 2.0\,M_{\odot} . 
+ 3. 
+ The orbit passes the four cuts of Gaia Collaboration et al. (2024, Appendix A) : the goodness of fit is below 15, the uncertainty of the eccentricity is below 0.2, the significance is above 5, and \varpi/\sigma_{\varpi}>\max[15,\ 548.03-208.02\log_{10}(P/\mathrm{d})] . 
+ 4. 
+ The source is in class III at p_{0}=0.01 , that is, P_{\text{{tr}}}<0.01 . 
+ 5. 
+ At least half of the distribution of M_{1} lies within 0.2 – 2.0\,M_{\odot} . 
+ 6. 
+ The distance, 1/\varpi , is below 2 kpc. 
+ 7. 
+ The period is below 2000 d. 
+ Table 3: Selection of the sources of Figure 2 and Section 4 . The cuts are listed in Appendix D . The selection serves the presentation only; the catalog lists every orbit. 
+ Cut 
+ Sources left 
+ 1 
+ One orbit per source 
+ 4 237 595 
+ 2 
+ \Gamma and M_{1} 
+ 2 734 393 
+ 3 
+ Orbit quality 
+ 1 869 931 
+ 4 
+ Class III 
+ 4091 
+ 5 
+ M_{1} within the limits 
+ 4072 
+ 6 
+ Distance 
+ 4070 
+ 7 
+ Period 
+ 3644 
+ M_{2} <0.9\,M_{\odot} 
+ 3162 
+ M_{2} \geq 0.9\,M_{\odot} 
+ 482 
+ We tested whether the triage recovers known systems. The test concerns the triage itself, not the selection, so it does not apply the cuts of Table 3 : every known system for which the triage gives a DR4 result is counted, at p_{0}=0.01 . We used two reference samples. 
+ They are the 21 NS candidates of El-Badry et al. (2024b) and the 26 black holes of Gaia Collaboration et al. (2026b) . Of these 47 systems, 38 have a DR4 result, and all 38 are in class III. The other nine have none: they have no astrometric orbit in DR4 (the NS candidate J0553 - 1349 and the black hole Gaia-BH4), or no usable M_{1} (seven black holes, with no entry or no accepted method in the DR4 mass table, nss_masses , an invalid mass interval, or M_{1} outside 0.2– 2.0\,M_{\odot} ). Four of the 38 carry the mass flag M, which keeps them out of the sample of Table 3 but not out of the triage: Gaia NS1 and the black holes Gaia-BH2, BH3, and BH9. None of the 47 is therefore lost by the triage itself; each is lost, if at all, before it. 
+ Appendix E Vertical motion 
+ We describe the velocity of a source in the Galactic rest frame by three components: U toward the Galactic center, V along the rotation of the disk, and W toward the north Galactic pole, perpendicular to the plane. Stars in the disk oscillate through its plane, and the spread of W in a population, \sigma_{W} , grows with its age, because the disk slowly heats its stars. A binary that gained a systemic velocity when its companion formed carries this velocity in a random direction, and it adds to the velocity spread of the population. We use W for two reasons. It needs no model of the Galactic rotation, which shifts U and V by amounts that depend on the position of each source. And it has the smallest spread of the three components, so a given systemic velocity increases its spread by the largest relative amount. The test also has two drawbacks. First, for a systemic velocity in a random direction, W carries on average only a third of its square. Second, the vertical oscillation converts vertical velocity into height above the plane and back, so only part of the velocity gained is in W today. 
+ Figure 3 shows two measures of \sigma_{W} . The first uses the tangential velocities of all the sources of Table 3 . The second uses the full space velocity of the sources that have a radial velocity. Of the 3644 sources, 1498 have one: 1194 of the 3162 below 0.9\,M_{\odot} and 304 of the 482 above. For the 55 AstroSpectroSB1 solutions, the radial velocity is the center-of-mass velocity of the orbit. For the others, it is the mean radial velocity of gaia_source . The parallax and the proper motion come from the orbital solution in nss_two_body_orbit , the parallax corrected for the bias, and the position from gaia_source . The distance is 1/\varpi . We transform the velocities to the Galactocentric frame of astropy ( Astropy Collaboration et al., 2013 ; Astropy Collaboration et al., 2018 ; Astropy Collaboration et al., 2022 ) , parameter set v4.0. 
+ Of these, four sources have radial velocities of {\gtrsim}\,500  km s -1 , which would make them unbound in the Galactic potential MWPotential2014 of galpy ( Bovy, 2015 ) . Their tangential velocities are ordinary, {\lesssim}\,60  km s -1 , and their orbital motions cannot explain such radial velocities, so we consider these radial velocities erroneous and exclude these sources. This leaves 1494 sources, 1190 below 0.9\,M_{\odot} and 304 above. The uncertainty of W is the standard deviation of 200 draws of the parallax, the proper motion, and the radial velocity from independent normal distributions. The draws ignore the correlations of the orbital solution. The median uncertainty is 2.2 km s -1 . 
+ For the measure from W (open symbols in Figure 3 ), in each bin, \sigma_{W}=(s^{2}-\langle\epsilon^{2}\rangle)^{1/2} . Here s is half the interval between the 16th and 84th percentiles of W , a measure of the spread that is robust to a few erroneous radial velocities. The term \langle\epsilon^{2}\rangle , the median of the squared uncertainties of W , removes the spread that the measurement errors add. The uncertainty of \sigma_{W} is the standard deviation over 1000 bootstrap resamples of the sources of the bin. A bin with fewer than 20 sources has no value. The bins of M_{1} are 0.1\,M_{\odot} wide, from 0.2 to 2.0\,M_{\odot} , and are the same for both populations. Each point lies at the center of its bin. 
+ The tangential \sigma_{W} uses every source, with or without a radial velocity. Without a radial velocity, each source gives only the part of its velocity that lies on the plane of the sky. The sources of a bin lie in different directions on the sky, so together they constrain all three components of the mean velocity and of the velocity dispersion. We fit these by least squares, as Dehnen and Binney (1998) did for the stars near the Sun, and take \sigma_{W} from the vertical component. The fit assumes one velocity distribution for all the sources of a bin. In a test with known velocities at the positions of our sources, including the Galactic rotation, it returns \sigma_{W} less than 1 km s -1 too low. A few fast sources have a large effect on the fit, so we leave out the sources that move faster than 150 km s -1 on the sky. The measurement errors are small and we do not remove them. The uncertainty comes from 1000 bootstrap resamples, and a bin with fewer than 25 sources has no value. For the sources with a radial velocity, the \sigma_{W} from the full space velocity agrees with the tangential one to within {\sim}\, 3 km s -1 . 
+ The gray band in Figure 3 shows \sigma_{W} of single field stars. We take them from a random subset of Gaia DR4 and keep the stars with a FLAME mass on the MS or the subgiant branch ( Creevey et al., 2026 ) , \varpi/\sigma_{\varpi}>15 , a RUWE below 1.1, no multiple peaks or harmonic distortion of the image, no variable radial velocity, and no orbit. We divide the class-III sample into five quantile bins in each of parallax, G , and |b| , and draw ten single stars for each class-III source in each cell. We compute both measures of \sigma_{W} for these stars as for the class-III sources, with the parallax of each star corrected for its own bias, with the same cut at 150 km s -1 , and the band spans the two measures. The band uses the FLAME mass, which is about 0.1\,M_{\odot} higher than the NSS M_{1} for the class-III sources that have both, so the band is displaced by about one bin. The match is to the whole sample, so in a given bin of M_{1} the sources above 0.9\,M_{\odot} lie farther away than the single stars. Single stars drawn to their distance and |b| have a \sigma_{W} higher by 1–3 km s -1 . Since the band is nearly flat, the shift in mass does not change the comparison in Section 4 . The difference in distance would raise the band, which brings it closer to the population above 0.9\,M_{\odot} . 
+ The sources with a radial velocity are brighter and have heavier primaries. Their tangential \sigma_{W} agrees with that of the sources without one in the high-mass population, and is lower by about 2 km s -1 (1.3 \sigma ) in the low-mass population. This selection therefore has little effect on \sigma_{W} . 
+ In addition, the measured radial velocity of a binary is not its systemic velocity. For most sources, it is the mean of the epoch radial velocities of gaia_source , and these include the orbital motion of the primary. For the orbits of Table 3 , this motion is typically 10–20 km s -1 . The mean averages it out over several orbits, but less so when the period is comparable to the time span of the epochs. The offset that remains enters W multiplied by \sin b . With a median of about 40 epochs, it is about 2 km s -1 , and about 1 km s -1 in W .
+This offset adds spread and can only raise \sigma_{W} , more for eccentric and short-period orbits, whose radial velocities vary more. The 55 AstroSpectroSB1 solutions give the systemic velocity directly and have no such offset. 
+ Experimental support, please
+ view the build logs 
+ for errors. Generated by
+ L
+ A 
+ T
+ E 
+ xml 
+ .
+ Instructions for reporting errors 
+ We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below: 
+ Click the "Report Issue" ( 
+ ) button, located in the page header. 
+ Tip: You can select the relevant text first, to include it in your report. 
+ Our team has already identified the following issues . We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all. 
+ Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion , and welcome developer contributions . 
+ We gratefully acknowledge support from our major funders ,
+ member institutions , ,
+ and all contributors.
+ About · 
+ Help · 
+ Contact · 
+ Subscribe · 
+ Copyright · 
+ Privacy · 
+ Accessibility · 
+ Operational Status (opens in new tab) 

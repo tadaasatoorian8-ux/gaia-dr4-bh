@@ -1,0 +1,485 @@
+ 
+ A paucity of low-mass black holes in Gaia DR4 binaries 
+ Skip to main content 
+ Report GitHub Issue 
+ × 
+ Title: 
+ Content selection saved. Describe the issue below: 
+ Description: 
+ Submit without GitHub 
+ Submit in GitHub 
+ Why HTML? 
+ Report Issue 
+ Back to Abstract 
+ Download PDF 
+ Contents 
+ Reading mode 
+ Colour theme 
+ References 
+ License: CC BY 4.0
+arXiv:2612.15148v1 [astro-ph.SR] 09 Dec 2026 
+ A paucity of low-mass black holes in Gaia DR4 binaries 
+ Qing-Cang Shui (税擎苍)
+ Affiliation:  Tsung-Dao Lee Institute, Shanghai Jiao-Tong University, 1 Lisuo Road, Shanghai 201210,People’s Republic of China 
+ Xiao-Tian Xu (徐啸天)
+ Affiliation:  Tsung-Dao Lee Institute, Shanghai Jiao-Tong University, 1 Lisuo Road, Shanghai 201210,People’s Republic of China 
+ Thomas A. Baycroft
+ Affiliation:  Tsung-Dao Lee Institute, Shanghai Jiao-Tong University, 1 Lisuo Road, Shanghai 201210,People’s Republic of China 
+ Yanqin Wu
+ Affiliation:  Department of Astronomy and Astrophysics, University of Toronto,Toronto, ON M5S 3H4, Canada 
+ Dong Lai
+ Note:  https://www.cosmos.esa.int/web/gaia/dr4-nss-tools 
+ Affiliation:  Tsung-Dao Lee Institute, Shanghai Jiao-Tong University, 1 Lisuo Road, Shanghai 201210,People’s Republic of China 
+ Affiliation:  Department of Astronomy, Center for Astrophysics and Planetary Science, Cornell University,Ithaca, NY14853, USA ∗ To whom correspondence should be addressed;E-mail: shuiqingcang@sjtu.edu.cn, xxu-tdli@sjtu.edu.cn, donglai@sjtu.edu.cn 
+ December 9, 2026 
+ How massive stars form black holes at the end of their lives remains an open question in stellar astrophysics. Measuring the mass function of black holes can provide important insights into this issue.
+In particular, observationally determining to what extent neutron stars and black holes are separated by a mass gap would place strong constraints on models of core-collapse supernova.
+A preliminary mass gap between neutron stars and black holes, from 2.5\,M_{\odot} to 5\,M_{\odot} , has emerged from X-ray binary studies, while gravitational-wave observations reveal one object that might populate this gap. Here we use astrometric and spectroscopic orbits from the Gaia Data Release 4 to trace the mass spectrum of candidate compact companions around main-sequence primaries.
+Our vetted sample of 1,899 binaries, which encompass
+the high-confidence Gaia black holes reported by Ref. [ 7 ] , exhibit a clear and empty gap from \sim 2.3 to \sim 6.4\,M_{\odot} .
+This interval substantially overlaps the mass gap inferred from low-mass X-ray binaries. We conclude
+that either stellar evolution only produces black holes above \sim 5\,M_{\odot} , or lowerer-mass black holes are produced but receive strong natal kicks that unbind them from binaries. 
+ Mass measurements in Galactic low-mass X-ray binaries have long suggested a mass gap of compact objects from roughly 2.5-5\,M_{\odot} [ 3 , 24 ] , possibly separating the neutron star (NS) and the black hole (BH) populations. But the width and the emptiness of this gap remain uncertain, as mass measurements using radial velocities rely on uncertain inclination determinations [ 18 ] . Furthermore, this gap can be altered from its original shape by accretion during mass transfer [ 35 ] . This mass-gap has also been investigated using compact binary coalescences observed by gravitational waves [ 10 ] .
+With one candidate mass-gap object at 3.6_{-1.2}\,{\rm M_{\odot}} detected by gravitational waves [ 1 ] , a mass gap appears to exist, but may not be completely empty [ 37 ] . See ref.  [ 35 ] for a recent review on the issue of mass gap as probed by various techniques. 
+ The motion of a companion star can reveal a dormant stellar-mass BH even when the binary is detached and emits little or no detectable radiation. Such systems complement the accreting BHs identified in X-ray binaries [ 26 , 8 ] , as well as the merging binary BHs detected through gravitational-waves [ 2 , 38 ] . Detached BH binaries are expected to constitute a larger population than BH X-ray binaries [ 34 , 27 , 43 , 30 ] and may provide a cleaner measure of the BH mass function. 
+ Before the first Gaia BH discoveries, radial-velocity surveys had identified a handful of dormant BH candidates in star clusters and among massive binaries [ 14 , 20 , 36 ] . Gaia Data Release 3 (DR3) led to the discoveries of Gaia BH1 [ 9 ] and BH2 [ 9 ] , and pre-release DR4 astrometry revealed Gaia BH3 [ 25 ] . DR4 has now expanded the Gaia sample from three systems to 26 high-confidence dormant BH candidates [ 7 ] , with the lightest candidate, Gaia BH13, sitting at 6.03_{-1.10}\,M_{\odot} . This Gaia search, however, is limited to unseen companions more massive than 5\,M_{\odot} . Current search thus leave the proposed gap largely unexplored. 
+ Here we perform a systematic search for compact object in dormant binaries. We retain sensitivity to the mass gap and the compact objects below it by lowering the threshold of ref.  [ 7 ] on the astrometric mass function. The astrometric mass function is defined as 
+ f_{M,a}=(a_{0}/\varpi)(P/{\rm yr})\,M_{\odot}, 
+ (1) 
+ where a_{0} is the photocentre semi-major axis, \varpi is the parallax, and P is the period, from 2\,M_{\odot} as in ref.  [ 7 ] down to 0.35\,M_{\odot} . Departing from the strategy in ref.  [ 7 ] , we exclusively focus on binaries with main-sequence (MS) primaries. We do not consider giant primaries because it is harder to ascertain the compact nature of the secondary in these binaries. Even a relatively massive MS star can be outshone by the giant and contributes little (and therefore considered ‘dark’) to the photo-center movement. In contrast, the presence of a MS secondary can be tested by exploiting the mass-luminosity relation of the main-sequence (See Method). 
+ Starting from the Gaia Non-Single Star (NSS) catalogue, we perform multiple cuts, including orbital quality checks, to identify 1,880 systems that have MS primaries and candidate compact secondaries (see Method). Our sample encompass 19 of the BH candidates reported by ref.  [ 7 ] , but exclude the remaining 7 that have primaries either on the subgiant/giant branch, or are subdwarf B-stars or white dwarfs.
+Figure  shows our selected primaries in the Gaia colour–magnitude diagram, corrected for G -band extinction and G_{\rm BP}-G_{\rm RP} reddening. 
+ Figure 1 : Gaia colour–magnitude diagram. Blue points mark the 1,880 compact candidates. 26 published high-confidence BH systems [ 7 ] are marked here as red stars. The background map illustrates the density of low-extinction stars in the solar neighbourhood. 
+ There remains the possibility that the secondary is not a compact object, but a pair of main-sequence stars. To exclude this, we further adopt the astrometric mass-ratio function (AMRF) [ 33 ] , 
+ \mathcal{A}=(a_{0}/\varpi)(M_{1}/M_{\odot})(P/\rm{yr}), 
+ (2) 
+ where M_{1} is the mass of the primary star. The largest AMRF value ( \mathcal{A}_{\rm triple} ) for the case that the secondary is an unresolved pair of main-sequence stars is then calculated across our M_{1} range (see Method), and is plotted as the solid brown line in Figure  (a). An MS-primray binary with an AMRF above this limit favours a compact companion [ 33 ] .
+We plot the AMRF for each selected source as a function of the primary mass M_{1} in Figure  (a). Compared to the purple dashed curve which represents our initial threshold of f_{M,a}=0.35\,M_{\odot} (see above), we find \mathcal{A}>\mathcal{A}_{\rm triple} across our entire MS mass range. As a result, none of our selected systems can be explained by an unresolved pair of MS stars and thus represent that all our systems satisfy this condition, ensuring candidacy for compact-object. 
+ We can solve for secondary mass M_{2} assuming negligible light contribution, where f_{M,a}=M_{2}/(M_{1}+M_{2}) . Aside from the Gaia BH systems, only five of the 1,880 newly vetted compact candidates lie above the 2.5\,M_{\odot} curve in Fig. (a), but in each case the 68% interval extends below it. In contrast, all 26 Gaia BH systems lie above the 6\,M_{\odot} . Thus the two groups, Gaia BHs and the rest of the sample, lie largely on opposite sides of the 2.5 – 5\,M_{\odot} interval, leaving a paucity there. 
+ Figure 2 : Main-sequence binaries containing candidate compact objects from Gaia DR4. (a) Astrometric mass-ratio function \mathcal{A} versus primary mass M_{1} . Symbols are the same as in Fig.  . We identify compact candidates using f_{M,a}\geq 0.35M_{\odot} (solid curve). This is always more stringent than \mathcal{A} . Grey dotted curves show the expected locations for dark companions of 2.5,5, 10 and 30\,M_{\odot} , with the suggested mass-gap from x-ray binaries shaded in gray. (b) Number of systems per companion-mass bin. Blue bars show the below-the-gap candidates, with masses inferred assuming negligible companion luminosity. Red bars show the masses of all 26 Gaia BHs [ 7 ] . Hatching indicates the subset of 19 BHs with main-sequence primaries. (c) All compact candidates with mass M_{2}\geq 2\,M_{\odot} , ranked in order of increasing mass. 
+ We perform a Bayesian population analysis on our sample (see Methods). Two gap models are adopted to constrain the gap boundaries: a hard-edge empty gap model [ 39 ] and a smooth notch-filter model [ 11 ] . The first model sets the mass distribution strictly to zero within the gap interval, whereas the second applies a smooth suppression function across the gap (see Methods). The two models yield highly consistent constraints: the inferred lower boundaries of the gap are 2.28_{-0.19}\,M_{\odot} and 2.22_{-0.46}\,M_{\odot} , and the upper boundaries are 6.41_{-0.97}\,M_{\odot} and 6.40_{-1.25}\,M_{\odot} for the hard-edge and smooth models, respectively, with the smooth model favouring a nearly empty gap (fractional gap depth A=0.96_{-0.29} ). Bayesian model comparison using both models strongly favours a prominent mass gap between \sim 2.3 and 6.4\,M_{\odot} over a no-gap power-law, with Bayes factors of \Delta\ln\mathcal{B}=6.88 and 3.59 , respectively (see Methods for details). 
+ Figure 3 : Modeling the mass distribution of compact stars in MS-primary binaries. The histogram is as in Panel (b) of Figure  , now normalized to unity at the low-mass peak ( 1.29\,M_{\odot} ). Various curves show the best-fit distributions for different models: the non-gap model (dashed line), hard-edge empty gap model (solid line), and smooth gap model (dotted line). The grey shaded band bounded by vertical dashed lines at 2.3\,M_{\odot} and 6.4\,M_{\odot} ) indicates the mass gap inferred from the hard-edge empty gap model (see Method for details). Bayesian model comparison using both models strongly favours a prominent mass gap between \sim 2.3 and 6.4\,M_{\odot} over a no-gap power-law, with Bayes factors of \Delta\ln\mathcal{B}=6.88 and 3.59 , respectively. 
+ This Gaia mass gap overlaps with that suggested by low-mass X-ray binaries, albeit now inferred from a much larger sample and based on much smaller individual mass uncertainties. The black holes in our sample have not undergone substantial mass accretion (e.g., [ 22 ] ), making the gap ‘primordial’.
+Within the confine of our sample, the gap appears empty.
+This gap, a direct result of the progenitor evolution, naturally divides the neutron star and the black hole populations, and it suggests that the lightest black holes produced by core collapse are likely \sim 6M_{\odot} in mass. 
+ There is one caveat to this conclusion. Newborn BHs may receive momentum kicks if their births are accompanied by supernova explosions [ 16 , 29 , 6 ] . Some numerical simulations suggest that black holes of 3\,M_{\odot} can receive natal kicks up to \sim 1000\mathrm{km\,s} [ 5 , 6 ] , stronger than those received by their higher-mass analogues, from a few \mathrm{km\,s} to \sim 200\mathrm{km\,s} [ 12 , 41 , 21 , 40 ] . If so, binaries forming low-mass black holes will be preferentially disrupted, carving out an apparent mass gap in binaries. To test this hypothesis, one can search for isolated BHs through microlensing [ 28 , 42 , 17 ] . So far, two such candidates have been reported, OGLE-2011-BLG-0462 [ 28 ] and GaiaDR4-ULENS-0826 [ 17 ] .
+GaiaDR4-ULENS-0826 with a mass of 5.44_{-0.70}\,M_{\odot} is near the upper boundary of the mass gap, while the mass of OGLE-2011-BLG-0462 is slightly higher than the boundary ( 7.15\pm 0.83\,M_{\odot} ; [ 28 ] ). 
+ Methods 
+ Selection of binaries with main-sequence primaries 
+ Binaries with main-sequence primaries permit for a more secure assessment of the compact nature of a companion, especially for putative lower-mass compact companions where a luminous companion or pair of companions can be more easily missed. Additionally the mass measurement for the luminous primary is more reliable for main-sequence stars when not using asteroseismology [ 13 , 23 , 4 ] . While the dark companions we refer to are more massive than the luminous star, we will refer to the luminous star as the “primary” since it is the star that is observed. 
+ Here, we select such binaries using the astrometric ( Orbital ), single-lined spectroscopic ( SB1 ) and joint astrometric–spectroscopic ( AstroSpectroSB1 ) solutions from the Gaia Non-Single Star (NSS) catalogue. We extend the ref. [ 7 ] search to lower companion masses. 
+ For each astrometric or joint orbit, we adopt the DR4 bias-corrected parallax ( tentative_parallax_bias ) [ 15 ] .
+We restrict to orbits with the astrometric mass function f_{M,a}>0.35M_{\odot} , lowering from the 2M_{\odot} threshold used in the Gaia dormant black hole search [ 7 ] .
+This yields 10,461 astrometric and 3,109 joint solutions from the main and supplementary catalogues. Pruning the 25 sources that appear in both sets, we are left with 13,545 distinct binaries across the two channels. These include all 26 high-confidence black hole sources reported by Gaia collaboration [ 7 ] . 
+ Panel (a) of Fig.  shows these selected binary sources in the Gaia colour-magnitude diagram (CMD), where the extinction-corrected absolute magnitude M_{\rm G,0} of each is plotted against its colour G_{\rm BP,0}-G_{\rm RP,0} .
+The greyscale background indicates the density of field stars (also shown in Figure  and other CMD panels in Fig.  ). This is constructed from 17.0 million low-extinction Gaia DR4 field stars, with cumulative extinction at 500,nm below 0.05 mag in the 3D Galactic dust map of ref. [ 19 ] . Their number densities on the CMD are indicated by the cell color on a logarithmic scale from black (single source) to light grey (high density). 
+ We now proceed to select binaries with main-sequence primaries. We exclude giant primaries because it is harder to ascertain the compact nature of the secondary in these binaries: even a relatively massive main-sequence star can be outshone by the giant and contributes little (and therefore considered ’dark’) to the photo-center movement.
+While for a MS primary, one can exploit the MS mass–luminosity relation to judge whether a main-sequence secondary is compatible with the observed photocentre orbit [ 33 ] .
+This can be further extended to test the scenario where the secondary is a pair of main-sequence stars. 
+ We select MS primaries using the following cuts: Gaia DR4 BaSTI evolutionary stage evolstage_flame < 420 (ZAMS-TAMS), dwarf surface gravity ( \log g\geq 3.8 ). We also exclude stars in the OB mass domain ( M_{1}>2.2M_{\odot} ) and sub-luminous white dwarfs and hot sub-dwarfs below the ZAMS.
+With these steps, we are left with 3,529 sources, including 19 Gaia BH binary sources (out of the original 26). Among these, 2,649 have NSS catalogue periods P>200\,\rm{d} and 880 have P<200\,\rm{d} (see the middle panels of Fig.  ). 
+ We also examine the SB1 solution following the selection strategy of the Gaia BH search [ 7 ] . Specifically, we require an orbital significance significance > 20 , more than 20 good primary radial-velocity measurements ( rv_n_good_obs_primary > 20 ), and grvs_mag < 13.5 to avoid noisy RVS spectra at fainter magnitudes. Cross-matching these orbits with the nss_masses table and retaining solutions with combination_method of ‘SB1_M1’ or ‘ORBITAL_SB1_M1’ yields 92,040 binaries. To probe unseen companions down to lower masses, we removed the BH-search cut M_{2,{\rm min}}>5\,M_{\odot} , while retaining the Gaia Collaboration mass-ratio criteria ( M_{2,{\rm min}}-3\sigma(M_{2,{\rm min}})>M_{1}+3\sigma(M_{1}) and M_{2,{\rm min}}>2M_{1} ) as well as all subsequent vetting steps (excluding poorly constrained primary masses, directly measured luminous companions, eclipsing or double-lined systems). This leaves 53 systems, of which only 3 host MS primaries: Gaia DR4 3798169910636154368 ( ORBITAL_SB1_M1 , M_{1}=0.62\,M_{\odot} , M_{2,{\rm min}}=1.32\,M_{\odot} ), which is already retained in our Orbital sample; Gaia DR4 1361792640455796096 ( ORBITAL_SB1_M1 , M_{1}=0.24\,M_{\odot} , M_{2,{\rm min}}=0.62\,M_{\odot} ), a nearby M-dwarf hosting a low-mass white dwarf companion ( M_{2}=0.65\,M_{\odot} ) that falls just below our f_{M,a}>0.35\,M_{\odot} threshold; and Gaia-BH4 (Gaia DR4 6081751760764752640, SB1_M1 , M_{2,{\rm min}}=7.35\,M_{\odot} ), which is already included in our MS black-hole sample via its dedicated combined AstroSpectroSB1 solution published in the Gaia DR4 BH catalogue. Consequently, the SB1 channel contributes no additional high-confidence compact companions to our sample. 
+ Orbit quality checks 
+ As suggested by Gaia Collaboration [ 15 ] , we use the parameter ampl35/err from the DR4 spurious_signal table, representing the significance of the astrometric signal as function of the scan angle, to identify unreliable solutions. In our selected MS-primary binary sample, 147 sources have ampl35/err > 5 and period shorter than one year and are therefore flagged as unreliable. In addition, we exclude two source orbits with abnormally large eccentricity ( e>0.98 ), two sources with inconsistent RV and astrometric measurements, and 20 sources whose DR4 summary RV amplitudes are incompatible with the astrometric orbit. We further exclude 23 systems classified as eclipsing binaries in the Gaia DR4 variability catalogue and 6 systems with directly measured luminous companions ( fluxratio_lower > 0.10 from the combined astrometric–RV solutions in nss_masses ). 
+ To further eliminate potentially spurious orbital solutions, we perform a supplementary test on the remaining 3,332 candidates based on the bootstrap technique, following the Gaia BH search [ 7 ] . We retrieve the epoch astrometry for each candidate source from the Gaia archive and reproduced the orbital fitting procedure of the NSS pipeline, using the DR4 NSS tools provided by the Data Processing and Analysis Consortium (DPAC) to filter and bin the charge-coupled device (CCD) measurements. For each source, we randomly select N transits from the N available transits, allowing for repetitions, and applied the fitting code, repeating this procedure 1000 times. For a well-constrained orbital solution, the resulting distributions of orbital parameters are expected to be consistent with the published values and their associated uncertainties from the NSS catalogue. By contrast, broad or multimodal distributions may indicate poorly constrained or competing orbital solutions. We retain a source only if both the 16th and 84th percentiles of the bootstrap distributions of the photocentre semimajor axis and orbital period lie within 3.5\sigma of their respective catalogue values, where \sigma denotes the corresponding uncertainty reported in Gaia DR4. 
+ Following this additional reliability test, our final sample comprises 1,899 sources with robust astrometric orbital solutions, including all 19 MS-BH binaries reported by the Gaia Collaboration [ 7 ] . The distribution of these sources in the CMD and in the f_{M,a} – M_{1} plane is shown in panels (e) and (f) of Fig.  , respectively. A pronounced paucity of sources with inferred companion masses in the range 2.5\,M_{\odot}<M_{2}<5\,M_{\odot} is apparent in panel (f), consistent with the feature already evident in the subsample of long-period ( P>200\,\mathrm{d} ) binaries before the bootstrap test (see Fig.  d). We note that sources with shorter orbital periods are disproportionately rejected by the bootstrap test. Specifically, 511 sources with P<200\,\mathrm{d} (71.9%) fail the reliability test, compared with 691 sources with P>200\,\mathrm{d} (26.3%). This period dependence may partly arise from the smaller astrometric signatures of short-period binaries: at fixed component masses, flux ratio and distance, the angular semimajor axis of the photocentre orbit scales as P , making shorter-period orbits more susceptible to astrometric noise and consequently more difficult to constrain robustly. Here we present two representative examples of reliable and unreliable orbital solutions identified through our bootstrap analysis (Fig.  ). 
+ Determining component masses 
+ The astrometric mass-ratio function (AMRF; [ 33 ] ) is defined to triage astrometric binaries according to the nature of their faint companions: 
+ \mathcal{A}=\frac{a_{0}}{\varpi}\left(\frac{M_{1}}{M_{\odot}}\right)\left(\frac{P}{\rm{yr}}\right). 
+ (3) 
+ The key physical quantity is the ratio between the angular semimajor axis of the photocentre ( a_{0} ) and that of the primary star ( a_{1} ), which depends on the mass ratio q=M_{2}/M_{1} and the G -band flux ratio S=I_{2}/I_{1} : 
+ a_{0}=a_{1}\left[1-\frac{S(1+q)}{q(1+S)}\right]. 
+ (4) 
+ Then, we have 
+ \mathcal{A}=\frac{q}{(1+q)}\left[1-\frac{S(1+q)}{q(1+S)}\right]. 
+ (5) 
+ For a non-luminous companion ( S=0 ), this reduces to 
+ \mathcal{A}=\frac{q}{(1+q)}. 
+ (6) 
+ For a luminous MS companion, the light contribution S>0 pulls the photocentre toward the barycentre and suppresses \mathcal{A} . Assuming the two components are on the MS, with simplified mass-luminosity relation, S=I_{2}/I_{1}=(M_{2}/M_{1})=q , we get 
+ \mathcal{A}=\frac{q}{(1+q)}\left[1-\frac{q(1+q)}{q(1+q)}\right]. 
+ (7) 
+ If the secondary is instead an unresolved close binary of two MS stars with masses M_{2a} and M_{2b} (total mass M_{2}=M_{2a}+M_{2b} and inner mass ratio q_{2}=M_{2b}/M_{2a}\leq 1 ), the combined flux ratio becomes 
+ S_{\rm triple}=q\frac{1+q_{2}}{(1+q_{2})}, 
+ (8) 
+ which reaches its minimum, and thus maximizes \mathcal{A} for a given q , when the inner binary is equal-mass ( q_{2}=1 ).
+Because a close pair of MS stars emits less light than a single MS star of the same total mass, a luminous hierarchical triple can reach higher \mathcal{A} values than a single MS companion. Using the AMRF, astrometric binaries with MS primaries are therefore divided into three classes [ 33 , 31 , 32 ] : Class-I, where the companion is most likely a single-MS star; class-II, where the companion cannot be a single-MS star, but can still be a short-period binary of two MS stars; and, class-III, where the companion cannot be a single-MS star or a close MS binary ( \mathcal{A}>\mathcal{A}_{\rm triple} ), where the faint companion is most likely a compact object. 
+ Rather than adopting a single constant slope \beta across the main sequence, we calibrate an empirical Gaia DR4 G -band mass–luminosity relation M_{G}(M) directly from nearby ( d<100\,\mathrm{pc} ) single MS stars spanning 0.15\text{--}2.2\,M_{\odot} . For each given primary mass M_{1} , we model the companion as an unresolved pair of MS stars with total mass qM_{1} and inner mass ratio q_{2}=M_{2b}/M_{2a}\leq 1 . The component masses are M_{2a}=qM_{1}/(1+q_{2}) and M_{2b}=q_{2}M_{2a} . The ratio of their total G -band flux to that of the primary is then calcualted. At each M_{1} , we use this flux ratio in Eq.  and find the largest \mathcal{A} over both q and q_{2} , subject to S_{\rm triple}\leq 1 and M_{2a}\leq M_{1} [ 33 ] . 
+ There is a simple relation between the astrometric mass function and AMRF: 
+ \mathcal{A}=\left(\frac{f_{M,a}}{M_{1}}\right). 
+ (9) 
+ Our initial selection threshold f_{M,a}>0.35\,M_{\odot} therefore corresponds to \mathcal{A}>0.705\,(M_{1}/M_{\odot}) . As shown in Fig.  (a), this threshold lies strictly above \mathcal{A}_{\rm triple}(M_{1}) across our entire MS mass range ( M_{1}\leq 2.2\,M_{\odot} ), ensuring that all selected binary systems cannot be explained by an unresolved pair of MS stars and thus represent strong compact-object binary candidates with MS primaries. 
+ For subsequent astrometric mass estimates, we sample the orbital parameters using their published errors and correlations where available. Following ref. [ 7 ] , we add an independent Gaussian deviate with standard deviation 7 \mu as to each bias-corrected parallax to propagate uncertainty in the bias correction. 
+ Infering the mass distribution of the compact companion 
+ We perform a Bayesian analysis on the selected compact binary systems to model the mass distribution of the compact companions. Using a Gaussian kernel density estimate, we locate the low-mass peak of the observed distribution (plotted in blue in Figure  b) at 1.29\,M_{\odot} . Above this peak mass, our sample contains N=1,070 sources, including 1,051 newly vetted compact-star candidates and 19 Gaia DR4 BHs with MS primaries 
+ Following refs.  [ 11 ] and [ 39 ] , we first construct two continuous baseline models without a mass gap: (1) a neutron-star (NS) Gaussian peak plus a single power-law continuum (NS Peak + Power-Law), with free parameters for the peak width \sigma_{\rm ns} , the relative power-law amplitude c_{\rm pl} , the power-law spectral index \alpha , and the high-mass cutoff M_{\rm max} ; and (2) an NS Gaussian peak plus a broken power-law continuum (NS Peak + Broken Power-Law), characterized by \sigma_{\rm ns} , c_{\rm pl} , the low-mass and high-mass spectral indices \alpha_{1} and \alpha_{2} , the break mass M_{\rm break} , and high-mass cutoff M_{\rm max} . To test for and characterize the lower mass gap, we multiply each baseline continuum by two gap models. The first is a hard-edge empty gap model [ 39 ] , which sets the mass distribution strictly to zero inside the interval between M_{\rm lo} and M_{\rm hi} . The second is a smooth notch-filter model [ 11 ] , which multiplies the baseline continuum by the suppression factor 
+ n(M_{2})=1-\frac{A}{\left[1+\left(\frac{M_{\rm lo}}{M_{2}}\right)\right]\left[1+\left(\frac{M_{2}}{M_{\rm hi}}\right)\right]}, 
+ (10) 
+ where 0\leq A\leq 1 denotes the depth of the gap, M_{\rm lo} and M_{\rm hi} mark the lower and upper transition edges, and \eta_{\rm lo} and \eta_{\rm hi} control the sharpness of the two edges. 
+ Normalizing each model over the fitting domain yields the probability density p(M_{2}|\theta) for a given parameter set \theta . Marginalizing p(M_{2}|\theta) over the parameter posterior p(\theta|\mathcal{D}) inferred from our unbinned sample \mathcal{D} gives the posterior population distribution, 
+ p(M_{2}|\mathcal{D})=\int p(M_{2}|\theta)p(\theta|\mathcal{D})d\theta. 
+ (11) 
+ We use nested sampling to obtain the parameter posteriors and compute the Bayesian evidence for each model, obtaining the best-fitting values with 90% confidence interval. Figs.  and display the posterior distributions of the gap parameters for the hard-edge empty gap model and the smooth notch-filter model, respectively, with both basic continnum models. 
+ For the hard-edge empty gap model, adopting the NS Peak + Power-Law baseline yields a log Bayes factor of \Delta\ln\mathcal{B}=+6.9 relative to the no-gap single power-law model, tightly constraining the gap to a lower edge M_{\rm lo}=2.28_{-0.19}M_{\odot} , an upper edge M_{\rm hi}=6.41_{-0.97}M_{\odot} . Adopting the continuum with NS Peak + Broken Power-Law gives higly consistent gap boundaries ( M_{\rm lo}=2.31_{-0.20}M_{\odot} and M_{\rm hi}=7.03_{-0.86}M_{\odot} ) and achieves the highest Bayesian evidence overall, outperforming the no-gap broken power-law baseline by \Delta\ln\mathcal{B}=+8.3 . 
+ The smooth notch-filter model yields remarkably consistent gap locations: NS Peak + Power-Law + Notch gives M_{\rm lo}=2.22_{-0.46}M_{\odot} and M_{\rm hi}=6.40_{-1.25}M_{\odot} with a gap depth of A=0.96_{-0.29} ( A>0.79 at 90% credibility), and steep edges ( \eta_{\rm lo}=27.0_{-18.9} , \eta_{\rm hi}=31.4_{-21.3} ), with \Delta\ln\mathcal{B}=+3.6 . Similarly, adopting the NS Peak + Broken Power-Law + Notch model yields consistent parameters M_{\rm lo}=2.34_{-0.40}M_{\odot} , M_{\rm hi}=7.03_{-1.25}M_{\odot} , and A=0.96_{-0.21} ( A>0.84 at 90% credibility), strongly favored over the no-gap broken power-law baseline with \Delta\ln\mathcal{B}=+5.0 . 
+ Correspondence 
+ Correspondence and requests for materials should be addressed to Qing-Cang Shui, Xiao-Tian Xu, and Dong Lai (email: shuiqingcang@sjtu.edu.cn, xxu-tdli@sjtu.edu.cn, donglai@sjtu.edu.cn). 
+ Competing Interests 
+ The authors declare no competing interests. 
+ References 
+ [1] 
+ A. G. Abac, R. Abbott, I. Abouelfettouh, F. Acernese, K. Ackley, S. Adhicary, N. Adhikari, R. X. Adhikari, V. K. Adkins, D. Agarwal, and et al. (2024) 
+ Observation of Gravitational Waves from the Coalescence of a 2.5-4.5 M {}_{\odot} Compact Object and a Neutron Star .
+ Astrophys. J. Lett 970 ( 2 ), pp. L34 .
+ External Links: Document ,
+ 2404.04248 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [2] 
+ B. P. Abbott, R. Abbott, T. D. Abbott, M. R. Abernathy, F. Acernese, K. Ackley, C. Adams, T. Adams, P. Addesso, R. X. Adhikari, and et al. (2016) 
+ Observation of Gravitational Waves from a Binary Black Hole Merger .
+ Phys. Rev. Lett. 116 ( 6 ), pp. 061102 .
+ External Links: Document ,
+ 1602.03837 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [3] 
+ C. D. Bailyn, R. K. Jain, P. Coppi, and J. A. Orosz (1998) 
+ The Mass Distribution of Stellar Black Holes .
+ Astrophys. J. 499 ( 1 ), pp. 367–374 .
+ External Links: Document ,
+ astro-ph/9708032 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [4] 
+ T. A. Berger, D. Huber, J. L. van Saders, E. Gaidos, J. Tayar, and A. L. Kraus (2020) 
+ The Gaia-Kepler Stellar Properties Catalog. I. Homogeneous Fundamental Properties for 186,301 Kepler Stars .
+ Astron. J. 159 ( 6 ), pp. 280 .
+ External Links: Document ,
+ 2001.07737 
+ Cited by: Selection of binaries with main-sequence primaries .
+ [5] 
+ A. Burrows, T. Wang, D. Vartanyan, and M. S. B. Coleman (2024) 
+ A Theory for Neutron Star and Black Hole Kicks and Induced Spins .
+ Astrophys. J. 963 ( 1 ), pp. 63 .
+ External Links: Document ,
+ 2311.12109 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [6] 
+ A. Burrows, T. Wang, and D. Vartanyan (2025) 
+ Channels of Stellar-mass Black Hole Formation .
+ Astrophys. J. 987 ( 2 ), pp. 164 .
+ External Links: Document ,
+ 2412.07831 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [7] 
+ G. Collaboration, T. Mazeh, P. Panuzzo, B. Holl, K. El-Badry, C. Babusiaux, U. Bastian, A. Binnenfeld, L. Eyer, A. Jorissen, S. Shahaf, H. -W. Rix, F. Arenou, D. Bashi, K. Dsilva, N. Leclerc, L. Mahy, A. Mora, O. Orenstein, G. M. Seabroke, Ł. Wyrzykowski, A. G. A. Brown, A. Vallenari, J. Sahlmann, J. H. J. de Bruijne, T. Prusti, J. Bakker, A. Barbier, M. Biermann, O. L. Creevey, C. Ducourant, D. W. Evans, C. Jordi, S. A. Klioner, U. Lammers, L. Lindegren, X. Luri, F. Mignard, S. Randich, P. Sartoretti, R. Smiljanic, P. Tanga, D. Teyssier, N. A. Walton, C. Aerts, C. A. L. Bailer-Jones, M. Cropper, R. Drimmel, A. Hutton, F. Jansen, D. Katz, M. G. Lattanzi, C. Nicolas, C. Soubiran, F. Thévenin, F. van Leeuwen, R. Andrae, M. Audard, R. Blomme, J. Castañeda, F. D. Angeli, C. Fabricius, M. Fouesneau, Y. Frémat, L. Galluccio, A. Guerrier, U. Heiter, E. Masana, R. Messineo, K. Nienartowicz, F. Pailler, W. Roux, R. Sordo, G. Gracia-Abril, J. Portell, M. Altmann, K. Benson, J. Berthier, P. W. Burgess, D. Busonero, G. Busso, H. Cánovas, J. M. Carrasco, B. Carry, A. Cellino, N. Cheek, G. Clementini, Y. Damerdji, M. Davidson, P. de Teodoro, L. Delchambre, A. Dell’Oro, E. F. Garcia, D. Garabato, P. García-Lario, N. G. Torres, P. Gavras, R. Haigron, N. C. Hambly, D. L. Harrison, D. Hatzidimitriou, J. Hernández, S. T. Hodgkin, S. Jamal, G. J. de Fombelle, S. Jordan, A. Krone-Martins, A. C. Lanzafame, A. Lobel, W. Löffler, A. Lorca, O. Marchal, P. M. Marrese, A. Moitinho, P. Montegriffo, K. Muinonen, M. N. Campos, I. Oreshina-Slezak, P. Osborne, E. Pancino, T. Pauwels, A. Recio-Blanco, M. Riello, A. C. Robin, T. Roegiers, L. M. Sarro, C. Siopis, M. Smith, A. Sozzetti, E. Utrilla, K. Weingrill, H. Zhao, U. Abbas, P. Ábrahám, A. A. Aramburu, S. Ahmed, V. S. Akhmetov, B. Alessi, D. Almeida, G. Altavilla, M. A. Álvarez, F. Anders, R. I. Anderson, E. A. Varela, T. Antoja, S. Baig, D. Baines, S. G. Baker, L. Balaguer-Núñez, Z. Balog, C. Barache, A. Barbieri, M. A. Barstow, S. Bartolomé, J. -L. Bassilana, N. Baudeau, U. Becciani, W. Beordo, M. Bernet, C. Bertolotto, S. Bertone, L. Bianchi, J. Bland-Hawthorn, T. Boch, C. Boeche, F. B. Duran, A. Bombrun, D. Bossini, S. Bouquillon, J. Braine, L. Bramante, E. Breedt, N. Brouillet, B. Bucciarelli, A. G. Butkevich, R. Buzzi, I. Caballero, D. Cabezas, E. Caffau, R. Cancelliere, T. Cantat-Gaudin, C. C. Mitjans, D. C. Guilarte, R. Carballo, M. I. Carnerero, L. Casamiquela, A. R. Casey, G. Cassam-Chenaï, M. Castellani, A. Castro-Ginard, V. Cesare, S. Chamarthi, P. Charlot, C. Chaudet, L. Chemin, A. Chiavassa, N. Chornay, D. Chosson, M. Chritin, W. J. Cooper, T. Cornez, A. Couanon, S. Cowell, N. Cristi-Cambiaso, M. Crosta, C. Crowley, M. C. Reyes, C. Dafonte, M. D. Ponte, M. David, P. de Laverny, R. D. March, G. D. Somma, R. de Souza, A. de Torres, E. F. del Peloso, M. Delbo, A. Delgado, J. -B. Delisle, L. Denglos, T. E. Dharmawardena, F. D. Giacomo, C. Diener, E. Distefano, C. Dolding, I. Dolgakov, H. Enke, J. J. Escribano, P. Esquej, M. Fabrizio, S. Faes, S. Faigler, M. Fatović, G. Fedorets, A. F. Centeno, J. Fernández-Hernández, P. Fernique, A. Fienga, F. Figueras, L. Filipello, C. Fouron, M. Gai, N. Gaillard, M. Galinier, A. Garcia-Serrano, A. Garofalo, E. Gerlach, R. Geyer, P. Giacobbe, G. Gilmore, S. Girona, G. Giuffrida, A. Gomboc, A. Gomez, J. González-Núñez, E. Gosset, M. Granvik, V. G. Barrera, B. Grieger, R. Guerra, R. Gutiérrez-Sánchez, J. -L. Halbwachs, S. Harnqvist, M. Haywood, A. Helmi, S. L. Hidalgo, T. Hilger, D. Hobbs, C. Hottier, H. E. Huckle, P. Huijse, J. H. Moreno, M. Illingworth, Ó. Jiménez-Arranz, J. J. Campillo, T. Juhasz, Z. Kaczmarek, I. N. Kallimanis, P. Kervella, S. Khanna, G. Kordopatis, A. J. Korn, Á. Kóspál, Z. Kostrzewa-Rutkowska, K. Kruszyńska, V. Lainey, S. Lambert, A. F. Lanza, C. F. P. Laporte, A. Latorre, J. -F. L. Campion, Y. Lebreton, T. Lebzelter, S. Leccia, I. Lecoeur-Taibi, G. Lecoutre, S. Liao, L. Liberato, E. Licata, T. A. Lister, Z. Liu, J. López-Miralles, C. Loup, M. Madarász, K. Makan, H. Manche, R. Manick, R. G. Mann, M. Manteiga, C. P. Marcellino, J. M. Marchant, M. Marconi, D. M. Pina, S. Marinoni, D. J. Marshall, J. M. Lozano, L. M. Polo, J. M. Martín-Fleitas, G. Marton, C. Mas, D. Mascarenhas, A. Masip, S. Massalkhi, P. J. McMillan, J. Meichsner, J. Merc, S. Messina, Sz. Mészáros, N. R. Millar, A. Mints, D. Mohamed, A. Mohandasan, D. Molina, R. Molinaro, L. Molnár, G. Monari, M. Monguió, A. Montero, L. Monti, S. Moreira, D. Morris, N. Mowlavi, R. Mudimadugula, T. Muraveva, C. Murphy, I. Musella, Z. Nagy, N. Nardetto, C. Navarrete, B. O’Brien, A. Ogden, J. Oliveira, C. Ordenovic, I. O. de Landaluce, C. Pagani, I. Pagano, J. P. Calatayud, L. Palaversa, P. A. Palicio, L. Pallas-Quintela, M. Pawlak, S. Payne-Wardenaar, S. Pearson, A. Penttilä, X. Pérez-Couto, S. Perina, J. Phillips, M. Pinamonti, F. -X. Pineau, E. Plachy, G. Plum, E. Poggio, A. Polidoro, D. Pourbaix, A. Prša, L. Pulone, M. Rainer, C. M. Raiteri, P. Ramos, M. Ramos-Lerate, M. Ratajczak, P. R. Fiorentin, C. Reylé, L. Rimoldini, C. R. Diaz, V. Ripepi, A. Riva, G. Rixon, N. Robichon, C. Robin, M. Romero-Gómez, N. Rowell, D. R. Mieres, K. A. Rybicki, G. Sadowski, A. S. Núñez, A. S. Sellés, L. Sairam, J. S. Santos, V. S. Gimenez, N. Sanna, T. Santana-Ros, M. Sarasso, M. Schölch, M. Schultheis, E. Sciacca, D. Ségransan, M. Semczuk, E. Serpell, A. Siebert, L. Siltala, E. Slezak, R. L. Smart, O. N. Snaith, E. Solano, T. Soler-Terricabras, F. Solitro, D. Souami, F. Spoto, L. A. Squillante, I. A. Steele, H. Steidelmüller, M. Stuhlinger, L. Szabados, M. Szilágyi, F. Taris, M. B. Taylor, R. Teixeira, T. Tepper-Garcia, L. Tolomei, N. Tonello, F. Torra, G. T. Elipe, M. Trabucchi, E. Trentin, M. Tsantaki, C. Turon, A. Ulla, N. Unger, M. van Leeuwen, O. Vanel, A. Vecchiato, M. Dirk, D. Vicente, E. Villar, S. Voutsinas, M. Weiler, M. Wicker, A. Yoldas, J. Zorec, S. Zucker, and A. Župić (2026) 
+ Gaia data release 4: dormant black holes discovered in binaries .
+ External Links: 2612.04279 ,
+ Link 
+ Cited by: Figure 1 ,
+ Figure 1 ,
+ Figure 2 ,
+ Figure 2 ,
+ Selection of binaries with main-sequence primaries ,
+ Selection of binaries with main-sequence primaries ,
+ Selection of binaries with main-sequence primaries ,
+ Orbit quality checks ,
+ Orbit quality checks ,
+ Determining component masses ,
+ A paucity of low-mass black holes in Gaia DR4 binaries ,
+ A paucity of low-mass black holes in Gaia DR4 binaries ,
+ A paucity of low-mass black holes in Gaia DR4 binaries ,
+ A paucity of low-mass black holes in Gaia DR4 binaries ,
+ A paucity of low-mass black holes in Gaia DR4 binaries .
+ [8] 
+ J. M. Corral-Santana, J. Casares, T. Muñoz-Darias, F. E. Bauer, I. G. Martínez-Pais, and D. M. Russell (2016) 
+ BlackCAT: A catalogue of stellar-mass black holes in X-ray transients .
+ Astron. Astrophys. 587 , pp. A61 .
+ External Links: Document ,
+ 1510.08869 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [9] 
+ K. El-Badry, H. Rix, Y. Cendes, A. C. Rodriguez, C. Conroy, E. Quataert, K. Hawkins, E. Zari, M. Hobson, K. Breivik, and et al. (2023) 
+ A red giant orbiting a black hole .
+ Mon. Not. R. Astron. Soc. 521 ( 3 ), pp. 4323–4348 .
+ External Links: Document ,
+ 2302.07880 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [10] 
+ A. Farah, M. Fishbach, R. Essick, D. E. Holz, and S. Galaudage (2022) 
+ Bridging the Gap: Categorizing Gravitational-wave Events at the Transition between Neutron Stars and Black Holes .
+ Astrophys. J. 931 ( 2 ), pp. 108 .
+ External Links: Document ,
+ 2111.03498 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [11] 
+ M. Fishbach, R. Essick, and D. E. Holz (2020) 
+ Does Matter Matter? Using the Mass Distribution to Distinguish Neutron Stars and Black Holes .
+ Astrophys. J. Lett 899 ( 1 ), pp. L8 .
+ External Links: Document ,
+ 2006.13178 
+ Cited by: Infering the mass distribution of the compact companion ,
+ A paucity of low-mass black holes in Gaia DR4 binaries .
+ [12] 
+ T. Fragos, B. Willems, V. Kalogera, N. Ivanova, G. Rockefeller, C. L. Fryer, and P. A. Young (2009) 
+ Understanding Compact Object Formation and Natal Kicks. II. The Case of XTE J1118 + 480 .
+ Astrophys. J. 697 ( 2 ), pp. 1057–1070 .
+ External Links: Document ,
+ 0809.1588 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [13] 
+ L. Ghezzi and J. A. Johnson (2015) 
+ Beyond the Main Sequence: Testing the Accuracy of Stellar Masses Predicted by the PARSEC Evolutionary Tracks .
+ Astrophys. J. 812 ( 2 ), pp. 96 .
+ External Links: Document ,
+ 1508.01254 
+ Cited by: Selection of binaries with main-sequence primaries .
+ [14] 
+ B. Giesers, S. Dreizler, T. Husser, S. Kamann, G. Anglada Escudé, J. Brinchmann, C. M. Carollo, M. M. Roth, P. M. Weilbacher, and L. Wisotzki (2018) 
+ A detached stellar-mass black hole candidate in the globular cluster NGC 3201 .
+ Mon. Not. R. Astron. Soc. 475 ( 1 ), pp. L15–L19 .
+ External Links: Document ,
+ 1801.05642 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [15] 
+ J. Hernández, L. Lindegren, S. Klioner, U. Bastian, A. Bombrun, C. Crowley, E. Gerlach, M. Ramos-Lerate, H. Steidelmüller, J. Castañeda, M. Davidson, N. Rowell, A. de Torres, A. Delgado, J. Sahlmann, D. Teyssier, D. Hobbs, I. Dolgakov, R. Geyer, J. Meichsner, F. Torra, M. Biermann, U. Lammers, I. O. de Landaluce, N. Gaillard, C. Fabricius, J. Portell, G. Gracia-Abril, U. Abbas, A. A. Aramburu, V. S. Akhmetov, M. Altmann, L. Balaguer-Núñez, Z. Balog, C. Barache, U. Becciani, M. Bernet, C. Bertolotto, S. Bertone, L. Bianchi, S. Bouquillon, A. G. A. Brown, B. Bucciarelli, D. Busonero, A. G. Butkevich, R. Buzzi, D. Cabezas, R. Cancelliere, H. Cánovas, T. Carlucci, V. Cesare, P. Charlot, M. Crosta, R. Drimmel, P. Esquej, A. F. Centeno, J. Fernández-Hernández, A. Fienga, L. Filipello, E. F. Garcia, M. Gai, N. G. Torres, R. Guerra, R. Gutiérrez-Sánchez, N. C. Hambly, T. Hilger, J. H. Moreno, S. Jordan, A. Jorissen, M. G. Lattanzi, S. Liao, E. Licata, T. A. Lister, W. Löffler, J. López-Miralles, H. Manche, J. M. Marchant, D. M. Pina, J. M. Martín-Fleitas, A. Masip, P. J. McMillan, F. Mignard, A. Mints, D. Molina, A. Montero, A. Mora, R. Morbidelli, R. Mudimadugula, M. N. Campos, C. Pagani, P. Panuzzo, E. F. del Peloso, S. Perina, E. Poggio, T. Prusti, P. R. Fiorentin, A. Riva, A. S. Sellés, V. S. Gimenez, M. Sarasso, E. Sciacca, E. Serpell, R. L. Smart, D. Souami, A. Spagna, I. A. Steele, M. Stuhlinger, F. Taris, E. Utrilla, A. Vecchiato, E. Villar, and K. Weingrill (2026) 
+ Gaia data release 4: the astrometric solution .
+ External Links: 2612.03167 ,
+ Link 
+ Cited by: Selection of binaries with main-sequence primaries ,
+ Orbit quality checks .
+ [16] 
+ H. Janka (2013) 
+ Natal kicks of stellar mass black holes by asymmetric mass ejection in fallback supernovae .
+ Mon. Not. R. Astron. Soc. 434 ( 2 ), pp. 1355–1361 .
+ External Links: Document ,
+ 1306.0007 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [17] 
+ Z. Kaczmarek, Ł. Wyrzykowski, M. Wicker, K. Kruszyńska, and K. A. Rybicki (2026) 
+ Microlensing black holes from Gaia Data Release 4 .
+ arXiv e-prints , pp. arXiv:2612.06217 .
+ External Links: 2612.06217 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [18] 
+ L. Kreidberg, C. D. Bailyn, W. M. Farr, and V. Kalogera (2012) 
+ Mass Measurements of Black Holes in X-Ray Transients: Is There a Mass Gap? .
+ Astrophys. J. 757 ( 1 ), pp. 36 .
+ External Links: Document ,
+ 1205.1805 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [19] 
+ R. Lallement, J. L. Vergely, C. Babusiaux, and N. L. J. Cox (2022) 
+ Updated Gaia-2MASS 3D maps of Galactic interstellar dust .
+ Astron. Astrophys. 661 , pp. A147 .
+ External Links: Document ,
+ 2203.01627 
+ Cited by: Selection of binaries with main-sequence primaries .
+ [20] 
+ L. Mahy, H. Sana, T. Shenar, K. Sen, N. Langer, P. Marchant, M. Abdul-Masih, G. Banyard, J. Bodensteiner, D. M. Bowman, and et al. (2022) 
+ Identifying quiescent compact objects in massive Galactic single-lined spectroscopic binaries .
+ Astron. Astrophys. 664 , pp. A159 .
+ External Links: Document ,
+ 2207.07752 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [21] 
+ I. Mandel (2016) 
+ Estimates of black hole natal kick velocities from observations of low-mass X-ray binaries .
+ Mon. Not. R. Astron. Soc. 456 ( 1 ), pp. 578–581 .
+ External Links: Document ,
+ 1510.03871 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [22] 
+ M. Mapelli, C. Sgalletta, J. Müller-Horn, G. Iorio, S. Rinaldi, C. Burt, D. Marín Pina, and A. Romagnolo (2026) 
+ The role of accretion efficiency, natal kicks, and angular momentum transport in the formation of the Gaia black holes .
+ Astron. Astrophys. 713 , pp. A58 .
+ External Links: Document ,
+ 2604.12839 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [23] 
+ T. S. H. North, T. L. Campante, A. Miglio, G. R. Davies, S. K. Grunblatt, D. Huber, J. S. Kuszlewicz, M. N. Lund, B. F. Cooke, and W. J. Chaplin (2017) 
+ The masses of retired A stars with asteroseismology: Kepler and K2 observations of exoplanet hosts .
+ Mon. Not. R. Astron. Soc. 472 ( 2 ), pp. 1866–1878 .
+ External Links: Document ,
+ 1708.00716 
+ Cited by: Selection of binaries with main-sequence primaries .
+ [24] 
+ F. Özel, D. Psaltis, R. Narayan, and J. E. McClintock (2010) 
+ The Black Hole Mass Distribution in the Galaxy .
+ Astrophys. J. 725 ( 2 ), pp. 1918–1927 .
+ External Links: Document ,
+ 1006.2834 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [25] 
+ P. Panuzzo (2024) 
+ Gaia BH3: a 33 solar mass dormant BH discovered in Gaia preliminary astrometry. .
+ In EAS2024, European Astronomical Society Annual Meeting ,
+ pp. 677 .
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [26] 
+ R. A. Remillard and J. E. McClintock (2006) 
+ X-Ray Properties of Black-Hole Binaries .
+ Annu. Rev. Astron. Astrophys 44 ( 1 ), pp. 49–92 .
+ External Links: Document ,
+ astro-ph/0606352 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [27] 
+ A. C. Rodriguez (2024) 
+ From Active Stars to Black Holes: A Discovery Tool for Galactic X-Ray Sources .
+ Publ. Astron. Soc. Pac. 136 ( 5 ), pp. 054201 .
+ External Links: Document ,
+ 2401.09537 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [28] 
+ K. C. Sahu, J. Anderson, S. Casertano, H. E. Bond, M. Dominik, A. Calamida, A. Bellini, T. M. Brown, H. C. Ferguson, and M. Rejkuba (2025) 
+ OGLE-2011-BLG-0462: An Isolated Stellar-mass Black Hole Confirmed Using New HST Astrometry and Updated Photometry .
+ Astrophys. J. 983 ( 2 ), pp. 104 .
+ External Links: Document ,
+ 2503.07820 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [29] 
+ F. R. N. Schneider, Ph. Podsiadlowski, and B. Müller (2021) 
+ Pre-supernova evolution, compact-object masses, and explosion properties of stripped binary stars .
+ Astron. Astrophys. 645 , pp. A5 .
+ External Links: Document ,
+ 2008.08599 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [30] 
+ C. Schürmann, X.-T. Xu, N. Langer, D. Lennon, M. U. Kruckow, J. Antoniadis, F. Haberl, A. Herrero, M. Kramer, A. Schootemeijer, and et al. (2025) 
+ Populations of evolved massive binary stars in the Small Magellanic Cloud: II. Predictions from rapid binary evolution .
+ Astron. Astrophys. 704 , pp. A219 .
+ External Links: Document ,
+ 2503.23878 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [31] 
+ S. Shahaf, D. Bashi, T. Mazeh, S. Faigler, F. Arenou, K. El-Badry, and H. W. Rix (2023) 
+ Triage of the Gaia DR3 astrometric orbits - I. A sample of binaries with probable compact companions .
+ Mon. Not. R. Astron. Soc. 518 ( 2 ), pp. 2991–3003 .
+ External Links: Document ,
+ 2209.00828 
+ Cited by: Determining component masses .
+ [32] 
+ S. Shahaf, N. Hallakoun, T. Mazeh, S. Ben-Ami, P. Rekhi, K. El-Badry, and S. Toonen (2024) 
+ Triage of the Gaia DR3 astrometric orbits. II. A census of white dwarfs .
+ Mon. Not. R. Astron. Soc. 529 ( 4 ), pp. 3729–3743 .
+ External Links: Document ,
+ 2309.15143 
+ Cited by: Determining component masses .
+ [33] 
+ S. Shahaf, T. Mazeh, S. Faigler, and B. Holl (2019) 
+ Triage of astrometric binaries - how to find triple systems and dormant black hole secondaries in the Gaia orbits .
+ Mon. Not. R. Astron. Soc. 487 ( 4 ), pp. 5610–5617 .
+ External Links: Document ,
+ 1905.08542 
+ Cited by: Selection of binaries with main-sequence primaries ,
+ Determining component masses ,
+ Determining component masses ,
+ Determining component masses ,
+ A paucity of low-mass black holes in Gaia DR4 binaries ,
+ A paucity of low-mass black holes in Gaia DR4 binaries .
+ [34] 
+ Y. Shao and X. Li (2019) 
+ Population Synthesis of Black Hole Binaries with Normal-star Companions. I. Detached Systems .
+ Astrophys. J. 885 ( 2 ), pp. 151 .
+ External Links: Document ,
+ 1909.11328 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [35] 
+ Y. Shao (2022) 
+ On the Neutron Star/Black Hole Mass Gap and Black Hole Searches .
+ Research in Astronomy and Astrophysics 22 ( 12 ), pp. 122002 .
+ External Links: Document ,
+ 2210.00425 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [36] 
+ T. Shenar, H. Sana, L. Mahy, K. El-Badry, P. Marchant, N. Langer, C. Hawcroft, M. Fabry, K. Sen, L. A. Almeida, and et al. (2022) 
+ An X-ray-quiet black hole born with a negligible kick in a massive binary within the Large Magellanic Cloud .
+ Nature Astronomy 6 , pp. 1085–1092 .
+ External Links: Document ,
+ 2207.07675 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [37] 
+ The LIGO Scientific Collaboration, the Virgo Collaboration, the KAGRA Collaboration, A. G. Abac, A. Abe, I. Abouelfettouh, F. Acernese, K. Ackley, A. Adam, S. Adhicary, and et al. (2026) 
+ GWTC-5.0: Population Properties of Merging Compact Binaries .
+ arXiv e-prints , pp. arXiv:2605.27226 .
+ External Links: Document ,
+ 2605.27226 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [38] 
+ The LIGO Scientific Collaboration, the Virgo Collaboration, the KAGRA Collaboration, A. G. Abac, A. Abe, I. Abouelfettouh, F. Acernese, K. Ackley, A. Adam, S. Adhicary, and et al. (2026) 
+ GWTC-5.0: Population Properties of Merging Compact Binaries .
+ arXiv e-prints , pp. arXiv:2605.27226 .
+ External Links: Document ,
+ 2605.27226 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [39] 
+ H. Tong, M. Fishbach, E. Thrane, M. Mould, T. A. Callister, A. M. Farah, N. Guttman, S. Banagiri, D. Beltran-Martinez, B. Farr, and et al. (2026) 
+ Evidence of the pair-instability gap from black-hole masses .
+ Nature 652 ( 8111 ), pp. 874–877 .
+ External Links: Document ,
+ 2509.04151 
+ Cited by: Infering the mass distribution of the compact companion ,
+ A paucity of low-mass black holes in Gaia DR4 binaries .
+ [40] 
+ A. Vigna-Gómez, R. Willcox, I. Tamborra, I. Mandel, M. Renzo, T. Wagg, H. Janka, D. Kresse, J. Bodensteiner, T. Shenar, and T. M. Tauris (2024) 
+ Constraints on Neutrino Natal Kicks from Black-Hole Binary VFTS 243 .
+ Phys. Rev. Lett. 132 ( 19 ), pp. 191403 .
+ External Links: Document ,
+ 2310.01509 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [41] 
+ T. Wong, F. Valsecchi, T. Fragos, and V. Kalogera (2012) 
+ Understanding Compact Object Formation and Natal Kicks. III. The Case of Cygnus X-1 .
+ Astrophys. J. 747 ( 2 ), pp. 111 .
+ External Links: Document ,
+ 1107.5585 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [42] 
+ Z. Wu, S. Dong, A. P. Gould, P. Mróz, and A. Mérand (2026) 
+ “Industrial-scale” Black Hole Selection without a Satellite .
+ Astrophys. J. 997 ( 1 ), pp. 63 .
+ External Links: Document ,
+ 2509.05406 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ [43] 
+ X.-T. Xu, C. Schürmann, N. Langer, C. Wang, A. Schootemeijer, T. Shenar, A. Ercolino, F. Haberl, B. Hastings, H. Jin, and et al. (2025) 
+ Populations of evolved massive binary stars in the Small Magellanic Cloud: I. Predictions from detailed evolution models .
+ Astron. Astrophys. 704 , pp. A218 .
+ External Links: Document ,
+ 2503.23876 
+ Cited by: A paucity of low-mass black holes in Gaia DR4 binaries .
+ Supplementary Information 
+ Figure 4 : Selection of compact-object candidates in binaries with main-sequence primaries. The left column shows the Gaia CMDs for both astrometric and spectroscopic orbital solutions, whereas the right column shows the astrometric mass function f_{M,a} versus primary mass M_{1} for astrometric solutions only. (a, b) Initial sample selected with f_{M,a}>0.35,M_{\odot} for astrometric orbits and basic significance cuts for SB1 orbits. (c, d) Subsample restricted to binaries with main-sequence primaries, excluding O- and B-type stars by setting M_{1}<2.2M_{\odot} . Blue and orange points distinguish systems with orbital periods P>200\,\mathrm{d} and P<200\,\mathrm{d} , respectively. (e, f) Final sample of compact-object candidates after additional checks on orbital reliability (see Methods for details). The background density maps show the CMD of low-extinction stars in the solar neighbourhood. 
+ Figure 5 : Representative examples of reliable and unreliable solutions identified through the bootstrap analysis. (a) and (c) , Photocentre orbits reported in the Gaia DR4 NSS catalogue (black curves; central cross denotes the barycentre) compared with along-scan epoch astrometry (coloured by observation epoch) for a representative reliable black-hole binary (Gaia DR4 4306674419080509312, Gaia-BH17) and an unreliable mass-gap candidate (Gaia DR4 6175630189544877568, inferred M_{2}=3.75\,M_{\odot} ). (b) and (d) , distributions of semi-major axis ( a_{0} ) versus orbital period ( P ) from 1,000 bootstrap refits for the corresponding systems on the left, with the published NSS catalogue solution marked by a black cross. The reliable orbit ( b ) clusters tightly around the catalogue solution, whereas the distribution of the unreliable candidate ( d ) is multimodal and unstable. 
+ Figure 6 : Posterior distributions of the lower and upper edges of the hard-edge empty gap model. The inference is performed on the 1,070 sources with M_{2}\geq 1.29\,M_{\odot} , corresponding to the low-mass peak of the compact-companion mass distribution. Blue solid curves and purple dashed curves show the results for the “NS Peak + Power-Law + Hard Gap” and “NS Peak + Broken Power-Law + Hard Gap” models, respectively. 
+ Figure 7 : Posterior distributions of the gap parameters for the smooth notch-filter model. Shown are the lower edge M_{\rm lo} , upper edge M_{\rm hi} , gap depth A , and edge-sharpness parameters \eta_{\rm lo} and \eta_{\rm hi} , inferred from the same 1,070 sources with M_{2}\geq 1.29\,M_{\odot} . Red solid curves (with shading) and blue dashed curves represent the “NS Peak + Power-Law + Notch” and “NS Peak + Broken Power-Law + Notch” models, respectively. 
+ Experimental support, please
+ view the build logs 
+ for errors. Generated by
+ L
+ A 
+ T
+ E 
+ xml 
+ .
+ Instructions for reporting errors 
+ We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below: 
+ Click the "Report Issue" ( 
+ ) button, located in the page header. 
+ Tip: You can select the relevant text first, to include it in your report. 
+ Our team has already identified the following issues . We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all. 
+ Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion , and welcome developer contributions . 
+ We gratefully acknowledge support from our major funders ,
+ member institutions , ,
+ and all contributors.
+ About · 
+ Help · 
+ Contact · 
+ Subscribe · 
+ Copyright · 
+ Privacy · 
+ Accessibility · 
+ Operational Status (opens in new tab) 

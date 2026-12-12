@@ -1,0 +1,14 @@
+.venv-gaia/
+.venv/
+__pycache__/
+*.pyc
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3*
+pilot/epoch/
+pilot/target_chunks/
+papers/*.html
+count_sample_rows.csv
+data/
+*.log

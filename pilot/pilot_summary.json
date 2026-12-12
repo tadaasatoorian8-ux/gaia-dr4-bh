@@ -1,0 +1,26 @@
+{
+ "total": 91,
+ "vetoes": {
+  "v_fit": 0,
+  "v_parallax": 1,
+  "v_alias": 4,
+  "v_scanangle": 11,
+  "v_eclipsing": 0,
+  "v_lpv": 0,
+  "v_crowding": 14,
+  "v_edge": 61,
+  "v_signif": 48,
+  "v_triple": 43,
+  "v_rv": 9
+ },
+ "pass_stage1": 25,
+ "posterior": 25,
+ "survivors": [
+  "5911901472253903360"
+ ],
+ "candidates": [],
+ "edge_e": 52,
+ "edge_P": 15,
+ "evolved": 20,
+ "unclosed": 37
+}

@@ -1,0 +1,18 @@
+veto              flagged
+v_fit             0
+v_parallax        1
+v_alias           4
+v_scanangle       11
+v_eclipsing       0
+v_lpv             0
+v_crowding        14
+v_edge            61
+v_signif          48
+v_triple          43
+v_rv              9
+[flag] is_unclosed37
+[flag] multimodal 22
+[flag] evolved    20
+[flag] jitter_note6
+[flag] needs_ground_rv53
+total 91  fitted 91  pass stage-1 25  posterior 25  survivors 1  bootstrap-stable 1  M2 in [2,7] 0  candidates 0

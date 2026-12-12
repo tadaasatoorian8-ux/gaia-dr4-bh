@@ -1,0 +1,24 @@
+
+=== Gaia BH1  survivor=True  vetoes=[]  flags: unclosed=False multimodal=False evolved=False optpair=True
+  fit: P=185.5 (cat 185.4) e=0.530 (cat 0.432) chi2=85.0 n_fov=64  omega=18.6 omega_RV=6.1 diff180=12.5
+  a0 lin 2.753+-0.032; posterior p05/p50/p95 = 2.624/2.768/2.964  cat a0: nss 2.696  bh 2.651
+  fM post 7.48/8.81/10.87  cat fM_astro 7.66 [7.41,7.91] ; M2 post 9.17/10.58/12.68 (M1=1.00) ; cat M2 from fM_astro 9.28, cat published M2 8.69
+  plx fit 2.050+-0.012 vs ref (0.2 sigma, 0%) ; AMRF 2.056/p05 1.956 vs A_triple 0.564 ; K_obs/K_pred 0.92 ; boot 1.0
+
+=== Gaia BH3  survivor=True  vetoes=[]  flags: unclosed=True multimodal=False evolved=True optpair=False
+  fit: P=4147.7 (cat 4399.6) e=0.726 (cat 0.739) chi2=134.1 n_fov=63  omega=78.1 omega_RV=78.1 diff180=0.1
+  a0 lin 26.931+-0.027; posterior p05/p50/p95 = 26.265/26.953/27.832  cat a0: nss 26.885  bh 28.153
+  fM post 29.36/30.33/31.38  cat fM_astro 30.04 [29.73,31.31] ; M2 post 30.95/31.98/33.03 (M1=0.85) ; cat M2 from fM_astro 31.59, cat published M2 31.11
+  plx fit 1.664+-0.010 vs ref (0.1 sigma, 0%) ; AMRF 3.292/p05 3.258 vs A_triple 0.543 ; K_obs/K_pred 1.01 ; boot 0.995
+
+=== BHOI-123  survivor=False  vetoes=['v_parallax', 'v_triple']  flags: unclosed=False multimodal=False evolved=False optpair=False
+  fit: P=369.6 (cat 125.1) e=0.475 (cat 0.712) chi2=53.4 n_fov=50  omega=87.2 omega_RV=91.2 diff180=3.9
+  a0 lin 1.350+-0.049; posterior p05/p50/p95 = nan/nan/nan  cat a0: nss 1.314  bh 1.314
+  fM post nan/nan/nan  cat fM_astro 2.56 [2.05,3.16] ; M2 post nan/nan/nan (M1=1.35) ; cat M2 from fM_astro 4.48, cat published M2 4.46
+  plx fit 3.175+-0.051 vs ref (18.9 sigma, 66%) ; AMRF 0.376/p05 nan vs A_triple 0.552 ; K_obs/K_pred 1.08 ; boot nan
+
+=== highRUWE  survivor=False  vetoes=['v_crowding', 'v_edge', 'v_signif', 'v_rv']  flags: unclosed=False multimodal=False evolved=False optpair=False
+  fit: P=20.9 (cat nan) e=0.970 (cat nan) chi2=45116.1 n_fov=69  omega=281.7 omega_RV=5.6 diff180=83.9
+  a0 lin 2.462+-0.943; posterior p05/p50/p95 = nan/nan/nan  cat a0: nss nan  bh nan
+  fM post nan/nan/nan  cat fM_astro nan [nan,nan] ; M2 post nan/nan/nan (M1=1.06) ; cat M2 from fM_astro 0.01, cat published M2 nan
+  plx fit 2.858+-0.204 vs ref (0.1 sigma, 1%) ; AMRF 5.574/p05 nan vs A_triple 0.560 ; K_obs/K_pred 0.01 ; boot nan
