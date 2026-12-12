@@ -22,3 +22,9 @@
 - Raw DR4 epoch file SHA-256 checksums and a pinned environment snapshot (git SHA, Python, PyTorch, CUDA, library lockfile).
 - Quantitative written false-positive budget accounting for every blend/artifact channel.
 - Hard gate: an independent blind rerun on a separate software stack by someone outside the loop before any external outreach.
+
+## Full CTO Judgment Authority (Updated 2026-12-12)
+Per Tada's standing instruction (2026-12-12):
+- **CTO holds full judgment authority** for all decisions on the `gaia-dr4-bh` workstream, including auto-launch on pass, autonomous handling and resolution of any failed verification step, gap-analysis prioritization, and novel findings or breakthrough ideas.
+- **No failure cards or decision points for Tada's review:** If a verification check or run fails, CTO diagnoses and resolves it autonomously, logs the reasoning and outcome in the repo, and surfaces only a concise summary in chat for when Tada wakes.
+- Independent Red-Teamer / Literature Auditor cross-review and the blind-rerun gate prior to any *external* outreach remain in force.
