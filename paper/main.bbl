@@ -1,4 +1,4 @@
-\begin{thebibliography}{12}
+\begin{thebibliography}{13}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -20,6 +20,17 @@ F.~Arenou, P.~Panuzzo, N.~Leclerc, J.-L. Halbwachs, S.~Faes, W.~Roux,
   R.~Geyer, et~al.
 \newblock {Gaia} {DR4}: Astrometric binary processing.
 \newblock arXiv:2612.04623, 2026.
+
+\bibitem[Barr et~al.(2024)Barr, Dutta, Freire, Cadelano, Gautam, Kramer,
+  Pallanca, Ransom, Ridolfi, Stappers, et~al.]{barr2024}
+Ewan~D. Barr, Arunima Dutta, Paulo C.~C. Freire, Mario Cadelano, Tasha Gautam,
+  Michael Kramer, Cristina Pallanca, Scott~M. Ransom, Alessandro Ridolfi,
+  Benjamin~W. Stappers, et~al.
+\newblock A pulsar in a binary with a compact object in the mass gap between
+  neutron stars and black holes.
+\newblock \emph{Science}, 383\penalty0 (6680):\penalty0 275--279, 2024.
+\newblock \doi{10.1126/science.adg3005}.
+\newblock arXiv:2401.09872.
 
 \bibitem[{\c{C}}etin(2026)]{cetin2026}
 Doruk {\c{C}}etin.
