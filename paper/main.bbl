@@ -1,0 +1,90 @@
+\begin{thebibliography}{11}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[An et~al.(2026)An, Zhang, Zhou, Liu, Zhuang, and Gu]{an2026}
+Qian-Yu An, Zhi-Xiang Zhang, Junxing Zhou, Hao-Bin Liu, Jiangxinxin Zhuang, and
+  Wei-Min Gu.
+\newblock Reassessing {Gaia} {DR4} dormant black hole candidates with
+  independent radial velocities and stellar characterization.
+\newblock arXiv:2612.09953, 2026.
+
+\bibitem[Arenou et~al.(2026)Arenou, Panuzzo, Leclerc, Halbwachs, Faes, Roux,
+  Bastian, Gavras, Steidelm{\"u}ller, Klioner, Gerlach, Geyer,
+  et~al.]{arenou2026}
+F.~Arenou, P.~Panuzzo, N.~Leclerc, J.-L. Halbwachs, S.~Faes, W.~Roux,
+  U.~Bastian, P.~Gavras, H.~Steidelm{\"u}ller, S.~Klioner, E.~Gerlach,
+  R.~Geyer, et~al.
+\newblock {Gaia} {DR4}: Astrometric binary processing.
+\newblock arXiv:2612.04623, 2026.
+
+\bibitem[El-Badry et~al.(2023{\natexlab{a}})El-Badry, Rix, Cendes, Rodriguez,
+  Conroy, Quataert, Hawkins, Zari, Hobson, Breivik, Rau, Berger,
+  et~al.]{elbadry2023b}
+Kareem El-Badry, Hans-Walter Rix, Yvette Cendes, Antonio~C. Rodriguez, Charlie
+  Conroy, Eliot Quataert, Keith Hawkins, Eleonora Zari, Melissa Hobson, Katelyn
+  Breivik, Arne Rau, Edo Berger, et~al.
+\newblock A red giant orbiting a black hole.
+\newblock arXiv:2302.07880, 2023{\natexlab{a}}.
+
+\bibitem[El-Badry et~al.(2023{\natexlab{b}})El-Badry, Rix, Quataert, Howard,
+  Isaacson, Fuller, Hawkins, Breivik, Wong, Rodriguez, Conroy, Shahaf,
+  et~al.]{elbadry2023a}
+Kareem El-Badry, Hans-Walter Rix, Eliot Quataert, Andrew~W. Howard, Howard
+  Isaacson, Jim Fuller, Keith Hawkins, Katelyn Breivik, Kaze W.~K. Wong,
+  Antonio~C. Rodriguez, Charlie Conroy, Sahar Shahaf, et~al.
+\newblock A sun-like star orbiting a black hole.
+\newblock arXiv:2209.06833, 2023{\natexlab{b}}.
+
+\bibitem[Farr et~al.(2011)Farr, Sravan, Cantrell, Kreidberg, Bailyn, Mandel,
+  and Kalogera]{farr2011}
+Will~M. Farr, Niharika Sravan, Andrew Cantrell, Laura Kreidberg, Charles~D.
+  Bailyn, Ilya Mandel, and Vicky Kalogera.
+\newblock The mass distribution of stellar-mass black holes.
+\newblock \emph{The Astrophysical Journal}, 741:\penalty0 103, 2011.
+\newblock arXiv:1011.1459.
+
+\bibitem[{Gaia Collaboration} et~al.(2024){Gaia Collaboration}, Panuzzo, Mazeh,
+  Arenou, Holl, et~al.]{gaiabh3}
+{Gaia Collaboration}, P.~Panuzzo, T.~Mazeh, F.~Arenou, B.~Holl, et~al.
+\newblock Discovery of a dormant 33 solar-mass black hole in pre-release {Gaia}
+  astrometry.
+\newblock arXiv:2404.10486, 2024.
+
+\bibitem[{Gaia Collaboration} et~al.(2026){Gaia Collaboration}, Mazeh, Panuzzo,
+  Holl, El-Badry, et~al.]{gaiadr4bh}
+{Gaia Collaboration}, T.~Mazeh, P.~Panuzzo, B.~Holl, K.~El-Badry, et~al.
+\newblock {Gaia} data release 4: Dormant black holes discovered in binaries.
+\newblock arXiv:2612.04279, 2026.
+
+\bibitem[{\"O}zel et~al.(2010){\"O}zel, Psaltis, Narayan, and
+  McClintock]{ozel2010}
+Feryal {\"O}zel, Dimitrios Psaltis, Ramesh Narayan, and Jeffrey~E. McClintock.
+\newblock The black hole mass distribution in the galaxy.
+\newblock arXiv:1006.2834, 2010.
+
+\bibitem[Shahaf et~al.(2019)Shahaf, Mazeh, Faigler, and Holl]{shahaf2019}
+S.~Shahaf, T.~Mazeh, S.~Faigler, and B.~Holl.
+\newblock Triage of astrometric binaries -- how to find triple systems and
+  dormant black hole secondaries in the {Gaia} orbits.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society},
+  487:\penalty0 5610, 2019.
+\newblock arXiv:1905.08542.
+
+\bibitem[Shahaf et~al.(2026)Shahaf, Hallakoun, Binnenfeld, M{\"u}ller-Horn,
+  Rix, Mazeh, Yamaguchi, and El-Badry]{shahaf2026}
+S.~Shahaf, N.~Hallakoun, A.~Binnenfeld, J.~M{\"u}ller-Horn, H.-W. Rix,
+  T.~Mazeh, N.~Yamaguchi, and K.~El-Badry.
+\newblock Triage of the {Gaia} {DR4} astrometric orbits. {I}. a living catalog
+  and the first neutron-star harvest.
+\newblock arXiv:2612.15890, 2026.
+
+\bibitem[Shui et~al.(2026)Shui, Xu, Baycroft, Wu, and Lai]{shui2026}
+Qing-Cang Shui, Xiao-Tian Xu, Thomas~A. Baycroft, Yanqin Wu, and Dong Lai.
+\newblock A paucity of low-mass black holes in {Gaia} {DR4} binaries.
+\newblock arXiv:2612.15148, 2026.
+
+\end{thebibliography}

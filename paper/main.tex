@@ -1,0 +1,242 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newcommand{\Msun}{\ensuremath{M_\odot}}
+\makeatletter
+\g@addto@macro\UrlBreaks{\do\_}
+\makeatother
+\urlstyle{tt}
+\newcommand{\code}[1]{\path{#1}}
+\emergencystretch=3em
+\newcommand{\kms}{\ensuremath{\mathrm{km\,s^{-1}}}}
+\newcommand{\tbd}[1]{\textbf{[TBD --- #1]}}
+
+\title{Searching for Lower-Mass-Gap Dark Companions in Gaia DR4 Unexplained-Acceleration Sources with a Joint Astrometric and Radial-Velocity GPU Orbit Solver}
+\author{Tada Asatoorian\\ \textit{Independent Researcher}}
+\date{Draft of 12 December 2026 --- not for circulation before the independent blind-rerun gate is passed}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\textbf{[TBD --- to be populated after RTX 5070 Ti full-catalog run and independent blind rerun.]}
+\end{abstract}
+
+\noindent\textit{Keywords:} binaries: general --- astrometry --- stars: black holes --- stars: neutron --- methods: data analysis
+
+\section{Introduction}\label{sec:intro}
+
+Dynamical masses of black holes in X-ray binaries have long suggested a deficit of compact objects between the heaviest neutron stars and roughly $5\,\Msun$. \citet{ozel2010} reported a narrow black-hole mass distribution and an absence of black holes in the $2$--$5\,\Msun$ range that they argued could not be explained by selection effects, and \citet{farr2011} modelled the mass distribution of X-ray-binary black holes. Whether this ``lower mass gap'' is real, how wide it is, and whether it is populated by dormant (non-accreting) objects in wide binaries is a central open question for core-collapse supernova physics.
+
+Gaia astrometry opened a new route to dormant compact objects. Gaia BH1 \citep{elbadry2023a}, Gaia BH2 \citep{elbadry2023b} and Gaia BH3 \citep{gaiabh3} were identified from the astrometric orbit of the luminous companion, and Gaia Data Release 4 (DR4) now provides astrometric orbits and epoch-level data for millions of stars. The Gaia Collaboration reports 26 high-confidence dormant black-hole binaries in DR4, selected to have companion masses above $5\,\Msun$ and more than twice the mass of the luminous star \citep{gaiadr4bh}. An independent radial-velocity re-assessment of the DR4 black-hole candidates is given by \citet{an2026}. Two further DR4 studies address the lower mass gap directly. \citet{shui2026} use astrometric and spectroscopic orbits to study companions of main-sequence primaries and find, in a vetted sample of 1,899 binaries, ``a clear and empty gap from $\sim$2.3 to $\sim$6.4 solar masses''. \citet{shahaf2026} report that, within 2~kpc, they find no credible source in the mass range between their neutron-star candidates and the systems with black-hole companions. A discovery claim in this mass range must therefore be positioned explicitly against these samples; we return to this in Section~\ref{sec:disc}.
+
+Both of these catalogue-based studies work from the orbital solutions published by the Gaia non-single-star (NSS) pipeline. That pipeline does not publish a full Keplerian orbit for every astrometric binary. In the DR4 processing description \citep{arenou2026}, acceleration solutions (\code{nss_acceleration_astro}) describe unresolved binaries ``where the orbital period is too large'' so that the fraction of the orbit covered by Gaia can be approximated by parabolic motion, and acceleration may also be significant for shorter-period orbits that are not well covered by the observations. The DR4 baseline is about 66 months, DR4 provides more than 3.6 million orbital solutions and 3.3 million acceleration or jerk solutions, and model selection now uses a Bayesian information criterion that may prefer an orbit over an acceleration solution \citep{arenou2026}. Acceleration-only stars are therefore a pool in which long-period, poorly sampled or otherwise difficult orbits can remain without a published Keplerian solution. Whether any dark companion with a mass in the lower gap hides in this pool is untested by the catalogue-level studies above, because those studies start from published orbits.
+
+In this paper we describe a search of that pool. We select Gaia DR4 acceleration-only stars that carry no published NSS or radial-velocity orbit and no resolved-pair solution, retrieve their epoch astrometry and epoch radial velocities, and fit Keplerian orbits directly to the epoch data with a batched GPU solver. Candidate dark companions are then subjected to a fixed set of false-positive vetoes and, before any claim or external outreach, to an independent blind re-analysis on a separate software stack. This manuscript is a methods-and-selection draft: the full-catalogue fit has not yet been run, so the abstract, results and conclusions are left open (Sections~\ref{sec:results} and~\ref{sec:disc}).
+
+\section{Sample Selection and Epoch Data Acquisition}\label{sec:data}
+
+\subsection{Stage 1: target catalogue}\label{sec:stage1}
+
+Targets are drawn from the Gaia DR4 table \code{gaiadr4.nss_acceleration_astro} with a single ADQL selection implemented in \code{fetch_targets.py}: \code{parallax > 0.5} mas, \code{parallax_over_error > 5}, \code{has_epoch_astrometry = 'true'} in \code{all_source_flags}, and no entry in \code{nss_two_body_orbit}. The query is split into 3,000 equal-width \code{source_id} chunks and is resumable. Each chunk is joined to the Gaia source, spurious-signal, \code{ap_xp} (FLAME and GSP-Phot stellar parameters) and \code{all_source_rvs} tables. Source identifiers exceed $2^{53}$ and are always handled as 64-bit integers.
+
+The chunked retrieval returned $353{,}872$ acceleration-solution stars. Stars appearing in any of the following DR4 tables are removed: \code{nss_two_body_orbit}, \code{nss_two_body_orbit_supp}, \code{nss_multiple_orbits}, \code{nss_multiple_orbits_supp}, \code{rvs_two_body_orbit}, \code{rv_combined_orbital_solutions}, \code{nss_vim_fl}, \code{nss_resolved_pair} and \code{nss_resolved_pair_supp}. This removes $46{,}669$ stars (Table~\ref{tab:excl}), leaving $307{,}203$ clean targets. Of the $353{,}872$ retrieved stars, $56{,}069$ are flagged as evolved primaries (\code{logg_gspphot < 3.8} or \code{evolstage_flame >= 420}), which are routed to a separate ``giant'' stream, and $352{,}066$ carry \code{has_epoch_rv = true} in \code{all_source_flags}. The latter flag is not used to infer RV usability: usable epoch velocities are counted after download.
+
+\begin{table}[t]
+\centering
+\caption{Stage~1 exclusions, from the selection log of the full run. A star can appear in more than one table, so the rows sum to more than the total of $46{,}669$ unique stars removed.}\label{tab:excl}
+\begin{tabular}{lr}
+\toprule
+Table & Stars \\
+\midrule
+\code{nss_two_body_orbit} & 0 \\
+\code{nss_two_body_orbit_supp} & 2,497 \\
+\code{nss_multiple_orbits} & 2,407 \\
+\code{nss_multiple_orbits_supp} & 67 \\
+\code{rvs_two_body_orbit} & 3,636 \\
+\code{rv_combined_orbital_solutions} & 5 \\
+\code{nss_vim_fl} & 0 \\
+\code{nss_resolved_pair} & 38,609 \\
+\code{nss_resolved_pair_supp} & 205 \\
+\midrule
+Unique stars excluded & 46,669 \\
+Retrieved & 353,872 \\
+\textbf{Kept (clean targets)} & \textbf{307,203} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Contaminant cross-matches are recorded for every retrieved star: eclipsing binary (\code{vari_eclipsing_binary}, 1,395 stars), long-period variable (\code{vari_long_period_variable}, 1,122), compact-companion variable (\code{vari_compact_companion}, 4), optical pair (\code{optical_pair}, 30,672), \code{nss_non_linear_spectro} (3,217) and \code{bh_two_body_orbit} (0). The eclipsing-binary and long-period-variable matches are used as vetoes; the others are recorded as flags only (Section~\ref{sec:vetting}).
+
+\subsection{Stage 2: epoch astrometry and radial velocities}\label{sec:stage2}
+
+Per-transit data are required for each target: along-scan centroid positions (\code{centroid_pos_al}, with errors), scan position angles (\code{scan_pos_angle}), parallax factors and observation times from the Gaia epoch-astrometry product, and per-transit radial velocities from the RVS epoch product. Retrieval through the Gaia archive DataLink service was found to be impractically slow under DR4 release load (anonymous access serves 50 identifiers per call). We therefore use a hybrid acquisition strategy built on ESA's public bulk Parquet repository (\code{cdn.gea.esac.esa.int/Gaia/gdr4/}), implemented in \code{fetch_cdn_parquet.py}:
+\begin{itemize}
+\item \textbf{Epoch astrometry:} \code{Golden_sample/EpochAstrometryGoldenSample}. This product exists only for the Gaia golden sample ($G<16$). Of the $307{,}203$ targets, $224{,}756$ have $G<16$ and are retrieved from the repository.
+\item \textbf{Epoch radial velocities:} \code{Spectroscopy/RvsEpochParametersSingle}, which is complete across magnitudes and is retrieved for every target found in the astrometry product.
+\item \textbf{Remaining targets:} the $82{,}447$ targets with $G\ge16$ have no golden-sample epoch astrometry. They are recorded in a persistent table (\code{cdn_missing}) and are tracked for backfill through the DataLink service once it is available.
+\end{itemize}
+The reader accesses the sorted Parquet files with HTTP range requests, reading only the footer, the row groups whose \code{source_id} range contains a target, and the required column chunks, and writes DataLink-style CSV shards so that the downstream fitting code is unchanged. Progress is checkpointed in a SQLite table so the pull is resumable.
+
+\paragraph{Parity with DataLink.} We verified the repository reader against the DataLink product for Gaia BH1 (\code{source_id} 4373465352415301632). Both routes return 67 epoch-astrometry transits and 31 RVS transits, and the transit identifiers, \code{centroid_pos_al}, \code{scan_pos_angle} and \code{radial_velocity} columns are identical. After field-of-view (FOV) binning, the astrometry yields 64 bins; 24 of the 31 RVS epochs have \code{rv_validity_flag = true} and are used.
+
+At the time of writing, the Stage~2 download is in progress and no full-catalogue orbit fit has been run.
+
+\section{Joint Astrometric and Radial-Velocity GPU Orbital Solver}\label{sec:solver}
+
+\subsection{Data model}
+
+For each source, per-CCD along-scan measurements of one field-of-view transit are reduced to a single bin (\code{gpu_fit.bin_astro}). CCD selection follows \code{used_by_agis_al} followed by a robust $3\sigma$ clip, $|w-\mathrm{median}|\le 3\sqrt{\sigma^2+\mathrm{MAD}^2}$ with the median absolute deviation scaled by $1.4826$. Bin times and positions are inverse-variance weighted means, and the bin scan angle $\psi$ is the \emph{circular} weighted mean of the CCD angles. At least 12 FOV transits are required. Times are referred to J2017.5 (2739.375~d after J2010.0). Radial velocities are kept if \code{rv_validity_flag} is true and the outlier probability is at most $0.5$, with finite values and errors.
+
+\subsection{Exact one-dimensional along-scan model}
+
+Each bin is a one-dimensional measurement along the scan direction, with $s_k=\sin\psi_k$ and $c_k=\cos\psi_k$ (the \code{scan_pos_angle}-derived projection). With $\tau_k$ the time from the reference epoch and $f_k$ the along-scan parallax factor, the model for a given nonlinear parameter set $\theta=(P,e,T_p)$ is
+\begin{equation}
+w_k = \Delta\alpha^{*} s_k + \Delta\delta\, c_k + \varpi f_k + \mu_{\alpha^*}\tau_k s_k + \mu_\delta \tau_k c_k + (B X_k + G Y_k)\, s_k + (A X_k + F Y_k)\, c_k ,
+\label{eq:al}
+\end{equation}
+where $X_k=\cos E_k-e$, $Y_k=\sqrt{1-e^2}\,\sin E_k$ and $E_k$ solves Kepler's equation to machine precision. The coefficients $A,B,F,G$ are the Thiele--Innes constants of the photocentre orbit. Radial velocities enter through $v_j=\gamma + c_1\dot X_j + c_2\dot Y_j$, with $c_1=K\sqrt{1-e^2}\sin\omega$ and $c_2=K\sqrt{1-e^2}\cos\omega$, where $\dot X_j,\dot Y_j$ are the corresponding RV basis functions (see \code{gpu_fit.py}). For a given $\theta$, all parameters that enter linearly --- five astrometric parameters, the four Thiele--Innes constants, and, when RVs are present, $\gamma,c_1,c_2$ --- are profiled out by batched weighted normal equations, so that the search is over $(P,e,T_p)$ only. The Thiele--Innes constants are converted to Campbell elements $(a_0,i,\omega,\Omega)$, with the $\omega$/$\Omega$ fold ambiguity resolved against the RV-derived $\omega$. Before the orbit search, a five-parameter single-star solution is subtracted (``pre-whitening''); the single-star (5-parameter), acceleration (7-parameter) and jerk (9-parameter) $\chi^2$ values are retained for model comparison.
+
+\subsection{Batched period-grid initialisation and refinement}
+
+The search proceeds in three steps (\code{gpu_fit.py}).
+\begin{enumerate}
+\item \textbf{Coarse scan (GPU, float32).} A batched scan over $2{,}500$ logarithmically spaced periods from $20$ to $12{,}000$~d, eccentricities $e\in\{0,0.15,0.30,0.45,0.60,0.75,0.90\}$ and 16 periastron phases, using Jacobi-scaled normal equations with a small ridge that serves speed only.
+\item \textbf{Top-$k$ rescoring (float64).} The 48 best distinct periodogram peaks (log-period separation $0.03$) are rescored in float64 without ridge.
+\item \textbf{Local refinement (float64).} For the best three distinct peaks, a zoom grid in $(P,e,T_p)$ is iterated and followed by a Powell polish in $(\ln P, e, T_p/P)$, with $e$ capped at $0.97$. Alias peaks ($\Delta\chi^2$ of the two best alternative periods), grid-edge flags and an ``unclosed'' flag ($P$ longer than the data span) are recorded.
+\end{enumerate}
+TF32 matrix products are disabled globally.
+
+\subsection{Verification on the RTX 5070 Ti}
+
+The package was run on an NVIDIA GeForce RTX 5070 Ti (16{,}303~MiB, driver 596.49, compute capability 12.0) with a PyTorch build whose architecture list includes \code{sm_120}. The mixed RV/no-RV float32 and float64 smoke test (\code{test_mixed_batch_f32.py}) on the device passed with zero NaN or Inf values in the normal matrices, scaling, Cholesky factors and $\chi^2$. The maximum absolute difference of the float64 periodogram against the CPU float64 reference was $8.73\times10^{-11}$ (tolerance $1.48\times10^{-5}$); for float32 the maximum difference was $10.2$ in $\chi^2$ (tolerance $29.6$), and the best periods matched the reference in both cases.
+
+As a positive control, the fit to the Gaia BH1 epoch data (64 FOV bins and 24 valid RVs) run on the GPU converged to $P=185.476$~d, $e=0.530$ and $a_0=2.753$~mas, with a float32 coarse-scan period of $185.444$~d, in $3.7$~s (the earlier of two runs: $4.4$~s). These values are to be compared with the discovery paper \citep{elbadry2023a}, which reports a companion mass of $9.62\pm0.18\,\Msun$ and a period of 185.6~d. The posterior stage of the validation (Section~\ref{sec:posterior}) was run on CPU and is summarised in Table~\ref{tab:valid}.
+
+\subsection{Model comparison and posterior companion mass}\label{sec:posterior}
+
+The significance of the orbit relative to simpler astrometric models is expressed through
+\begin{align}
+\Delta\mathrm{BIC}_{\rm single} &= (\chi^2_{5p}-\chi^2_{\rm orb})/s^2 - 7\ln N ,\\
+\Delta\mathrm{BIC}_{\rm accel} &= (\chi^2_{9p}-\chi^2_{\rm orb})/s^2 - 3\ln N ,
+\end{align}
+(\code{dBIC_vs_single} and \code{dBIC_vs_accel} in \code{vetting.py}), where $N$ is the number of FOV bins, $\chi^2_{5p}$ and $\chi^2_{9p}$ are the single-star and 9-parameter acceleration-plus-jerk fits to the same bins, and $s^2$ is the per-star scale factor stored by the fitter (\code{s2_astro}). A detection requires $\Delta\mathrm{BIC}_{\rm single}>10$ and $\Delta\mathrm{BIC}_{\rm accel}>10$ together with a photocentre semi-major-axis significance $a_0/\sigma_{a_0}>5$ (\code{v_signif}).
+
+Parameter uncertainties and the companion mass follow from an adaptive population-Monte-Carlo importance-sampling posterior over $(\ln P,e,\text{phase})$, with the linear parameters (including parallax) drawn from their conditional Gaussian. The result is required to have an effective sample size of at least 200 (\code{v_ess}). The bias-corrected parallax is $\varpi_{\rm corr}=\varpi_{\rm fit}-\mathtt{tentative\_parallax\_bias}$. The photocentre orbit gives the astrometric mass function
+\begin{equation}
+f_M = \frac{(a_0/\varpi_{\rm corr})^3}{P_{\rm yr}^{2}} , \qquad \frac{M_2^3}{(M_1+M_2)^2}=f_M ,
+\label{eq:fm}
+\end{equation}
+with the dark-companion mass $M_2$ obtained by an exact bisection of the second relation. The primary mass $M_1$ is taken from FLAME, else GSP-Phot, else a main-sequence $M_G$ relation, with a $10\%$ fractional uncertainty. For orbits longer than the data span the posterior $M_2$ is prior-dominated, and only a lower bound $M_{2,\min}$ (the posterior 5th percentile) is used. The predicted RV semi-amplitude is
+\begin{equation}
+K_{\rm pred} = \frac{2\pi\,(a_0/\varpi_{\rm corr})\sin i}{P_{\rm yr}\sqrt{1-e^2}}\times 4.74047\ \kms ,
+\label{eq:kpred}
+\end{equation}
+which is compared to the fitted $K_{\rm obs}$ when at least eight valid RVs are available.
+
+\begin{table}[t]
+\centering
+\caption{Positive-control validation on raw epoch data (CPU posterior; 5th/50th/95th percentiles, range over two random seeds). BH1 passes all vetoes; BH3 is a bootstrap-stable survivor with an unclosed orbit; BHOI-123 and a high-RUWE star are rejected as intended. Values from the validation table in the repository \texttt{README.md}.}\label{tab:valid}
+\begin{tabular}{@{}p{2.4cm}p{4.6cm}p{8.4cm}@{}}
+\toprule
+Source & Outcome & $M_2$ ($\Msun$), 5th / 50th / 95th \\
+\midrule
+Gaia BH1 & survivor, bootstrap fraction 1.0 & 9.20 / 10.56 / 12.75 (published $9.62\pm0.18$, \citealt{elbadry2023a}) \\
+Gaia BH3 & survivor, unclosed orbit & 30.94 / 31.98 / 33.07 (published $32.70\pm0.82$, \citealt{gaiabh3}) \\
+BHOI-123 & vetoed (alias, parallax, triple) & --- \\
+High-RUWE control & vetoed (crowding, edge, spike, significance, RV) & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{False-Positive Vetting and Independent Blind-Rerun Protocol}\label{sec:vetting}
+
+\subsection{Astrometric mass-ratio function cut}
+
+To separate dark companions from a pair of main-sequence stars, we use the astrometric mass-ratio function of \citet{shahaf2019}, as adopted by \citet{shui2026},
+\begin{equation}
+\mathcal{A} = \frac{a_0}{\varpi}\left(\frac{P}{\mathrm{yr}}\right)^{-2/3}\left(\frac{M_1}{\Msun}\right)^{-1/3}.
+\label{eq:amrf}
+\end{equation}
+$\mathcal{A}_{\rm triple}(M_1)$ is the largest value that an unresolved pair of main-sequence stars can reach; a main-sequence-primary binary with $\mathcal{A}>\mathcal{A}_{\rm triple}$ favours a compact companion \citep{shui2026}. In the pipeline, $\mathcal{A}$ is evaluated on the posterior, and a star is vetoed (\code{v_triple}) when the posterior 5th percentile $\mathcal{A}_{05}\le\mathcal{A}_{\rm triple}$; the test is applied to main-sequence primaries only, since giants are handled in a separate stream. The present $\mathcal{A}_{\rm triple}$ uses an approximate main-sequence $G$-band mass--luminosity table rather than the exact limits of \citet{shahaf2019}; replacing it is a listed to-do item.
+
+\subsection{Gaia contamination, alias and quality vetoes}
+
+Stage-one vetoes, applied to every fitted star (\code{vetting.py}), are:
+\begin{itemize}
+\item \code{v_parallax}: fitted parallax differs from the catalogue parallax by more than $5\sigma$ (with a $0.03$~mas floor) or by more than $30\%$.
+\item \code{v_alias}: best period within a frequency-resolution window, $|1/P-1/P_s|<0.5/t_{\rm span}$, of $365.25$, $182.625$, $121.75$, $91.31$ or $62.97$~d (the Gaia-year harmonics and the scanning-law precession period), or a Gaia-year/precession beat with an alternative peak at $\Delta\chi^2<16$.
+\item \code{v_scanangle}: $P<365.25$~d and \code{astro_scanangle_ampl35_over_error} $\ge5$.
+\item \code{v_eclipsing}, \code{v_lpv}: Gaia eclipsing-binary and long-period-variable cross-matches.
+\item \code{v_crowding}: any of \code{ipd_gof_harmonic_amplitude}, \code{ipd_frac_multi_peak}, \code{ipd_frac_odd_win} above its 99th-percentile threshold. The thresholds were recalibrated for DR4 on 24,577 clean DR4 stars binned by $G$ (\code{calibrate_crowding.py}); the fixed DR3 cut is not used.
+\item \code{v_edge}: the best fit lies on the period-grid boundary or at the $e=0.97$ cap.
+\item \code{v_spike}: the detection does not survive removal of the three most influential transits, $\Delta\mathrm{BIC}$ after removal $\le10$.
+\end{itemize}
+Stage two, applied to stage-one survivors after the posterior, adds \code{v_signif}, \code{v_triple}, \code{v_ess}, and \code{v_rv} (at least eight valid RVs and $K_{\rm obs}/K_{\rm pred}\notin[0.6,1.6]$ with $|K_{\rm obs}-K_{\rm pred}|>3\sigma$). The optical-pair, compact-companion, non-linear-spectroscopic and \code{bh_two_body_orbit} cross-matches are recorded as flags and are not vetoes.
+
+\paragraph{RV alias rescue.} Because the scanning-law aliases are purely astrometric, an independent RV orbit can rescue a special-period match other than the one-year period. A rescue requires at least eight valid RVs, $K_{\rm obs}/\sigma_{K}\ge3$, $K_{\rm obs}/K_{\rm pred}\in[0.6,1.6]$ with $K_{\rm pred}$ evaluated from Eq.~(\ref{eq:kpred}) using the bias-corrected parallax $\varpi_{\rm corr}$ (\code{plx_corr}), and $\omega$ within $45^\circ$ of the RV $\omega$ (modulo $180^\circ$). One-year matches are never rescued. Gaia BH1, whose period is near a half-year harmonic, is retained only through this rescue.
+
+\paragraph{Candidate definition.} A star is a candidate if it survives all vetoes, its bootstrap period-stability fraction is at least $0.8$ ($1000$ FOV-transit resamples, period within $\pm10\%$, or $\pm40\%$ for unclosed orbits), and either $M_{2,50}\in[2,7]\,\Msun$ with $M_{2,\min}\ge1.4\,\Msun$ (closed orbits) or $M_{2,\min}\ge2\,\Msun$ (unclosed orbits, lower bound only).
+
+\paragraph{Pilot false-positive budget.} On a 91-star pilot (not a random draw, so these are \emph{not} population rates), the v2.1 pipeline returned 0 survivors and 0 candidates. The numbers of stars flagged by each veto were: \code{v_parallax} 1, \code{v_alias} 9, \code{v_scanangle} 11, \code{v_eclipsing} 0, \code{v_lpv} 0, \code{v_crowding} 14, \code{v_edge} 61, \code{v_spike} 24, \code{v_signif} 47, \code{v_triple} 43, \code{v_rv} 9 and \code{v_ess} 5. The pilot cannot certify a leak rate below about 3\%; a null-control and injection-recovery run is required (Section~\ref{sec:blind}).
+
+\subsection{Survivor-level external checks (planned)}
+
+For the small number of stars that survive the pipeline, we plan three external checks. \emph{None of these is implemented in the current code base.} (i) Spectral-energy-distribution excess from 2MASS, WISE and GALEX photometry, to detect a hidden luminous companion. (ii) TESS and ZTF light curves with a Box Least Squares search, together with the Gaia \code{vbroad} line-broadening and RV-scatter diagnostics, to identify inner-binary twin mimics. (iii) Three-dimensional dust-map extinction (Bayestar or Edenhofer) at the Gaia distance, so that a reddened or evolved primary is not mis-weighed. \tbd{implement and document the exact catalogues, matching radii and thresholds before use.}
+
+\subsection{Independent blind-rerun gate}\label{sec:blind}
+
+No candidate is claimed, and no external outreach takes place, until an independent re-analysis on a separate software stack by someone outside the project has passed the protocol in \code{docs/blind_rerun_protocol.md}. In summary:
+\begin{enumerate}
+\item \textbf{Freeze.} The exact code commit is tagged; SHA-256 checksums of every raw epoch file and a pinned environment snapshot are recorded; the SHA-256 of our result files is committed to a neutral third party before the rerunner reports.
+\item \textbf{Blind bundle.} The rerunner receives raw epoch files, a shuffled identifier list containing decoys, a method specification (equations and thresholds only, no code or results) and the output schema. The re-implementation shares no code with this repository.
+\item \textbf{Controls.} Gaia BH1, Gaia BH3 and BHOI-123 enter as unlabelled controls; at least 30 real stars carry injected Keplerian signals generated by the third party (including at least 5 within $\pm5\%$ of 0.5~yr, 5 within $\pm10\%$ of 1~yr and 5 with $e\ge0.95$); and at least 30 real stars with RUWE $<1.2$ and no NSS solution act as null controls.
+\item \textbf{Acceptance.} BH1 and BH3 recovered and BHOI-123 rejected; injected truth recovered within the reported 90\% interval for at least 80\% of non-alias injections; null-control false positives no more than ours plus one; identical survivor set; at least 98\% agreement per veto; and agreement of $P$, $a_0$ and $M_2$ for every survivor or flagged candidate. Every disagreement requires a written root cause, and any failure requires a fix and a new blind bundle.
+\end{enumerate}
+At the time of writing the protocol has not been executed by a third party, and its method specification (\code{docs/method_spec.md}) has not yet been written.
+
+\section{Results and Spectroscopic Follow-Up Predictions}\label{sec:results}
+
+\tbd{awaiting full GPU run.}
+
+\medskip\noindent Table~\ref{tab:cand} is the template for candidates that survive all vetoes, the bootstrap and the blind rerun. Predicted $K_1$ follows Eq.~(\ref{eq:kpred}) and the optimal observing window is derived from the posterior orbit and the target's visibility.
+
+\begin{table}[t]
+\centering
+\caption{Template for surviving candidates (to be populated).}\label{tab:cand}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrrrl}
+\toprule
+\code{source_id} & RA (deg) & Dec (deg) & $G$ & $P$ (d) & $e$ & $M_1$ ($\Msun$) & $M_2$ ($\Msun$) & $\mathcal{A}$ & $\Delta\mathrm{BIC}_{\rm accel}$ & $K_1$ (\kms) & Observing window \\
+\midrule
+\textbf{[TBD]} & --- & --- & --- & --- & --- & --- & --- & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Discussion and Conclusions}\label{sec:disc}
+
+\tbd{discovery vs.\ null-result upper-limit framing.}
+
+\medskip\noindent\textit{Points the final text must address.} (i) Positioning against the empty gap reported by \citet{shui2026} and \citet{shahaf2026} (Section~\ref{sec:intro}); a candidate must be shown not to be in their samples and why. (ii) A mass-gap definition must be chosen and used consistently: the literature uses $2$--$5\,\Msun$ \citep{ozel2010}, an empirical empty range of $\sim2.3$--$6.4\,\Msun$ in DR4 \citep{shui2026}, and the pipeline uses $M_{2,50}\in[2,7]\,\Msun$ for candidate selection and $[2.3,6.4]\,\Msun$ for the in-gap flag. (iii) Known pipeline limitations: the approximate $\mathcal{A}_{\rm triple}$ table, parallax fitted jointly rather than re-derived, no jitter term or robust likelihood, and no MCMC fallback below ESS~200. (iv) If no candidate survives, an upper limit with a look-elsewhere correction over the number of fitted stars.
+
+\section*{Acknowledgements}
+
+This work has made use of data from the European Space Agency (ESA) mission \textit{Gaia} (\url{https://www.cosmos.esa.int/gaia}), processed by the \textit{Gaia} Data Processing and Analysis Consortium (DPAC). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the \textit{Gaia} Multilateral Agreement. \tbd{follow-up facility acknowledgements, if any.}
+
+\section*{Data and code availability}
+
+The analysis code, selection logs and documentation are maintained in a version-controlled repository. \tbd{public release, SHA-256 manifest of raw epoch files, pinned environment snapshot and blind-rerun package after the gate is passed.}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
