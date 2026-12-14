@@ -1,0 +1,640 @@
+{
+ "5721956474857982080": {
+  "dr4_nss_acceleration_astro": [
+   {
+    "solution_type": "JerkColour"
+   }
+  ],
+  "dr4_gaia_source": [
+   {
+    "ra": 126.51717274167292,
+    "dec": -15.958132641742797,
+    "phot_g_mean_mag": 14.507723,
+    "bp_rp": 0.9647474,
+    "ruwe": 1.4418117,
+    "radial_velocity": -1.0293647
+   }
+  ],
+  "dr3_xmatch": [
+   {
+    "dr3_source_id": "5721956474857982080",
+    "angular_distance": 0.04369801,
+    "magnitude_difference": 0.015720367,
+    "probable_match": true
+   }
+  ],
+  "dr3_gaia_source": [
+   {
+    "source_id": "5721956474857982080",
+    "non_single_star": 0,
+    "ruwe": 1.3732508,
+    "rv_amplitude_robust": null,
+    "rv_nb_transits": 19.0
+   }
+  ],
+  "dr3_id": "5721956474857982080",
+  "simbad_err_simbad.cds.unistra.fr": "failed",
+  "simbad_id": [],
+  "simbad_cone5": [],
+  "G_dr4": 14.507723,
+  "ruwe_dr4": 1.4418117,
+  "simbad_server": "simbad.cfa.harvard.edu"
+ },
+ "5265756559188781312": {
+  "dr4_nss_acceleration_astro": [
+   {
+    "solution_type": "JerkColour"
+   }
+  ],
+  "dr4_gaia_source": [
+   {
+    "ra": 103.77776015137592,
+    "dec": -71.51057503230275,
+    "phot_g_mean_mag": 15.332325,
+    "bp_rp": 0.9262886,
+    "ruwe": 1.2474039,
+    "radial_velocity": 41.72983
+   }
+  ],
+  "dr3_xmatch": [
+   {
+    "dr3_source_id": "5265756559188781312",
+    "angular_distance": 0.12143394,
+    "magnitude_difference": 0.017867088,
+    "probable_match": true
+   }
+  ],
+  "dr3_gaia_source": [
+   {
+    "source_id": "5265756559188781312",
+    "non_single_star": 0,
+    "ruwe": 1.1968926,
+    "rv_amplitude_robust": null,
+    "rv_nb_transits": null
+   }
+  ],
+  "dr3_id": "5265756559188781312",
+  "simbad_err_simbad.cds.unistra.fr": "failed",
+  "simbad_id": [],
+  "simbad_cone5": [],
+  "G_dr4": 15.332325,
+  "ruwe_dr4": 1.2474039,
+  "simbad_server": "simbad.cfa.harvard.edu"
+ },
+ "4056610153216979328": {
+  "dr4_nss_acceleration_astro": [
+   {
+    "solution_type": "JerkColour"
+   }
+  ],
+  "dr4_gaia_source": [
+   {
+    "ra": 268.5384528819994,
+    "dec": -28.857659746338832,
+    "phot_g_mean_mag": 15.507248,
+    "bp_rp": 1.6719885,
+    "ruwe": 1.6912388,
+    "radial_velocity": null
+   }
+  ],
+  "dr3_xmatch": [
+   {
+    "dr3_source_id": "4056610153216979328",
+    "angular_distance": 0.4055947,
+    "magnitude_difference": 0.026252747,
+    "probable_match": true
+   }
+  ],
+  "dr3_gaia_source": [
+   {
+    "source_id": "4056610153216979328",
+    "non_single_star": 0,
+    "ruwe": 1.2945945,
+    "rv_amplitude_robust": null,
+    "rv_nb_transits": null
+   }
+  ],
+  "dr3_id": "4056610153216979328",
+  "simbad_err_simbad.cds.unistra.fr": "failed",
+  "simbad_id": [],
+  "simbad_cone5": [],
+  "G_dr4": 15.507248,
+  "ruwe_dr4": 1.6912388,
+  "simbad_server": "simbad.cfa.harvard.edu"
+ },
+ "4146389057091954304": {
+  "dr4_nss_acceleration_astro": [
+   {
+    "solution_type": "JerkColour"
+   }
+  ],
+  "dr4_gaia_source": [
+   {
+    "ra": 275.1379505258356,
+    "dec": -14.08146269900643,
+    "phot_g_mean_mag": 14.835117,
+    "bp_rp": 1.2011814,
+    "ruwe": 1.2717358,
+    "radial_velocity": -26.67918
+   }
+  ],
+  "dr3_xmatch": [
+   {
+    "dr3_source_id": "4146389057091954304",
+    "angular_distance": 0.11675834,
+    "magnitude_difference": 0.0166502,
+    "probable_match": true
+   }
+  ],
+  "dr3_gaia_source": [
+   {
+    "source_id": "4146389057091954304",
+    "non_single_star": 0,
+    "ruwe": 1.1753192,
+    "rv_amplitude_robust": null,
+    "rv_nb_transits": 10.0
+   }
+  ],
+  "dr3_id": "4146389057091954304",
+  "simbad_err_simbad.cds.unistra.fr": "failed",
+  "simbad_id": [],
+  "simbad_cone5": [],
+  "G_dr4": 14.835117,
+  "ruwe_dr4": 1.2717358,
+  "simbad_server": "simbad.cfa.harvard.edu"
+ },
+ "2186709451179457536": {
+  "dr4_nss_acceleration_astro": [
+   {
+    "solution_type": "JerkColour"
+   }
+  ],
+  "dr4_gaia_source": [
+   {
+    "ra": 307.83272692155066,
+    "dec": 55.593792286449215,
+    "phot_g_mean_mag": 14.518439,
+    "bp_rp": 1.1217718,
+    "ruwe": 1.2963634,
+    "radial_velocity": -38.48908
+   }
+  ],
+  "dr3_xmatch": [
+   {
+    "dr3_source_id": "2186709451179457536",
+    "angular_distance": 0.007501198,
+    "magnitude_difference": 0.016921043,
+    "probable_match": true
+   }
+  ],
+  "dr3_gaia_source": [
+   {
+    "source_id": "2186709451179457536",
+    "non_single_star": 0,
+    "ruwe": 1.2964885,
+    "rv_amplitude_robust": null,
+    "rv_nb_transits": 23.0
+   }
+  ],
+  "dr3_id": "2186709451179457536",
+  "simbad_err_simbad.cds.unistra.fr": "failed",
+  "simbad_id": [],
+  "simbad_cone5": [],
+  "G_dr4": 14.518439,
+  "ruwe_dr4": 1.2963634,
+  "simbad_server": "simbad.cfa.harvard.edu"
+ },
+ "2592755659334843008": {
+  "dr4_nss_acceleration_astro": [
+   {
+    "solution_type": "JerkColour"
+   }
+  ],
+  "dr4_gaia_source": [
+   {
+    "ra": 22.69221691915995,
+    "dec": 16.90018218402846,
+    "phot_g_mean_mag": 15.714699,
+    "bp_rp": 1.2492075,
+    "ruwe": 1.260102,
+    "radial_velocity": -33.465485
+   }
+  ],
+  "dr3_xmatch": [
+   {
+    "dr3_source_id": "2592755659334843008",
+    "angular_distance": 0.10370361,
+    "magnitude_difference": 0.019442558,
+    "probable_match": true
+   }
+  ],
+  "dr3_gaia_source": [
+   {
+    "source_id": "2592755659334843008",
+    "non_single_star": 0,
+    "ruwe": 1.2378523,
+    "rv_amplitude_robust": null,
+    "rv_nb_transits": null
+   }
+  ],
+  "dr3_id": "2592755659334843008",
+  "simbad_err_simbad.cds.unistra.fr": "failed",
+  "simbad_id": [],
+  "simbad_cone5": [],
+  "G_dr4": 15.714699,
+  "ruwe_dr4": 1.260102,
+  "simbad_server": "simbad.cfa.harvard.edu"
+ },
+ "20147421003262336": {
+  "dr4_nss_acceleration_astro": [
+   {
+    "solution_type": "JerkColour"
+   }
+  ],
+  "dr4_gaia_source": [
+   {
+    "ra": 39.2904967577804,
+    "dec": 8.753867633052279,
+    "phot_g_mean_mag": 14.563193,
+    "bp_rp": 1.2605829,
+    "ruwe": 1.7260108,
+    "radial_velocity": -28.955824
+   }
+  ],
+  "dr3_xmatch": [
+   {
+    "dr3_source_id": "20147421003262336",
+    "angular_distance": 0.18928482,
+    "magnitude_difference": 0.020062447,
+    "probable_match": true
+   }
+  ],
+  "dr3_gaia_source": [
+   {
+    "source_id": "20147421003262336",
+    "non_single_star": 0,
+    "ruwe": 1.4846987,
+    "rv_amplitude_robust": null,
+    "rv_nb_transits": 8.0
+   }
+  ],
+  "dr3_id": "20147421003262336",
+  "simbad_err_simbad.cds.unistra.fr": "failed",
+  "simbad_id": [],
+  "simbad_cone5": [],
+  "G_dr4": 14.563193,
+  "ruwe_dr4": 1.7260108,
+  "simbad_server": "simbad.cfa.harvard.edu"
+ },
+ "466229424522231296": {
+  "dr4_nss_acceleration_astro": [
+   {
+    "solution_type": "JerkColour"
+   }
+  ],
+  "dr4_gaia_source": [
+   {
+    "ra": 44.94733650487754,
+    "dec": 61.289942567920725,
+    "phot_g_mean_mag": 6.778732,
+    "bp_rp": 0.31804132,
+    "ruwe": 1.2399981,
+    "radial_velocity": null
+   }
+  ],
+  "dr3_xmatch": [
+   {
+    "dr3_source_id": "466229424522231296",
+    "angular_distance": 0.2197505,
+    "magnitude_difference": 0.015198231,
+    "probable_match": true
+   }
+  ],
+  "dr3_gaia_source": [
+   {
+    "source_id": "466229424522231296",
+    "non_single_star": 0,
+    "ruwe": 1.0062858,
+    "rv_amplitude_robust": null,
+    "rv_nb_transits": null
+   }
+  ],
+  "dr3_id": "466229424522231296",
+  "simbad_err_simbad.cds.unistra.fr": "failed",
+  "simbad_id": [
+   {
+    "main_id": "HD  18352",
+    "otype": "*",
+    "sp_type": "B1V"
+   }
+  ],
+  "simbad_cone5": [
+   {
+    "main_id": "HD  18352",
+    "otype": "*",
+    "sp_type": "B1V",
+    "sep": 0.0516478503249615
+   }
+  ],
+  "G_dr4": 6.778732,
+  "ruwe_dr4": 1.2399981,
+  "simbad_server": "simbad.cfa.harvard.edu"
+ },
+ "5313672451309953664": {
+  "dr4_nss_acceleration_astro": [
+   {
+    "solution_type": "JerkColour"
+   }
+  ],
+  "dr4_gaia_source": [
+   {
+    "ra": 139.77000158099375,
+    "dec": -50.06852162738438,
+    "phot_g_mean_mag": 14.944629,
+    "bp_rp": 1.3251467,
+    "ruwe": 1.1472301,
+    "radial_velocity": 26.44243
+   }
+  ],
+  "dr3_xmatch": [
+   {
+    "dr3_source_id": "5313672451309953664",
+    "angular_distance": 0.023915365,
+    "magnitude_difference": 0.02029419,
+    "probable_match": true
+   }
+  ],
+  "dr3_gaia_source": [
+   {
+    "source_id": "5313672451309953664",
+    "non_single_star": 0,
+    "ruwe": 1.1599988,
+    "rv_amplitude_robust": null,
+    "rv_nb_transits": null
+   }
+  ],
+  "dr3_id": "5313672451309953664",
+  "simbad_err_simbad.cds.unistra.fr": "failed",
+  "simbad_id": [],
+  "simbad_cone5": [],
+  "G_dr4": 14.944629,
+  "ruwe_dr4": 1.1472301,
+  "simbad_server": "simbad.cfa.harvard.edu"
+ },
+ "5854501021078538496": {
+  "dr4_nss_acceleration_astro": [
+   {
+    "solution_type": "JerkColour"
+   }
+  ],
+  "dr4_gaia_source": [
+   {
+    "ra": 213.75665044112225,
+    "dec": -61.70679327582079,
+    "phot_g_mean_mag": 6.775284,
+    "bp_rp": 0.34155464,
+    "ruwe": 1.0799388,
+    "radial_velocity": -34.15808
+   }
+  ],
+  "dr3_xmatch": [
+   {
+    "dr3_source_id": "5854501021078538496",
+    "angular_distance": 0.18427062,
+    "magnitude_difference": 0.018728733,
+    "probable_match": true
+   }
+  ],
+  "dr3_gaia_source": [
+   {
+    "source_id": "5854501021078538496",
+    "non_single_star": 0,
+    "ruwe": 0.89891696,
+    "rv_amplitude_robust": null,
+    "rv_nb_transits": null
+   }
+  ],
+  "dr3_id": "5854501021078538496",
+  "simbad_err_simbad.cds.unistra.fr": "failed",
+  "simbad_id": [
+   {
+    "main_id": "HD 124314A",
+    "otype": "*",
+    "sp_type": "O6IV(n)((f))"
+   }
+  ],
+  "simbad_cone5": [
+   {
+    "main_id": "HD 124314B",
+    "otype": "**",
+    "sp_type": "O9.2IV(n)",
+    "sep": 2.7539682797955822
+   },
+   {
+    "main_id": "HD 124314",
+    "otype": "**",
+    "sp_type": "O6V(n)((f))",
+    "sep": 0.1017623157704791
+   },
+   {
+    "main_id": "HD 124314A",
+    "otype": "*",
+    "sp_type": "O6IV(n)((f))",
+    "sep": 0.0929126984114508
+   }
+  ],
+  "G_dr4": 6.775284,
+  "ruwe_dr4": 1.0799388,
+  "simbad_server": "simbad.cfa.harvard.edu"
+ },
+ "5977135497163587712": {
+  "dr4_nss_acceleration_astro": [
+   {
+    "solution_type": "JerkColour"
+   }
+  ],
+  "dr4_gaia_source": [
+   {
+    "ra": 256.67078238914905,
+    "dec": -36.07792301407552,
+    "phot_g_mean_mag": 7.298662,
+    "bp_rp": 0.52954626,
+    "ruwe": 1.229906,
+    "radial_velocity": 2.055971
+   }
+  ],
+  "dr3_xmatch": [
+   {
+    "dr3_source_id": "5977135497163587712",
+    "angular_distance": 0.13475113,
+    "magnitude_difference": 0.013258457,
+    "probable_match": true
+   }
+  ],
+  "dr3_gaia_source": [
+   {
+    "source_id": "5977135497163587712",
+    "non_single_star": 0,
+    "ruwe": 0.91593987,
+    "rv_amplitude_robust": null,
+    "rv_nb_transits": null
+   }
+  ],
+  "dr3_id": "5977135497163587712",
+  "simbad_err_simbad.cds.unistra.fr": "failed",
+  "simbad_id": [
+   {
+    "main_id": "HD 154385",
+    "otype": "*",
+    "sp_type": "B1Ib"
+   }
+  ],
+  "simbad_cone5": [
+   {
+    "main_id": "HD 154385",
+    "otype": "*",
+    "sp_type": "B1Ib",
+    "sep": 0.0473841099200187
+   }
+  ],
+  "G_dr4": 7.298662,
+  "ruwe_dr4": 1.229906,
+  "simbad_server": "simbad.cfa.harvard.edu"
+ },
+ "4069908677544774400": {
+  "dr4_nss_acceleration_astro": [
+   {
+    "solution_type": "JerkColour"
+   }
+  ],
+  "dr4_gaia_source": [
+   {
+    "ra": 271.05176694552165,
+    "dec": -21.97204917109064,
+    "phot_g_mean_mag": 14.580163,
+    "bp_rp": 2.4453506,
+    "ruwe": 1.3598847,
+    "radial_velocity": -15.9688
+   }
+  ],
+  "dr3_xmatch": [
+   {
+    "dr3_source_id": "4069908677544774400",
+    "angular_distance": 0.08887052,
+    "magnitude_difference": 0.030337334,
+    "probable_match": true
+   }
+  ],
+  "dr3_gaia_source": [
+   {
+    "source_id": "4069908677544774400",
+    "non_single_star": 0,
+    "ruwe": 1.3456309,
+    "rv_amplitude_robust": null,
+    "rv_nb_transits": null
+   }
+  ],
+  "dr3_id": "4069908677544774400",
+  "simbad_err_simbad.cds.unistra.fr": "failed",
+  "simbad_id": [],
+  "simbad_cone5": [],
+  "G_dr4": 14.580163,
+  "ruwe_dr4": 1.3598847,
+  "simbad_server": "simbad.cfa.harvard.edu"
+ },
+ "4104189869561306752": {
+  "dr4_nss_acceleration_astro": [
+   {
+    "solution_type": "JerkColour"
+   }
+  ],
+  "dr4_gaia_source": [
+   {
+    "ra": 276.4543303234885,
+    "dec": -14.91931268793611,
+    "phot_g_mean_mag": 11.243178,
+    "bp_rp": 1.2802563,
+    "ruwe": 1.1075983,
+    "radial_velocity": 17.151863
+   }
+  ],
+  "dr3_xmatch": [
+   {
+    "dr3_source_id": "4104189869561306752",
+    "angular_distance": 0.21955058,
+    "magnitude_difference": 0.017762184,
+    "probable_match": true
+   }
+  ],
+  "dr3_gaia_source": [
+   {
+    "source_id": "4104189869561306752",
+    "non_single_star": 0,
+    "ruwe": 0.8430738,
+    "rv_amplitude_robust": null,
+    "rv_nb_transits": null
+   }
+  ],
+  "dr3_id": "4104189869561306752",
+  "simbad_err_simbad.cds.unistra.fr": "failed",
+  "simbad_id": [
+   {
+    "main_id": "TYC 5702-1285-1",
+    "otype": "*",
+    "sp_type": NaN
+   }
+  ],
+  "simbad_cone5": [
+   {
+    "main_id": "TYC 5702-1285-1",
+    "otype": "*",
+    "sp_type": NaN,
+    "sep": 0.053394683546453
+   }
+  ],
+  "G_dr4": 11.243178,
+  "ruwe_dr4": 1.1075983,
+  "simbad_server": "simbad.cfa.harvard.edu"
+ },
+ "4124822377093676416": {
+  "dr4_nss_acceleration_astro": [
+   {
+    "solution_type": "JerkColour"
+   }
+  ],
+  "dr4_gaia_source": [
+   {
+    "ra": 263.84791749453456,
+    "dec": -16.466282702266614,
+    "phot_g_mean_mag": 13.8771925,
+    "bp_rp": 1.1138248,
+    "ruwe": 1.2692279,
+    "radial_velocity": -26.141056
+   }
+  ],
+  "dr3_xmatch": [
+   {
+    "dr3_source_id": "4124822377093676416",
+    "angular_distance": 0.015330418,
+    "magnitude_difference": 0.017560005,
+    "probable_match": true
+   }
+  ],
+  "dr3_gaia_source": [
+   {
+    "source_id": "4124822377093676416",
+    "non_single_star": 0,
+    "ruwe": 1.2595724,
+    "rv_amplitude_robust": null,
+    "rv_nb_transits": 15.0
+   }
+  ],
+  "dr3_id": "4124822377093676416",
+  "simbad_err_simbad.cds.unistra.fr": "failed",
+  "simbad_id": [],
+  "simbad_cone5": [],
+  "G_dr4": 13.8771925,
+  "ruwe_dr4": 1.2692279,
+  "simbad_server": "simbad.cfa.harvard.edu"
+ }
+}
