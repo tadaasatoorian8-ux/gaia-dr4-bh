@@ -1,0 +1,128 @@
+/workspace/gaia-dr4-bh/final_vet/../fp_budget.py:16: DtypeWarning: Columns (142: post_error) have mixed types. Specify dtype option on import or set low_memory=False.
+  D = pd.read_csv(f"{o.data}/vetted.csv"); n = len(D); vs = V.PRE + V.PHYS; B = {v: D[v].fillna(False).astype(bool) for v in vs}
+                                           channel              vetoes  flagged  frac  flagged_only_by_this_stage1
+                             crowding / IPD blends          v_crowding    38837 0.173                       3820.0
+                       period & scan-angle aliases v_alias+v_scanangle    36211 0.161                       7110.0
+                   outlier / periastron-spike fits             v_spike    71173 0.317                       4616.0
+                              parallax-shift fakes          v_parallax     2611 0.012                         97.0
+                            grid / e-cap edge fits              v_edge   145348 0.647                      64784.0
+     eclipsing / long-period variable contaminants   v_eclipsing+v_lpv     2191 0.010                        410.0
+hierarchical-triple / luminous-companion impostors       v_triple+v_rv   138547 0.616                          NaN
+                        unconstrained significance            v_signif   104064 0.463                          NaN
+                                posterior-ESS gate               v_ess      442 0.002                          NaN
+{
+ "removal_test_would_pass_if_dropped": {
+  "v_fit": 0,
+  "v_parallax": 48,
+  "v_alias": 1434,
+  "v_scanangle": 360,
+  "v_eclipsing": 43,
+  "v_lpv": 88,
+  "v_crowding": 594,
+  "v_edge": 18506,
+  "v_spike": 295,
+  "v_signif": 1017,
+  "v_triple": 99,
+  "v_rv": 108,
+  "v_ess": 187
+ },
+ "waterfall": [
+  [
+   "v_fit",
+   0,
+   224756
+  ],
+  [
+   "v_parallax",
+   2611,
+   222145
+  ],
+  [
+   "v_alias",
+   27843,
+   194302
+  ],
+  [
+   "v_scanangle",
+   6228,
+   188074
+  ],
+  [
+   "v_eclipsing",
+   968,
+   187106
+  ],
+  [
+   "v_lpv",
+   925,
+   186181
+  ],
+  [
+   "v_crowding",
+   30475,
+   155706
+  ],
+  [
+   "v_edge",
+   95212,
+   60494
+  ],
+  [
+   "v_spike",
+   4616,
+   55878
+  ],
+  [
+   "v_signif",
+   14671,
+   41207
+  ],
+  [
+   "v_triple",
+   32049,
+   9158
+  ],
+  [
+   "v_rv",
+   811,
+   8347
+  ],
+  [
+   "v_ess",
+   187,
+   8160
+  ]
+ ],
+ "flags": {
+  "c_optpair": 16348,
+  "c_cc": 4,
+  "c_nlspectro": 2688,
+  "c_bhcat": 0,
+  "evolved": 46049,
+  "unclosed": 81541,
+  "needs_ground_rv": 101438,
+  "alias_rv_rescued": 486,
+  "alias_special_any": 23940,
+  "alias_beat": 9183,
+  "edge_e": 130651,
+  "edge_P": 30488,
+  "e_ge_095": 130651,
+  "crowd_n_ge1": 38837,
+  "crowd_n_ge2": 1402
+ },
+ "parallax": {
+  "median_shift_sigma": 0.39,
+  "max_shift_sigma": 22.1,
+  "n_gt5sigma": 838,
+  "n_gt30pct": 2301
+ },
+ "spike": {
+  "median_top3_frac": 0.33,
+  "n_top3_frac_gt_0_4": 78013,
+  "n_wo_top3_below_10": 71173
+ },
+ "residual_fp_rate_wilson95": [
+  0.0017,
+  0.0021
+ ]
+}
