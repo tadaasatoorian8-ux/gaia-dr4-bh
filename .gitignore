@@ -46,6 +46,8 @@ final_vet/results.csv
 final_vet/s2test/
 # third-party paper full texts are not redistributed (see papers list in paper/references.bib)
 papers/
+# third-party table used by scripts/v101_amrf_bias.py (not redistributed; URL and SHA-256 in DATA_MANIFEST.md)
+docs/v101_checks/EEM_dwarf_UBVIJHK_colors_Teff.txt
 # local working copies (round-2 materials are now released in blind_rerun_2/, docs/ and fpb/)
 withheld/
 # credentials / sealed material (never commit)

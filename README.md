@@ -1,6 +1,6 @@
 # Gaia DR4 acceleration-only dark-companion search
 
-**Status: CANDIDATES, NOT CLAIMS.** Nine stars passed every automated and manual vetting rule of this pipeline. None has a spectrum, an independent orbit or a confirmed dark companion. Four of the nine have luminous, partly known primaries and are most likely ordinary luminous binaries. In the independent blind rerun (round 2) only 5 of the 9 passed and the rerun failed two of its pre-registered acceptance rules ([docs/blind_rerun_2_results.md](docs/blind_rerun_2_results.md)); the list is now split into tiers.
+**Status: CANDIDATES, NOT CLAIMS.** Nine stars passed every automated and manual vetting rule of this pipeline. None has a spectrum, an independent orbit or a confirmed dark companion. Four of the nine have luminous, partly known primaries and are most likely ordinary luminous binaries. In the independent blind rerun (round 2) only 5 of the 9 passed and the rerun failed two of its pre-registered acceptance rules ([docs/blind_rerun_2_results.md](docs/blind_rerun_2_results.md)); the list is now split into tiers. After the v1.0.1 checks (luminous-companion triage, BH1 mass scaling, RV audit, crowding; [docs/v101_checks.md](docs/v101_checks.md)) two stars remain tier A: 5721956474857982080 and 4056610153216979328.
 
 Author: Tada Asatoorian, independent researcher, Los Angeles. Candidate list v1.0.1, 2026-12-14.
 
@@ -44,7 +44,7 @@ Full description: [docs/PIPELINE_V2_1.md](docs/PIPELINE_V2_1.md) (pipeline), [do
 
 ## Candidates
 
-[CANDIDATES.md](CANDIDATES.md) and [candidates_v1.csv](candidates_v1.csv) (9 stars, all values traceable to `interim_vet/final/stage3_merged.csv` and `interim_vet/out3/revet_*.json` by `scripts/build_candidates_v1.py`). Public Gaia DR4 epoch data for the nine are in [candidates/epoch/](candidates/epoch/).
+[CANDIDATES.md](CANDIDATES.md) and [candidates_v1.csv](candidates_v1.csv) (9 stars, all values traceable to `interim_vet/final/stage3_merged.csv`, `interim_vet/out3/revet_*.json`, the final hunt database and `docs/v101_checks/` by `scripts/build_candidates_v1.py`). Tiers: A = 5721956474857982080, 4056610153216979328 (no luminous main-sequence companion or triple fits the photocentre orbit; BH1-scaled M2 p16 above 2 Msun); B = 4104189869561306752 and 466229424522231296 (passed round 2, but a fainter B-type companion fits), 5854501021078538496, 5953500012917549824, 5977135497163587712; demoted = 475814314053968768, 3119591397430544512 (masses near 1 Msun). The CSV also keeps the round-2 tier (column `tier`), the independent round-2 masses and the BH1-scaled masses. Public Gaia DR4 epoch data for the nine are in [candidates/epoch/](candidates/epoch/).
 
 What the candidates are not: detections of black holes. A massive companion on an astrometric orbit is also produced by a luminous companion hidden in the light of an evolved or massive primary. Spectroscopy (a second set of lines or an RV orbit of the right amplitude) is the discriminating test, and none has been done. No spectroscopy has been scheduled.
 
@@ -62,7 +62,8 @@ What the candidates are not: detections of black holes. A massive companion on a
 | `paper/` | LaTeX preprint draft (results section not yet written) |
 | `pilot/`, `validation_v2*`, `samples/` | pilot run, BH1/BH3/BHOI-123 validation, sample epoch files |
 | `figures/` | figure scripts and outputs |
-| `scripts/build_candidates_v1.py` | builds `candidates_v1.csv` from the recorded outputs |
+| `scripts/build_candidates_v1.py`, `scripts/build_candidates_md_v1.py` | build `candidates_v1.csv` and `CANDIDATES.md` from the recorded outputs |
+| `scripts/v101_*.py`, `docs/v101_checks/` | v1.0.1 checks: RV audit, luminous-companion and mass checks, crowding ([docs/v101_checks.md](docs/v101_checks.md)) |
 | `DATA_MANIFEST.md` | SHA-256 of the large artifacts that are not in git |
 | `POLICY.md` | project operating rules |
 
@@ -77,7 +78,9 @@ python fetch_targets.py --out data --gaia-user YOURID --workers 4
 python run_hunt.py --data data --device cuda --batch-size 256 --cpu-workers 8
 python vetting.py --data data --device cuda --n-boot 1000
 # strong-lead re-vet and Stage 3: see interim_vet/README.md, interim_vet/revet2.py, interim_vet/final/build_stage3.py
+python scripts/v101_rv_audit.py; python scripts/v101_amrf_bias.py   # v1.0.1 checks (crowding: scripts/v101_crowding*.py, needs torch)
 python scripts/build_candidates_v1.py       # needs interim_vet/final/targets.csv (see DATA_MANIFEST.md)
+python scripts/build_candidates_md_v1.py
 ```
 
 Windows launcher with environment logging: `run_rtx5070ti.ps1`. The final hunt state database (224,756 rows, 92 MB) is not in git; its SHA-256 is in `DATA_MANIFEST.md`. Source ids exceed 2^53: never pass them through floating point.
