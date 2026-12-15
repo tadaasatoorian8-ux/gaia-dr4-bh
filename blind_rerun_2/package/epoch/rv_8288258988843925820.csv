@@ -1,0 +1,2 @@
+solution_id,source_id,transit_id,rv_validity_flag,rv_invalid_reason,grvs_validity_flag,radial_velocity,radial_velocity_error,radial_velocity_status,obs_time_rv,raw_radial_velocity_error,rv_outlier_probability,rv_outlier_condition,outlier_status,grvs_mag
+5950666653531365425,8288258988843925820,45174610569525132,False,2048,False,NaN,NaN,360287970191736832,2213.8002604659487,NaN,NaN,0.0,0,14.294084

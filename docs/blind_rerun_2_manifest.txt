@@ -1,0 +1,35 @@
+# blind-rerun-2 freeze manifest (created 2026-12-14 17:23 PST)
+# Commit-reveal: give this file to the neutral party (Tada), NOT to the rerunner.
+## sealed truth (outside repo; never in the bundle)
+213d4451355dc865aedd3b95a21965cba05b4716adc864ac0f7d691e6b9cc817  round2_truth.json
+## rerun package tarball (sealed copy in /workspace/gaia-dr4-bh-sealed, working copy blind_rerun_2/)
+f6fb43f929c34b8a0083a2fd1b716d114c279e43d9af765f916f9090b2f4d10b  blind_rerun_2/gaia-dr4-blind-rerun-2_package.tar.gz
+f6fb43f929c34b8a0083a2fd1b716d114c279e43d9af765f916f9090b2f4d10b  /workspace/gaia-dr4-bh-sealed/gaia-dr4-blind-rerun-2_package.tar.gz
+## package SHA256SUMS
+c48feb02169d5734210a3ffa06455974d4b8208d7942e35cc5a997ef823c5b66  blind_rerun_2/package/SHA256SUMS
+## package contents: 82 blinded ids = 36 injections, 34 nulls, 9 survivors, 3 controls (BH1, BH3, BHOI-123); method spec only, no code
+## bundle-building and FP-budget code (not in the bundle)
+f837067fdcb6aaaf0c0f69988bec861dd000b1c3aa990c96e28af8ac8b6bfc25  fpb/analyze.py
+f388da047b7ad75148003513f2988a5a0c029bd78a76afb3fa13f987d3f63609  fpb/build_round2.py
+ec3af71655b80bc4ec4d16c853f422b9f5ce9fb9587d147588b862641d496e36  fpb/inject_lib.py
+97f67e7ce0971ee9b31ffb099b8881f262d7210e969d10beb42415de7265201c  fpb/inject_round2.py
+db00239454843c281e94859f16ee85ea321cd143b113bc2382422a5ef498738d  fpb/make_bundle_set.py
+1b3c775ce5859136ed883c1c4ab797532a93501582bbe3eae4758fb92ed289ca  fpb/make_fpb_sets.py
+03423ab4ad7aaadeda70367106b97d923fe385a0018913357c38676fae2c49e3  fpb/make_scr_set.py
+f747fab6095b26dd7fdb54c38e33eaa15767918e1e4f2a303403a328d5a4f947  fpb/pipeline.py
+57e2001ee1c6835d015491451726d046719d7dd947cb39cfc5b770539a699a45  fpb/rerun_posterr.py
+f80e6beaeae174962bbcc6e558d3db1d858f75dd23b4820987f5d793ba4c89a3  fpb/run_set.py
+70bc4b95ccfe74a57b86859b336eeced9cc80f2044677207620b0d7189ff7a8f  fpb/select_nulls.py
+## frozen hunt code used for the FP budget
+a0a53387477d8519ace6d1f127aed8afb4a16390102308e2a3a913d3d1beea38  interim_vet/code/gpu_fit.py
+448059fdd41bea84ff37c0af7dd8e211c2439d71a9d63baa3b0ae2c9925d9dac  interim_vet/code/vetting.py
+f197e2f698b95c4818e0d65317ecbf3520b29db6e5b80d7c42536343690740a4  crowd_calibration.csv
+## FP budget results
+88a0f8f031a270c389641dbf07d05a6fbbf1612da58ab92327e178d7df52e902  docs/false_positive_budget_results.md
+7b33eb999290f7845bde87ea25adfecb32767119fd82d8e01154a11e0691ef33  fpb/res_inj.jsonl
+48ff2412bbc99704d82acbbb01c9aa6006ac41b05a589293dbd3fd0d42c40178  fpb/res_nulls.jsonl
+7b2225b3fb84a205f8bbc25aa16f282bd196f550280cec6162dd3f60cfce1995  fpb/res_posterr.jsonl
+84c4ecab275829701bc0b1e8bf77fb0a9f203b13fbae402119763db5015cfe38  fpb/res_scr.jsonl
+fd3f91ae7097a8127377f082ea511f33e6dc7c85c8d8069d376c92206bb3eeb6  fpb/inj_truth_fpb.json
+## final hunt DB
+6fce10c5cb4255de313bb5a15528e278fa1c2dbdb0a74175b3e0fa3596cec40b  interim_vet/final/state_final_20261214.sqlite

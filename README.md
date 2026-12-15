@@ -1,6 +1,6 @@
 # Gaia DR4 acceleration-only dark-companion search
 
-**Status: CANDIDATES, NOT CLAIMS.** Nine stars passed every automated and manual vetting rule of this pipeline. None has a spectrum, an independent orbit or a confirmed dark companion. Four of the nine have luminous, partly known primaries and are most likely ordinary luminous binaries. The independent blind rerun (round 2) is still running; the candidate list can still shrink.
+**Status: CANDIDATES, NOT CLAIMS.** Nine stars passed every automated and manual vetting rule of this pipeline. None has a spectrum, an independent orbit or a confirmed dark companion. Four of the nine have luminous, partly known primaries and are most likely ordinary luminous binaries. In the independent blind rerun (round 2) only 5 of the 9 passed and the rerun failed two of its pre-registered acceptance rules ([docs/blind_rerun_2_results.md](docs/blind_rerun_2_results.md)); the list is now split into tiers.
 
 Author: Tada Asatoorian, independent researcher, Los Angeles. Candidate list v1.0.1, 2026-12-14.
 
@@ -39,8 +39,8 @@ Full description: [docs/PIPELINE_V2_1.md](docs/PIPELINE_V2_1.md) (pipeline), [do
 ### Independent blind reruns
 
 - **Round 1** (tag `blind-rerun-1`): 56 targets supplied as files, including synthetic injections, rerun from the method specification. The one documented miss was a host-selection error on our side, not a sensitivity failure ([false_positive_budget_results.md](docs/false_positive_budget_results.md), section 3, item 4).
-- **Round 2: in progress.** An independent cloud agent reimplements the method from the specification on a new blinded set. The package, its composition and the truth table are withheld until it has been scored. A hash-only commitment is in [docs/blind_rerun_2_commitment.txt](docs/blind_rerun_2_commitment.txt). Materials will be added in a later release.
-- **Round 2 caveat.** The round-2 null/injection host pool became reconstructible from public files when this repository was published at 2026-12-14 18:26 PST, after the package was committed at 17:23 PST and handed to the independent run. Round 2 is therefore reported as a reproducibility test with that caveat, and a fresh round 2b with an unpublished host pool will be run for a clean blind result.
+- **Round 2** (tag `blind-rerun-2`, scored 2026-12-14): an independent cloud agent reimplemented the method from the specification on 82 blinded targets. Package, truth table (SHA-256 matches the published commitment) and bundle scripts are in `blind_rerun_2/`, `docs/blind_rerun_2_manifest.txt` and `fpb/`. Results ([docs/blind_rerun_2_results.md](docs/blind_rerun_2_results.md)): 5 of 9 candidates passed; Gaia BH1 and BH3 recovered (BH3 only after a post-hoc sampler swap and a hand-edited cached row) and Gaia-BHOI-123 rejected; 0 of 34 nulls passed; 12 of 18 general injections recovered (67%, below the pre-registered 80% bar: FAIL); 4 of 18 should-reject injections passed; the survivor-set criterion FAILS. The agent applied a sampler swap to 5 stars after seeing the verdicts. Its results-file hash (b496a152...03c31) is agent-reported only.
+- **Round 2 blindness.** The round-2 null/injection host pool became reconstructible from public files when this repository was published at 2026-12-14 18:26 PST, after the package was handed to the independent run at 17:23 PST. The run's transcript shows no web, archive or repository access (only a clone of and push to its own empty private repository and a pip install of numba and scipy), so there was no unblinding. The planned round 2b is dropped.
 
 ## Candidates
 
@@ -57,7 +57,7 @@ What the candidates are not: detections of black holes. A massive companion on a
 | `final_vet/` | Stage 2/3 scripts and summary outputs (large tables are not in git) |
 | `fpb/` | false-positive budget: null selection, injector, pipeline driver, results |
 | `candidates/epoch/` | public Gaia DR4 epoch astrometry and RVs of the nine candidates |
-| `blind_rerun_1/` | round-1 blind package (public Gaia data and synthetic injections) |
+| `blind_rerun_1/`, `blind_rerun_2/` | round-1 and round-2 blind packages (public Gaia data and synthetic injections); round-2 truth table |
 | `docs/` | method specs, FP budget, blind-rerun protocol and manifests, Keck/VLT target notes |
 | `paper/` | LaTeX preprint draft (results section not yet written) |
 | `pilot/`, `validation_v2*`, `samples/` | pilot run, BH1/BH3/BHOI-123 validation, sample epoch files |
