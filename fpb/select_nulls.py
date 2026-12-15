@@ -31,6 +31,6 @@ S = S[~S.source_id.isin(hit)]
 print("after NSS/contaminant exclusion", len(S), "excluded", len(hit))
 M = FT.fetch_meta(S.source_id.astype("int64").tolist())
 M = M[~M.excl_any & M.acc_parallax.isna()]
-M.to_csv("fpb/null_meta.csv", index=False)
-M[["source_id"]].to_csv("fpb/null_ids.csv", index=False)
+M.to_csv("withheld/fpb/null_meta.csv", index=False)
+M[["source_id"]].to_csv("withheld/fpb/null_ids.csv", index=False)
 print("final nulls", len(M), "G", M.phot_g_mean_mag.describe()[["min","50%","max"]].round(2).to_dict())

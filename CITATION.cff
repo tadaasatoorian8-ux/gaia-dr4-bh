@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this candidate list or code, please cite it."
 title: "Gaia DR4 acceleration-only dark-companion search: candidate list v1"
-version: 1.0.0
+version: 1.0.1
 date-released: 2026-12-14
 type: software
 license: MIT

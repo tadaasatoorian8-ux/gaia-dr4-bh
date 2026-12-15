@@ -1,6 +1,8 @@
 # blind-rerun-2 commitment (created 2026-12-14 17:23 PST; published 2026-12-14)
 # Hash-only record. The package, its composition and the truth table are withheld until the rerun is scored,
 # then released together with the scoring. Anyone can then check the hashes below against the released files.
+#
+# Caveat (added in v1.0.1): The round-2 null/injection host pool became reconstructible from public files when this repository was published at 2026-12-14 18:26 PST, after the package was committed at 17:23 PST and handed to the independent run. Round 2 is therefore reported as a reproducibility test with that caveat, and a fresh round 2b with an unpublished host pool will be run for a clean blind result.
 f6fb43f929c34b8a0083a2fd1b716d114c279e43d9af765f916f9090b2f4d10b  gaia-dr4-blind-rerun-2_package.tar.gz
 c48feb02169d5734210a3ffa06455974d4b8208d7942e35cc5a997ef823c5b66  package/SHA256SUMS
 213d4451355dc865aedd3b95a21965cba05b4716adc864ac0f7d691e6b9cc817  round2_truth.json

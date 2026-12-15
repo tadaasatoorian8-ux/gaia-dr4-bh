@@ -2,7 +2,7 @@
 
 **Status: CANDIDATES, NOT CLAIMS.** Nine stars passed every automated and manual vetting rule of this pipeline. None has a spectrum, an independent orbit or a confirmed dark companion. Four of the nine have luminous, partly known primaries and are most likely ordinary luminous binaries. The independent blind rerun (round 2) is still running; the candidate list can still shrink.
 
-Author: Tada Asatoorian, independent researcher, Los Angeles. Candidate list v1.0.0, 2026-12-14.
+Author: Tada Asatoorian, independent researcher, Los Angeles. Candidate list v1.0.1, 2026-12-14.
 
 ## What this is
 
@@ -26,8 +26,8 @@ Full description: [docs/PIPELINE_V2_1.md](docs/PIPELINE_V2_1.md) (pipeline), [do
 
 ### Validation
 
-- **Gaia BH1** is recovered from raw epoch data: P 185.48 d, e 0.53 (posterior P 185.28 to 185.68 d; the NSS and black-hole-table periods, 185.33 and 185.42 d, fall inside). It passes only through the RV-confirmation rescue of the 0.5-yr alias veto.
-- **Gaia BH3** is recovered (unclosed orbit, P about 4170 d, M2 about 32 Msun; published 31.1 Msun inside the interval).
+- **Gaia BH1** is recovered from raw epoch data: P 185.48 d, e 0.53 (posterior P 185.28 to 185.68 d; the NSS and black-hole-table periods, 185.33 and 185.42 d, fall inside). It passes only through the RV-confirmation rescue of the 0.5-yr alias veto. Caveats ([docs/PIPELINE_V2_1.md](docs/PIPELINE_V2_1.md), Validation): the posterior M2 interval, 9.20 to 12.75 Msun, excludes the published 8.69 Msun, so the posterior masses may be biased upward by about 20%; the fitted e is 0.53, against the catalogue value 0.432.
+- **Gaia BH3** is recovered (unclosed orbit, P about 4170 d, M2 about 32 Msun; published 31.1 Msun inside the interval). Caveat ([docs/PIPELINE_V2_1.md](docs/PIPELINE_V2_1.md), Validation): the NSS period, 4142.9 d, is inside the posterior interval, but the black-hole-table period, 4399.6 d, is outside it.
 - **Gaia-BHOI-123** is rejected (alias, parallax, triple vetoes).
 
 ### False-positive budget (docs/false_positive_budget_results.md)
@@ -40,6 +40,7 @@ Full description: [docs/PIPELINE_V2_1.md](docs/PIPELINE_V2_1.md) (pipeline), [do
 
 - **Round 1** (tag `blind-rerun-1`): 56 targets supplied as files, including synthetic injections, rerun from the method specification. The one documented miss was a host-selection error on our side, not a sensitivity failure ([false_positive_budget_results.md](docs/false_positive_budget_results.md), section 3, item 4).
 - **Round 2: in progress.** An independent cloud agent reimplements the method from the specification on a new blinded set. The package, its composition and the truth table are withheld until it has been scored. A hash-only commitment is in [docs/blind_rerun_2_commitment.txt](docs/blind_rerun_2_commitment.txt). Materials will be added in a later release.
+- **Round 2 caveat.** The round-2 null/injection host pool became reconstructible from public files when this repository was published at 2026-12-14 18:26 PST, after the package was committed at 17:23 PST and handed to the independent run. Round 2 is therefore reported as a reproducibility test with that caveat, and a fresh round 2b with an unpublished host pool will be run for a clean blind result.
 
 ## Candidates
 
@@ -83,7 +84,7 @@ Windows launcher with environment logging: `run_rtx5070ti.ps1`. The final hunt s
 
 ## Licence
 
-Code: MIT ([LICENSE](LICENSE)). Candidate tables and other data products produced here (`candidates_v1.csv`, `CANDIDATES.md`, `fpb/res_*.jsonl`, `interim_vet/out*/`): CC-BY-4.0. Gaia data are © ESA/Gaia/DPAC and are used under the Gaia archive terms.
+Code: MIT ([LICENSE](LICENSE)). Candidate tables and other data products produced here (`candidates_v1.csv`, `CANDIDATES.md`, `fpb/res_*.jsonl`, `interim_vet/out*/`): CC-BY-4.0 ([LICENSE-DATA.md](LICENSE-DATA.md)). Gaia data are © ESA/Gaia/DPAC and are used under the Gaia archive terms.
 
 ## Process note
 

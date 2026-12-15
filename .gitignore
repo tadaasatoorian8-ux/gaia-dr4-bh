@@ -46,13 +46,8 @@ final_vet/results.csv
 final_vet/s2test/
 # third-party paper full texts are not redistributed (see papers list in paper/references.bib)
 papers/
-# blind rerun round 2: materials withheld until the rerun is scored and revealed
-blind_rerun_2/
-fpb/bundle_reserve.json
-fpb/build_round2.py
-fpb/inject_round2.py
-fpb/make_bundle_set.py
-docs/blind_rerun_2_manifest.txt
+# materials withheld until the pending blind reruns are scored and revealed (kept locally in one ignored directory)
+withheld/
 # credentials / sealed material (never commit)
 .env
 *.env
