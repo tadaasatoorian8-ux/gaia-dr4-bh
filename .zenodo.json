@@ -1,0 +1,24 @@
+{
+  "upload_type": "software",
+  "title": "Gaia DR4 acceleration-only dark-companion search: candidate list v1",
+  "version": "1.0.0",
+  "publication_date": "2026-12-14",
+  "access_right": "open",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Asatoorian, Tada",
+      "affiliation": "Independent researcher"
+    }
+  ],
+  "description": "<p>Candidate list v1.0.0 and code from a search for dark companions among 224,756 Gaia DR4 stars that carry only an acceleration solution. Keplerian orbits are fitted on a GPU to the public epoch astrometry and epoch radial velocities, then vetted (aliases, parallax, scan angle, crowding, spike test, posterior, bootstrap, RV amplitude check). Gaia BH1 and BH3 are recovered and Gaia-BHOI-123 is rejected. A null-control and injection study gives an expected number of false strong leads of at most 0.84 (95% upper limit, with stated caveats) against nine candidates.</p><p><strong>Status: candidates, not claims.</strong> The nine stars have no spectroscopic confirmation, four have luminous or partly known primaries, and a second independent blind rerun is still running; the list can shrink. See CANDIDATES.md and README.md. Code: MIT. Candidate tables: CC-BY-4.0.</p>",
+  "keywords": [
+    "Gaia DR4",
+    "black holes",
+    "astrometry",
+    "dark companions",
+    "mass gap"
+  ],
+  "license": "mit",
+  "notes": "Candidate tables (candidates_v1.csv, CANDIDATES.md) are CC-BY-4.0; code is MIT. Large data are not archived here; SHA-256 hashes are in DATA_MANIFEST.md."
+}

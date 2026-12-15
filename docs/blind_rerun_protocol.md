@@ -48,6 +48,6 @@ source_id (int64), status, P, e, Tp (days rel. J2017.5), chi2, n_fov, a0, plx_fi
 6. Sign-off: signoff/BLIND_RERUN_SIGNOFF.md containing the tag SHA, both result hashes, the rerunner's name/affiliation and stack (language, libraries and versions), the acceptance script SHA-256, and the date. Without that file, no external outreach.
 
 ## 6. Hygiene
-- Only public Gaia DR4 data and our own code are in the bundle. Nothing from SpaceX or any employer is used or shared (standing instruction), and no personal data.
+- Only public Gaia DR4 data and our own code are in the bundle. Nothing from any employer is used or shared (standing instruction), and no personal data.
 - The rerunner's account / archive credentials are theirs; ours (GAIA_PASS) are never shared.
 - Time stamps in this protocol are America/Los_Angeles.

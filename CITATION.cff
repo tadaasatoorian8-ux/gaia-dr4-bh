@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this candidate list or code, please cite it."
+title: "Gaia DR4 acceleration-only dark-companion search: candidate list v1"
+version: 1.0.0
+date-released: 2026-12-14
+type: software
+license: MIT
+authors:
+  - family-names: Asatoorian
+    given-names: Tada
+    affiliation: "Independent researcher"
+    city: "Los Angeles"
+    region: "California"
+    country: US
+repository-code: "https://github.com/tadaasatoorian8-ux/gaia-dr4-bh"
+abstract: >-
+  Keplerian orbit fits of Gaia DR4 epoch astrometry and radial velocities for 224,756
+  acceleration-only stars, with vetting, a false-positive budget and a list of nine
+  dark-companion candidates (companion mass above 2 solar masses). Candidates only: no
+  spectroscopic confirmation exists and an independent blind rerun is in progress.
+keywords:
+  - Gaia DR4
+  - black holes
+  - astrometry
+  - dark companions
+  - mass gap

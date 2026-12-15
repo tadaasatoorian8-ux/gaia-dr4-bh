@@ -1,53 +1,94 @@
-# Gaia DR4 mass-gap dark-companion hunt (v2.1; RTX 5070 Ti package)
+# Gaia DR4 acceleration-only dark-companion search
 
-Goal: find 2.3-6.4 Msun dark companions (the NS-BH "mass gap") among Gaia DR4 stars that the consortium did NOT give an orbit, by fitting Keplerian orbits directly to DR4 epoch astrometry + RVS epoch RVs. Gaia DR4 released 2026-12-02. Project rules: POLICY.md. Verification status of every claim: docs/false_positive_budget.md.
+**Status: CANDIDATES, NOT CLAIMS.** Nine stars passed every automated and manual vetting rule of this pipeline. None has a spectrum, an independent orbit or a confirmed dark companion. Four of the nine have luminous, partly known primaries and are most likely ordinary luminous binaries. The independent blind rerun (round 2) is still running; the candidate list can still shrink.
 
-## Pipeline
-| step | script | what it does |
-|---|---|---|
-| 0 | calibrate_crowding.py | clean-DR4 sample by G bin -> crowd_calibration.csv (p99 of ipd_gof_harmonic_amplitude, ipd_frac_multi_peak, ipd_frac_odd_win) |
-| 1 | fetch_targets.py | ADQL target slice (acceleration solutions, parallax > 0.5, parallax/sigma > 5); excludes stars in nss_two_body_orbit(+_supp), nss_multiple_orbits(+_supp), rvs_two_body_orbit, rv_combined_orbital_solutions, nss_vim_fl, nss_resolved_pair(+_supp); contaminant flags; giant stream; then resumable DataLink download of EPOCH_ASTROMETRY + EPOCH_PARAMETERS_RVS_SINGLE shards |
-| 2 | run_hunt.py | streams shard by shard (peak RAM = one shard + one batch); circular-mean scan angle, 3 sigma CCD clip, 5-par pre-whitening; float32 coarse GPU scan; float64 no-ridge top-48 rescoring + zoom + Powell on **--cpu-workers** processes; per-star spike statistics; SQLite (WAL) checkpoint per batch |
-| 3 | vetting.py | stage 1 vetoes: parallax, alias (frequency-resolution width |1/P - 1/P_s| < 0.5/t_span for 1 yr, 0.5 yr, 1/3 yr, 0.25 yr, 63 d; RV-confirmation rescue for non-1-yr periods), scan-angle, eclipsing, LPV, crowding (calibrated), grid/e-cap edge, **spike** (detection must survive without its 3 most influential transits). Stage 2 for ALL stage-1 survivors (--max-post 0): adaptive importance-sampling posterior (pooled ESS gate >= 200, v_ess), AMRF vs A_triple (MS only), K_obs/K_pred. Unclosed orbits (P > span) use the lower bound M2_min only. Bootstrap in RAM-bounded chunks (--boot-chunk, default <= ~1.8 GB peak). |
-| lib | gpu_fit.py, gaia_tap.py | model, TAP/DataLink client |
-| QA | validate_v2.py, test_mixed_batch_f32.py, test_bootstrap_chunking.py, positive_control.py, diagnose_e_pileup.py, fp_budget.py, bench_workers.py | see below |
-| repro | make_manifest.py, run_rtx5070ti.ps1, docs/blind_rerun_protocol.md | SHA-256 manifests, environment snapshot, Windows launch script, independent-rerun handoff |
+Author: Tada Asatoorian, independent researcher, Los Angeles. Candidate list v1.0.0, 2026-12-14.
 
-## v2.1 changes (audit round 2)
-1. Alias width: frequency resolution (was fixed 0.7%). Catches BHOI-123 (369.6 d, 1 yr) and 7 pilot stars; Gaia BH1 (185.5 d, 0.5-yr neighbour) is kept only through the RV-confirmation rescue.
-2. float32 / CUDA NaN fix: Jacobi scale uses finfo(dtype).tiny and maps zero-diagonal columns to 1.0 (the old clamp_min(1e-300) underflows to 0 in float32 -> 0/0 for no-RV stars in a mixed batch: 9 of 9 entries NaN in the repro). test_mixed_batch_f32.py: zero NaN/Inf in ATA, scaling, Cholesky, chi2 for float32 and float64 plus CPU parity.
-3. Posterior: kernel-mixture adaptive importance sampling, pooled ESS >= 200 gate (BH3 ESS 980 / 292 at seeds 0 / 7, previously 18-102); exact bisection bracket in m2_dark (no 1000 cap; M2_gt1000_frac recorded); unclosed orbits are selected on M2_min >= 2 only; failed posteriors are recorded in post_error.
-4. e >= 0.95 pile-up diagnosed: pilot/e_pileup_diagnosis.md; new v_spike veto.
-5. Scale: --cpu-workers (default min(8, cores - 1)); results identical for any worker count; workers pin BLAS/OpenMP/torch to 1 thread and never touch CUDA; --max-post 0 = unlimited; NaN-safe bool merges; streaming epoch loader; bootstrap chunking.
+## What this is
 
-## Validation (raw epoch files, no DPAC flags; posterior p05/p50/p95)
-| star | outcome | P (d) | a0 (mas) | M2 (Msun) |
-|---|---|---|---|---|
-| Gaia BH1 | survivor, boot 1.0, ESS 12,470 / 12,175 (seeds 0 / 7) | 185.28-185.48-185.68 (nss 185.33, bh 185.42: both inside) | 2.627 / 2.767 / 2.970 (nss 2.696, bh 2.651 inside) | 9.20 / 10.56 / 12.75 (published 8.69: outside; the published value comes from a joint RV + astrometry fit with inclination) |
-| Gaia BH3 | survivor, unclosed, boot 1.0, ESS 980 / 292 | 4009-4167-4332 (seed 0), 4006-4184-4349 (seed 7); nss 4142.9 inside, bh-table 4399.6 outside | 26.22 / 27.03 / 27.87 (seed 0), 26.20 / 27.12 / 27.95 (seed 7); nss 26.885 inside, bh-table 28.153 outside | 30.94 / 31.98 / 33.07 (seed 0), 30.96 / 32.03 / 33.14 (seed 7); published 31.107 inside |
-| BHOI-123 | vetoed: v_alias, v_parallax, v_triple | best P 369.6 (catalog 125.1 not recovered) | | |
-| high-RUWE 3781778490072996480 | vetoed: crowding, edge, spike, signif, rv | | | |
-Mixed RV/no-RV float32 + float64 test: PASS on CPU. **Not yet run on CUDA (no GPU on the dev box).**
+A search for dark companions (neutron stars, mass-gap objects of about 2.3 to 5 Msun, black holes) in Gaia DR4 (released 2026-12-02) among stars that carry only a Gaia *acceleration* solution (`nss_acceleration_astro`) and no published orbit. Gaia did not publish a Keplerian orbit for these stars. This pipeline fits one directly to the public epoch astrometry and epoch radial velocities.
 
-## v2.1 pilot (91 stars; pilot/funnel.txt, pilot/vetted.csv, pilot/fp_budget_counts.json, docs/false_positive_budget.md)
-v_parallax 1, v_alias 9, v_scanangle 11, v_eclipsing 0, v_lpv 0, v_crowding 14, v_edge 61, v_spike 24, v_signif 47, v_triple 43, v_rv 9, v_ess 5. 24 pass stage 1; 0 survivors; 0 candidates. (v2: 1 survivor, an M2 ~ 0.6 Msun evolved star, now vetoed by the ESS gate.)
+## Method summary
 
-## Windows 11 + RTX 5070 Ti
-Use run_rtx5070ti.ps1 (untested on Windows; run with -DryRun first). It enforces: ErrorActionPreference Stop, nvidia-smi + torch + pip freeze + SHA-256 logging, the sm_120 check, the mixed-batch CUDA test (python test_mixed_batch_f32.py --device cuda --require-cuda --require-arch sm_120), BH1 recovery, manifest, resumable fetch, optional -Bench (cpu-workers 1/8/12/16), and starts the hunt only after -RedTeamSignedOff or signoff\RED_TEAM_SIGNOFF.txt. Manual route:
+Full description: [docs/PIPELINE_V2_1.md](docs/PIPELINE_V2_1.md) (pipeline), [docs/method_spec.md](docs/method_spec.md) (method as handed to an independent rerunner), [docs/false_positive_budget_results.md](docs/false_positive_budget_results.md).
+
+1. **Selection.** 224,756 Gaia DR4 stars with an acceleration solution, parallax > 0.5 mas, parallax/error > 5, and no entry in the NSS two-body, multiple-orbit, spectroscopic-orbit, resolved-pair or variability-induced-mover tables. Contaminant flags (eclipsing, long-period variable, optical pair) are carried as vetoes.
+2. **Orbit fit.** GPU (PyTorch, RTX 5070 Ti) Keplerian fit to field-of-view-binned epoch astrometry plus epoch RVs where present. Float32 coarse period scan, float64 top-48 rescoring, Powell refinement. Code: `gpu_fit.py`, `run_hunt.py`.
+3. **Stage 1 vetoes** (`vetting.py`): parallax, alias (frequency-resolution width around 1 yr, 0.5 yr, 1/3 yr, 0.25 yr, 63 d, with RV rescue), scan angle, eclipsing, long-period variable, crowding (calibrated per G bin), period/eccentricity grid edge, spike (the detection must survive without its three most influential transits).
+4. **Stage 2.** Adaptive importance-sampling posterior (effective sample size >= 200), companion mass M2 from the mass function with the FLAME or GSP-Phot primary mass, main-sequence luminous-companion test (v_triple), RV amplitude test.
+5. **Stage 3 strong-lead rules** (`interim_vet/revet2.py`, `interim_vet/final/build_stage3.py`):
+   - posterior a0 sigma >= 5 and M2 p16 >= 2 Msun;
+   - bootstrap: at least 80% of 400 resamples over the full 10 to 4000 d grid return a period within 5% of the best period;
+   - no competing period with delta chi2 < 10 that gives M2 p16 < 2 Msun;
+   - with RVs: K_obs/K_pred between 0.6 and 2.0 and the orbit beats a constant by delta chi2 >= 25;
+   - manual alias rule (empirical spurious-period list: 27.1, 34.2, 42.5, 45.6, 47.2, 52.5 to 55, 96.3, 98.5 d) and a physicality check.
+6. **Result.** Stage 1 passed 55,878 stars, Stage 2 8,160. Stage 3 processed 436 stars: 14 were killed as aliases, 1 as unphysical (M2 about 85 Msun), and 9 are strong leads (see [CANDIDATES.md](CANDIDATES.md)).
+
+### Validation
+
+- **Gaia BH1** is recovered from raw epoch data: P 185.48 d, e 0.53 (posterior P 185.28 to 185.68 d; the NSS and black-hole-table periods, 185.33 and 185.42 d, fall inside). It passes only through the RV-confirmation rescue of the 0.5-yr alias veto.
+- **Gaia BH3** is recovered (unclosed orbit, P about 4170 d, M2 about 32 Msun; published 31.1 Msun inside the interval).
+- **Gaia-BHOI-123** is rejected (alias, parallax, triple vetoes).
+
+### False-positive budget (docs/false_positive_budget_results.md)
+
+- 887 null stars (467 quiet real stars, 420 scrambled hunt targets): 2 passed Stage 1, 0 passed Stage 2, 0 passed the strong-lead gates. One-sided 95% upper limit on the false strong-lead rate by counting: 0.34%.
+- Factorized bound on false strong leads over 224,756 stars: <= 0.84 (95% upper limit; point estimate 0), against 9 candidates. The second factor is taken from the real run, and the nulls are quiet or scrambled stars, so correlated systematics are not covered. Do not read this as a population false-positive rate.
+- 130 injections: 33/100 recovered in the general class (41%, 27/66, where recovery is physically possible). The pipeline misses about 60% of detectable injected companions, mostly through posterior-sampler failures and the significance veto. No injection with true M2 < 2 Msun passed. Posterior intervals for e >= 0.95 systems are unreliable.
+
+### Independent blind reruns
+
+- **Round 1** (tag `blind-rerun-1`): 56 targets supplied as files, including synthetic injections, rerun from the method specification. The one documented miss was a host-selection error on our side, not a sensitivity failure ([false_positive_budget_results.md](docs/false_positive_budget_results.md), section 3, item 4).
+- **Round 2: in progress.** An independent cloud agent reimplements the method from the specification on a new blinded set. The package, its composition and the truth table are withheld until it has been scored. A hash-only commitment is in [docs/blind_rerun_2_commitment.txt](docs/blind_rerun_2_commitment.txt). Materials will be added in a later release.
+
+## Candidates
+
+[CANDIDATES.md](CANDIDATES.md) and [candidates_v1.csv](candidates_v1.csv) (9 stars, all values traceable to `interim_vet/final/stage3_merged.csv` and `interim_vet/out3/revet_*.json` by `scripts/build_candidates_v1.py`). Public Gaia DR4 epoch data for the nine are in [candidates/epoch/](candidates/epoch/).
+
+What the candidates are not: detections of black holes. A massive companion on an astrometric orbit is also produced by a luminous companion hidden in the light of an evolved or massive primary. Spectroscopy (a second set of lines or an RV orbit of the right amplitude) is the discriminating test, and none has been done. No spectroscopy has been scheduled.
+
+## Repository layout
+
+| path | content |
+|---|---|
+| `gpu_fit.py`, `run_hunt.py`, `vetting.py`, `gaia_tap.py`, `fetch_targets.py`, `fetch_cdn_parquet.py` | fitting, hunt driver, vetoes, Gaia TAP/DataLink client, target and epoch download |
+| `interim_vet/` | re-vet scripts, per-star vetting outputs (`out/`, `out3/`), Stage 3 tables (`final/`), frozen hunt code (`code/`) |
+| `final_vet/` | Stage 2/3 scripts and summary outputs (large tables are not in git) |
+| `fpb/` | false-positive budget: null selection, injector, pipeline driver, results |
+| `candidates/epoch/` | public Gaia DR4 epoch astrometry and RVs of the nine candidates |
+| `blind_rerun_1/` | round-1 blind package (public Gaia data and synthetic injections) |
+| `docs/` | method specs, FP budget, blind-rerun protocol and manifests, Keck/VLT target notes |
+| `paper/` | LaTeX preprint draft (results section not yet written) |
+| `pilot/`, `validation_v2*`, `samples/` | pilot run, BH1/BH3/BHOI-123 validation, sample epoch files |
+| `figures/` | figure scripts and outputs |
+| `scripts/build_candidates_v1.py` | builds `candidates_v1.csv` from the recorded outputs |
+| `DATA_MANIFEST.md` | SHA-256 of the large artifacts that are not in git |
+| `POLICY.md` | project operating rules |
+
+## How to reproduce
+
+Needs Python 3.12, PyTorch with CUDA (developed on an RTX 5070 Ti, sm_120), `pip install -r requirements.txt`. Gaia archive access is public; a free archive account speeds up the epoch downloads (password in `$GAIA_PASS`, never on the command line).
+
 ```
-py -3.12 -m venv .venv ; .\.venv\Scripts\Activate.ps1
-pip install torch --index-url https://download.pytorch.org/whl/cu128 ; pip install -r requirements.txt
 python test_mixed_batch_f32.py --device cuda --require-cuda --require-arch sm_120
 python make_manifest.py samples data
-python fetch_targets.py --out data --gaia-user YOURID --workers 4       # password in $env:GAIA_PASS
+python fetch_targets.py --out data --gaia-user YOURID --workers 4
 python run_hunt.py --data data --device cuda --batch-size 256 --cpu-workers 8
 python vetting.py --data data --device cuda --n-boot 1000
+# strong-lead re-vet and Stage 3: see interim_vet/README.md, interim_vet/revet2.py, interim_vet/final/build_stage3.py
+python scripts/build_candidates_v1.py       # needs interim_vet/final/targets.csv (see DATA_MANIFEST.md)
 ```
-Anonymous Gaia access is slow (about 10-25 s per source); register your own archive account.
 
-## Caveats
-- A_triple uses an approximate main-sequence G-band mass-luminosity table, not the exact Shahaf+2023 limits; the AMRF exponents must be checked against arXiv:2612.15148 (see docs/false_positive_budget.md).
-- Parallax is fitted jointly, not independently re-derived. M2_min for unclosed orbits is a posterior-based approximation of Cetin's certified lower bound.
-- No jitter term / robust likelihood yet (pilot/e_pileup_diagnosis.md). No MCMC fallback below ESS 200 (5 of 24 pilot posteriors fail the gate).
-- Source ids exceed 2^53: never pass them through float.
-- pilot/ fits are float32-coarse, np = 1000, batch 10 on CPU; fits of flat-chi2 stars depend on the coarse dtype (float32 vs float64 coarse scan gave different periods for 21 of 91 stars at equal chi2).
+Windows launcher with environment logging: `run_rtx5070ti.ps1`. The final hunt state database (224,756 rows, 92 MB) is not in git; its SHA-256 is in `DATA_MANIFEST.md`. Source ids exceed 2^53: never pass them through floating point.
+
+## Licence
+
+Code: MIT ([LICENSE](LICENSE)). Candidate tables and other data products produced here (`candidates_v1.csv`, `CANDIDATES.md`, `fpb/res_*.jsonl`, `interim_vet/out*/`): CC-BY-4.0. Gaia data are © ESA/Gaia/DPAC and are used under the Gaia archive terms.
+
+## Process note
+
+Code and analysis were produced with AI assistant tooling under the author's direction (see POLICY.md). Verification claims are documented in the docs listed above; where a number is not verified against a primary source, the document says so.
+
+## Citation
+
+See [CITATION.cff](CITATION.cff). Cite the Zenodo DOI of the release you use.

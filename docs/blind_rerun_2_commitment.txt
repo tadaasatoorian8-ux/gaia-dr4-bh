@@ -1,0 +1,10 @@
+# blind-rerun-2 commitment (created 2026-12-14 17:23 PST; published 2026-12-14)
+# Hash-only record. The package, its composition and the truth table are withheld until the rerun is scored,
+# then released together with the scoring. Anyone can then check the hashes below against the released files.
+f6fb43f929c34b8a0083a2fd1b716d114c279e43d9af765f916f9090b2f4d10b  gaia-dr4-blind-rerun-2_package.tar.gz
+c48feb02169d5734210a3ffa06455974d4b8208d7942e35cc5a997ef823c5b66  package/SHA256SUMS
+213d4451355dc865aedd3b95a21965cba05b4716adc864ac0f7d691e6b9cc817  round2_truth.json
+# frozen hunt code and results used for the false-positive budget (these files are in this repository)
+a0a53387477d8519ace6d1f127aed8afb4a16390102308e2a3a913d3d1beea38  interim_vet/code/gpu_fit.py
+448059fdd41bea84ff37c0af7dd8e211c2439d71a9d63baa3b0ae2c9925d9dac  interim_vet/code/vetting.py
+6fce10c5cb4255de313bb5a15528e278fa1c2dbdb0a74175b3e0fa3596cec40b  interim_vet/final/state_final_20261214.sqlite

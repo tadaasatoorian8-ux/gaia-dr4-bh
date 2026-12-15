@@ -14,3 +14,58 @@ data/
 *.log
 docs/_src/
 __pycache__/
+
+# ---- release hygiene (added for v1.0-candidates) ----
+# bulk data: see DATA_MANIFEST.md for SHA-256 of the key artifacts
+data_cdn/
+backfill_test/
+fpb/ctrldata/
+fpb/nulldata/
+fpb/posterr_epochs/
+*.pkl
+*.parquet
+*.sqlite
+*.sqlite-*
+*.tar.gz
+*.tar.gz.part*
+*.bak*
+b1parts.sha256
+venv_vet/
+.venv*/
+interim_vet/src/
+interim_vet/targets_subset_*.csv
+interim_vet/final/targets.csv
+interim_vet/final/targets.csv.gz
+interim_vet/out/astro_*.csv
+interim_vet/out/rv_*.csv
+interim_vet/out/rvpts_*.csv
+interim_vet/out/files_*.txt
+interim_vet/out/arch5721/
+final_vet/vetted.csv
+final_vet/results.csv
+final_vet/s2test/
+# third-party paper full texts are not redistributed (see papers list in paper/references.bib)
+papers/
+# blind rerun round 2: materials withheld until the rerun is scored and revealed
+blind_rerun_2/
+fpb/bundle_reserve.json
+fpb/build_round2.py
+fpb/inject_round2.py
+fpb/make_bundle_set.py
+docs/blind_rerun_2_manifest.txt
+# credentials / sealed material (never commit)
+.env
+*.env
+*.pem
+*cookie*
+*secret*
+*sealed*
+GAIA_PASS*
+truth_table.json
+round2_truth*
+# internal ops files (webhook endpoint, agent digests)
+watch_hits.py
+interim_vet/digest_last.txt
+interim_vet/pending_hits.jsonl
+interim_vet/out/window_*.csv
+interim_vet/out/epoch_*_cands.csv

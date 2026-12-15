@@ -1,0 +1,139 @@
+{
+ "5265756559188781312": {
+  "id": {
+   "metadata": [
+    {
+     "name": "id",
+     "description": "Identifier",
+     "datatype": "CHAR",
+     "arraysize": "*",
+     "ucd": "meta.id"
+    },
+    {
+     "name": "main_id",
+     "description": "Main identifier for an object",
+     "datatype": "CHAR",
+     "arraysize": "*",
+     "ucd": "meta.id;meta.main",
+     "utype": "mango:MangoObject.identifier"
+    },
+    {
+     "name": "otype",
+     "description": "Object type",
+     "datatype": "CHAR",
+     "arraysize": "*",
+     "ucd": "src.class",
+     "utype": "mango:Label.text[CT.vocabulary=https://www.ivoa.net/rdf/uat#classification]"
+    }
+   ],
+   "data": []
+  },
+  "cone": {
+   "metadata": [
+    {
+     "name": "main_id",
+     "description": "Main identifier for an object",
+     "datatype": "CHAR",
+     "arraysize": "*",
+     "ucd": "meta.id;meta.main",
+     "utype": "mango:MangoObject.identifier"
+    },
+    {
+     "name": "otype",
+     "description": "Object type",
+     "datatype": "CHAR",
+     "arraysize": "*",
+     "ucd": "src.class",
+     "utype": "mango:Label.text[CT.vocabulary=https://www.ivoa.net/rdf/uat#classification]"
+    },
+    {
+     "name": "sp_type",
+     "description": "MK spectral type",
+     "datatype": "CHAR",
+     "arraysize": "*",
+     "ucd": "src.spType"
+    },
+    {
+     "name": "sep",
+     "datatype": "DOUBLE"
+    }
+   ],
+   "data": []
+  }
+ },
+ "466229424522231296": {
+  "id": {
+   "metadata": [
+    {
+     "name": "id",
+     "description": "Identifier",
+     "datatype": "CHAR",
+     "arraysize": "*",
+     "ucd": "meta.id"
+    },
+    {
+     "name": "main_id",
+     "description": "Main identifier for an object",
+     "datatype": "CHAR",
+     "arraysize": "*",
+     "ucd": "meta.id;meta.main",
+     "utype": "mango:MangoObject.identifier"
+    },
+    {
+     "name": "otype",
+     "description": "Object type",
+     "datatype": "CHAR",
+     "arraysize": "*",
+     "ucd": "src.class",
+     "utype": "mango:Label.text[CT.vocabulary=https://www.ivoa.net/rdf/uat#classification]"
+    }
+   ],
+   "data": [
+    [
+     "Gaia DR3 466229424522231296",
+     "HD  18352",
+     "*"
+    ]
+   ]
+  },
+  "cone": {
+   "metadata": [
+    {
+     "name": "main_id",
+     "description": "Main identifier for an object",
+     "datatype": "CHAR",
+     "arraysize": "*",
+     "ucd": "meta.id;meta.main",
+     "utype": "mango:MangoObject.identifier"
+    },
+    {
+     "name": "otype",
+     "description": "Object type",
+     "datatype": "CHAR",
+     "arraysize": "*",
+     "ucd": "src.class",
+     "utype": "mango:Label.text[CT.vocabulary=https://www.ivoa.net/rdf/uat#classification]"
+    },
+    {
+     "name": "sp_type",
+     "description": "MK spectral type",
+     "datatype": "CHAR",
+     "arraysize": "*",
+     "ucd": "src.spType"
+    },
+    {
+     "name": "sep",
+     "datatype": "DOUBLE"
+    }
+   ],
+   "data": [
+    [
+     "HD  18352",
+     "*",
+     "B1V",
+     0.052632760775098666
+    ]
+   ]
+  }
+ }
+}

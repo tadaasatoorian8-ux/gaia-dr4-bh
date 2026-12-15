@@ -1,0 +1,82 @@
+              status = ok
+     phot_g_mean_mag = 12.823288
+            parallax = 0.6993526097743628
+                  M1 = 1.6417269
+              M1_src = flame
+             evolved = False
+              stream = ms
+             M2_dark = 2.292770295583969
+                   P = 80.69770572512773
+                   e = 0.8420054310683579
+                  Tp = 174.27466897128213
+                  a0 = 0.24439342981996126
+           a0_signif = 9.608684991691025
+      dBIC_vs_single = 88.36300891785827
+       dBIC_vs_accel = 60.95786197584977
+                AMRF = 0.7798314543073439
+            A_triple = 0.5353007275565559
+               n_fov = 68.0
+                n_rv = 36.0
+              t_span = 1820.9108622845258
+         is_unclosed = False
+              pre_ok = True
+              K_pred = 75.57457047287596
+               K_obs = 12.890757149959553
+           K_obs_err = 8.676860670113932
+             K_ratio = 0.1705700352552596
+       omega_diff180 = 67.02538463994841
+              P_alt1 = 486.2124128746567
+          dchi2_alt1 = 6.91716667787972
+              P_alt2 = 25.03383607047541
+          dchi2_alt2 = 25.253414908638263
+   alias_special_any = False
+         jitter_note = False
+                  ra = 104.6236708125334
+                 dec = 20.458688001870602
+          mass_flame = 1.6417269
+     evolstage_flame = 282.64734
+        logg_gspphot = 3.8227
+          ag_gspphot = 0.1652
+                ruwe = 1.3844182
+             plx_fit = 0.6664934135666746
+            plx_corr = 0.7268997137191985
+               v_fit = False
+          v_parallax = False
+             v_alias = False
+         v_scanangle = False
+         v_eclipsing = False
+               v_lpv = False
+          v_crowding = False
+              v_edge = False
+             v_spike = False
+astro rows 74 rv rows 36
+              a0_p05 = 0.132394775846755
+              a0_p50 = 0.18723262901051568
+              a0_p95 = 0.4271036992702671
+              fM_p50 = 0.34880099389456276
+              M2_p05 = 0.9072005622890368
+              M2_p50 = 1.5175069974061892
+              M2_p95 = 6.469033485515939
+              M2_min = 0.9072005622890368
+      a0_signif_post = 2.1972656599875227
+            post_ess = 344.62804625600205
+            AMRF_p05 = 0.4173765494192019
+            v_signif = True
+            v_triple = True
+                v_rv = True
+               v_ess = False
+      posterior_done = True
+            survivor = False
+   M2_nonfinite_frac = 0.0
+      M2_gt1000_frac = 0.0
+posterior16 M2 p16/50/84: [1.063, 1.518, 3.566] P [80.33, 80.52, 80.74] e [0.566, 0.754, 0.933]
+rv n_clean 36 std 34.58328265397793 med err 8.56097375 chi2_const 104.15189781306171 dof 35 min/max -13.680333 211.97783
+K_pred 75.57457047287596
+chi2 pred orbit: [np.float64(460.4186108344865), np.float64(474.38305942788554)] omega 293.2180783111205 omega_rv 0.24346295106891902
+free K fit: K = 0.7263319282696302 chi2 104.11834543952322
+bootstrap n=300 boot_frac 0.6733333333333333 P16/50/84 [52.60657295 80.40174312 83.41087883]
+bootstrap n=100 boot_frac 0.7
+
+real	4m57.412s
+user	9m27.386s
+sys	4m51.610s
