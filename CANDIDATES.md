@@ -30,6 +30,7 @@ Columns: **Tier (R2)** is the tier from the round-2 result: A passed round 2 unc
 - Tier (round 2): A (passed round 2 unchanged). Tier after the v1.0.1 checks: A.
 - RA 126.517173, Dec -15.958133; BP-RP 0.965; G 14.507723; catalog parallax 0.6588 +- 0.0206 mas (re-vet fit 0.6932; final-DB fit 0.6292); 66 field-of-view transits over 1862.4 d.
 - Best fit P 44.241 d, e 0.514, a0 0.3476 mas, M2 10.53 Msun. Posterior P 44.22 / 44.242 / 44.264 d, e 0.395 / 0.498 / 0.604, a0 0.331 / 0.355 / 0.388 mas, M2 9.307 / 11.196 / 14.147 Msun; posterior effective sample size 10487.6.
+- harv cross-check: P 44.24 d, e 0.499, M2 8.8 / 10.4 / 12.78 Msun (p05 7.89); agree (all parameters within 0.3 sigma).
 - Independent round 2: PASS; M2 p16 / p50 / p84 9.5 / 11.66 / 15.55 Msun.
 - Mass checks: M1 1.124 Msun (flame), adopted uncertainty 10%; at M1 -/+ that, M2 (posterior a0 median) is 10.93 / 11.27 Msun. BH1-scaled M2 7.66 / 9.21 / 11.64 Msun. AMRF A = 2.012; luminous main-sequence companion fits in 0/24 and main-sequence triple in 0/24 parameter combinations.
 - RV: 31 DR4 epoch RVs, all flagged invalid; not used by the pipeline.
@@ -39,6 +40,7 @@ Columns: **Tier (R2)** is the tier from the round-2 result: A passed round 2 unc
 - Tier (round 2): A (passed round 2 unchanged). Tier after the v1.0.1 checks: A.
 - RA 268.538453, Dec -28.85766; BP-RP 1.672; G 15.507248; catalog parallax 2.0545 +- 0.0471 mas (re-vet fit 2.4352; final-DB fit 2.3836); 65 field-of-view transits over 1660.7 d.
 - Best fit P 48.328 d, e 0.517, a0 0.8795 mas, M2 3.89 Msun. Posterior P 48.288 / 48.336 / 48.389 d, e 0.294 / 0.45 / 0.627, a0 0.805 / 0.871 / 0.963 mas, M2 3.196 / 3.805 / 4.815 Msun; posterior effective sample size 11298.3.
+- harv cross-check: P 48.33 d, e 0.504, M2 3.17 / 3.87 / 5.15 Msun (p05 2.86); agree (all parameters within 0.3 sigma; largest offset e, 0.21 sigma).
 - Independent round 2: PASS; M2 p16 / p50 / p84 3.18 / 3.74 / 4.49 Msun.
 - Mass checks: M1 0.787 Msun (flame), adopted uncertainty 10%; at M1 -/+ that, M2 (posterior a0 median) is 3.71 / 3.9 Msun. BH1-scaled M2 2.63 / 3.13 / 3.96 Msun. AMRF A = 1.4919; luminous main-sequence companion fits in 0/24 and main-sequence triple in 0/24 parameter combinations.
 - RV: no epoch RVs (not tested).
@@ -48,6 +50,7 @@ Columns: **Tier (R2)** is the tier from the round-2 result: A passed round 2 unc
 - Tier (round 2): A (passed round 2 unchanged). Tier after the v1.0.1 checks: B.
 - RA 276.45433, Dec -14.919313; BP-RP 1.28; G 11.243178; catalog parallax 0.5736 +- 0.0129 mas (re-vet fit 0.6476; final-DB fit 0.5996); 85 field-of-view transits over 1819.1 d.
 - Best fit P 74.496 d, e 0.433, a0 0.1225 mas, M2 2.35 Msun. Posterior P 74.242 / 74.378 / 74.493 d, e 0.358 / 0.436 / 0.526, a0 0.117 / 0.129 / 0.144 mas, M2 2.18 / 2.5 / 2.893 Msun; posterior effective sample size 15208.5.
+- harv cross-check: P 74.96 d, e 0.265, M2 2.11 / 2.49 / 3.12 Msun (p05 1.94); marginal: M2 agrees, but period 1.5 sigma off and M2 p05 1.94.
 - Independent round 2: PASS; M2 p16 / p50 / p84 2.15 / 2.47 / 2.84 Msun.
 - Mass checks: M1 6.584 Msun (flame), adopted uncertainty 25%; at M1 -/+ that, M2 (posterior a0 median) is 2.11 / 2.86 Msun. BH1-scaled M2 1.79 / 2.06 / 2.38 Msun. AMRF A = 0.3067; luminous main-sequence companion fits in 19/24 and main-sequence triple in 24/24 parameter combinations.
 - RV: 23 valid RVs; K_obs 42.7 +- 5.9 km/s vs K_pred 28.7 km/s from the stored fit (ratio 1.49); omega_RV differs from the astrometric omega by 44 deg; orbit beats a constant by dchi2 222.6 (free omega_RV) and 180.5 with the astrometric RV curve (chi2_pred 89.8 for 22 dof); passed the RV gate.
@@ -57,6 +60,7 @@ Columns: **Tier (R2)** is the tier from the round-2 result: A passed round 2 unc
 - Tier (round 2): A (passed round 2 unchanged). Tier after the v1.0.1 checks: B.
 - RA 44.947337, Dec 61.289943; BP-RP 0.318; G 6.778732; catalog parallax 1.1649 +- 0.0124 mas (re-vet fit 1.2023; final-DB fit 1.148); 113 field-of-view transits over 1818.1 d.
 - Best fit P 116.955 d, e 0.764, a0 0.2998 mas, M2 2.93 Msun. Posterior P 116.797 / 116.957 / 117.114 d, e 0.561 / 0.713 / 0.869, a0 0.253 / 0.286 / 0.343 mas, M2 2.372 / 2.775 / 3.472 Msun; posterior effective sample size 15661.8.
+- harv cross-check: P 116.97 d, e 0.803, M2 2.47 / 2.99 / 3.78 Msun (p05 2.25); agree.
 - Independent round 2: PASS; M2 p16 / p50 / p84 2.44 / 2.89 / 3.62 Msun.
 - Mass checks: M1 9.977 Msun (flame), adopted uncertainty 25%; at M1 -/+ that, M2 (posterior a0 median) is 2.33 / 3.18 Msun. BH1-scaled M2 1.95 / 2.28 / 2.86 Msun. AMRF A = 0.2361; luminous main-sequence companion fits in 24/24 and main-sequence triple in 24/24 parameter combinations.
 - RV: 76 DR4 epoch RVs, all flagged invalid (reason 2); not used by the pipeline. Fit of the 76 flagged RVs (caveat: flagged invalid, median error 1.9 km/s): K 37.9 +- 1.2 km/s vs K_pred 30.9 (ratio 1.23), omega_RV within 9 deg of the astrometric omega, dchi2 vs constant 1032.7 (chi2 273.5 for 73 dof); free-period scan (e fixed at 0.764) peaks at 116.8 d (dchi2 1030.6; next peak 174.6 d, dchi2 588.0) vs astrometric P 116.955 d.
@@ -66,6 +70,7 @@ Columns: **Tier (R2)** is the tier from the round-2 result: A passed round 2 unc
 - Tier (round 2): B (rejected in round 2 on posterior a0 sigma (3.40 < 5)). Tier after the v1.0.1 checks: B.
 - RA 256.670782, Dec -36.077923; BP-RP 0.53; G 7.298662; catalog parallax 0.8883 +- 0.0168 mas (re-vet fit 0.9231; final-DB fit 0.8676); 69 field-of-view transits over 1826.8 d.
 - Best fit P 84.239 d, e 0.822, a0 0.3023 mas, M2 7.43 Msun. Posterior P 84.22 / 84.24 / 84.26 d, e 0.786 / 0.838 / 0.899, a0 0.283 / 0.327 / 0.404 mas, M2 6.777 / 8.231 / 10.942 Msun; posterior effective sample size 3916.1.
+- harv cross-check: P 84.25 d, e 0.721, M2 5.25 / 6.42 / 8.13 Msun (p05 4.75); agree within 1 sigma; harv M2 lower (6.42 vs 8.23).
 - Independent round 2: REJECT posterior a0 sigma 3.40; M2 p16 / p50 / p84 6.93 / - / - Msun.
 - Mass checks: M1 17.486 Msun (gspphot), adopted uncertainty 25%; at M1 -/+ that, M2 (posterior a0 median) is 6.96 / 9.33 Msun. BH1-scaled M2 5.58 / 6.77 / 9.0 Msun. AMRF A = 0.3629; luminous main-sequence companion fits in 5/24 and main-sequence triple in 20/24 parameter combinations.
 - RV: 42 valid RVs; K_obs 62.7 +- 4.5 km/s vs K_pred 40.8 km/s from the stored fit (ratio 1.53); omega_RV differs from the astrometric omega by 62 deg; orbit beats a constant by dchi2 1833.0 (free omega_RV) and 786.0 with the astrometric RV curve (chi2_pred 1225.7 for 41 dof); passed the RV gate.
@@ -75,6 +80,7 @@ Columns: **Tier (R2)** is the tier from the round-2 result: A passed round 2 unc
 - Tier (round 2): B (passed round 2 only after a post-hoc sampler swap; visual multiple (companion at 2.8 arcsec)). Tier after the v1.0.1 checks: B.
 - RA 213.75665, Dec -61.706793; BP-RP 0.342; G 6.775284; catalog parallax 0.5469 +- 0.0093 mas (re-vet fit 0.6166; final-DB fit 0.5591); 177 field-of-view transits over 1869.2 d.
 - Best fit P 217.501 d, e 0.839, a0 0.2021 mas, M2 4.99 Msun. Posterior P 217.287 / 217.502 / 217.754 d, e 0.815 / 0.841 / 0.874, a0 0.185 / 0.205 / 0.23 mas, M2 4.433 / 5.081 / 5.871 Msun; posterior effective sample size 1044.8.
+- harv cross-check: P 221.8 d, e 0.407, M2 2.97 / 3.34 / 3.75 Msun (p05 2.74); disagree: harv P 221.8 d, e 0.41, M2 3.34 vs ours 217.5, 0.84, 5.08.
 - Independent round 2: PASS after sampler swap; M2 p16 / p50 / p84 4.48 / 5.13 / 5.95 Msun.
 - Mass checks: M1 30.34 Msun (gspphot), adopted uncertainty 25%; at M1 -/+ that, M2 (posterior a0 median) is 4.23 / 5.83 Msun. BH1-scaled M2 3.65 / 4.18 / 4.83 Msun. AMRF A = 0.1506; luminous main-sequence companion fits in 24/24 and main-sequence triple in 24/24 parameter combinations.
 - RV: 87 valid RVs; K_obs 40.9 +- 4.6 km/s vs K_pred 29.9 km/s from the stored fit (ratio 1.37); omega_RV differs from the astrometric omega by 22 deg; orbit beats a constant by dchi2 1340.8 (free omega_RV) and 1150.6 with the astrometric RV curve (chi2_pred 1419.7 for 86 dof); passed the RV gate.
@@ -84,6 +90,7 @@ Columns: **Tier (R2)** is the tier from the round-2 result: A passed round 2 unc
 - Tier (round 2): demoted (rejected in round 2 on mass (independent M2 p16 1.13 Msun); likely neutron star or white dwarf if dark). Tier after the v1.0.1 checks: demoted.
 - RA 67.642044, Dec 63.150123; BP-RP 1.729; G 14.001707; catalog parallax 0.8613 +- 0.0146 mas (re-vet fit 0.9204; final-DB fit 0.8591); 104 field-of-view transits over 1742.2 d.
 - Best fit P 132.77 d, e 0.676, a0 0.277 mas, M2 1.26 Msun. Posterior P 131.452 / 131.548 / 131.635 d, e 0.93 / 0.95 / 0.964, a0 0.443 / 0.532 / 0.638 mas, M2 2.591 / 3.566 / 4.984 Msun; posterior effective sample size 543.8.
+- harv cross-check: P 133.27 d, e 0.355, M2 0.89 / 1.01 / 1.15 Msun (p05 0.81); disagree: harv M2 1.01, supporting demotion.
 - Independent round 2: REJECT mass gate; M2 p16 / p50 / p84 1.13 / - / - Msun.
 - Mass checks: M1 1.859 Msun (flame), adopted uncertainty 10%; at M1 -/+ that, M2 (posterior a0 median) is 3.31 / 3.6 Msun. BH1-scaled M2 2.13 / 2.93 / 4.1 Msun. AMRF A = 0.9229; luminous main-sequence companion fits in 0/24 and main-sequence triple in 6/24 parameter combinations.
 - RV: 46 valid RVs; K_obs 36.8 +- 16.9 km/s vs K_pred 30.3 km/s from the stored fit (ratio 1.21); omega_RV differs from the astrometric omega by 10 deg; orbit beats a constant by dchi2 67.7 (free omega_RV) and 63.6 with the astrometric RV curve (chi2_pred 690.2 for 45 dof); passed the RV gate.
@@ -93,6 +100,7 @@ Columns: **Tier (R2)** is the tier from the round-2 result: A passed round 2 unc
 - Tier (round 2): B (rejected in round 2 on bootstrap (0.78 < 0.80)). Tier after the v1.0.1 checks: B.
 - RA 259.17329, Dec -43.789279; BP-RP 1.401; G 15.98199; catalog parallax 1.0681 +- 0.0477 mas (re-vet fit 1.1239; final-DB fit 1.0698); 51 field-of-view transits over 1690.0 d.
 - Best fit P 143.921 d, e 0.615, a0 0.7954 mas, M2 3.57 Msun. Posterior P 143.113 / 143.743 / 144.358 d, e 0.348 / 0.548 / 0.759, a0 0.756 / 0.826 / 0.91 mas, M2 3.014 / 3.772 / 4.967 Msun; posterior effective sample size 15216.6.
+- harv cross-check: P 143.81 d, e 0.638, M2 2.99 / 3.8 / 5.49 Msun (p05 2.64); agree.
 - Independent round 2: REJECT bootstrap 0.78; M2 p16 / p50 / p84 3.1 / - / - Msun.
 - Mass checks: M1 0.891 Msun (flame), adopted uncertainty 10%; at M1 -/+ that, M2 (posterior a0 median) is 3.76 / 3.97 Msun. BH1-scaled M2 2.48 / 3.1 / 4.09 Msun. AMRF A = 1.421; luminous main-sequence companion fits in 0/24 and main-sequence triple in 0/24 parameter combinations.
 - RV: 1 DR4 epoch RV, flagged invalid (reason 2048); not used by the pipeline.
@@ -102,6 +110,7 @@ Columns: **Tier (R2)** is the tier from the round-2 result: A passed round 2 unc
 - Tier (round 2): demoted (rejected in round 2 on mass (independent M2 p16 1.04 Msun); likely neutron star or white dwarf if dark). Tier after the v1.0.1 checks: demoted.
 - RA 99.196018, Dec -0.401287; BP-RP 0.713; G 11.332413; catalog parallax 0.5238 +- 0.0121 mas (re-vet fit 0.5847; final-DB fit 0.5239); 118 field-of-view transits over 1734.7 d.
 - Best fit P 315.15 d, e 0.666, a0 0.2052 mas, M2 1.14 Msun. Posterior P 313.951 / 315.768 / 317.53 d, e 0.958 / 0.966 / 0.969, a0 0.362 / 0.44 / 0.517 mas, M2 2.419 / 3.199 / 4.094 Msun; posterior effective sample size 258.1.
+- harv cross-check: P 316.26 d, e 0.784, M2 1.0 / 1.29 / 1.77 Msun (p05 0.85); period agrees; harv M2 1.29, supporting demotion.
 - Independent round 2: REJECT mass gate; M2 p16 / p50 / p84 1.04 / - / - Msun.
 - Mass checks: M1 3.884 Msun (flame), adopted uncertainty 25%; at M1 -/+ that, M2 (posterior a0 median) is 2.59 / 3.39 Msun. BH1-scaled M2 1.99 / 2.63 / 3.37 Msun. AMRF A = 0.5282; luminous main-sequence companion fits in 7/24 and main-sequence triple in 18/24 parameter combinations.
 - RV: 67 valid RVs; K_obs 28.8 +- 9.0 km/s vs K_pred 16.9 km/s from the stored fit (ratio 1.70); omega_RV differs from the astrometric omega by 15 deg; orbit beats a constant by dchi2 44.8 (free omega_RV) and 36.7 with the astrometric RV curve (chi2_pred 254.1 for 66 dof); passed the RV gate.
@@ -113,6 +122,7 @@ Columns: **Tier (R2)** is the tier from the round-2 result: A passed round 2 unc
 - 4104189869561306752 and 466229424522231296 passed round 2 but have B-type primaries for which a fainter main-sequence B or late-B companion reproduces the photocentre orbit, and their BH1-scaled M2 p16 falls below 2 Msun. They are tier B now. For HD 18352 the flagged-invalid RVs independently show an orbit at the astrometric period.
 - HD 124314 (5854501021078538496) is a known multiple O-star system and not novel. HD 154385 (5977135497163587712) has an RV curve whose shape does not match the astrometric orbit well.
 - 475814314053968768 and 3119591397430544512 are demoted: best-fit and independent masses are near 1 Msun.
+- **Independent fitter cross-check (harv 0.2.0, astrometry only; [docs/independent_fitter_xcheck.md](docs/independent_fitter_xcheck.md), outputs in [docs/xcheck_harv/](docs/xcheck_harv/)).** Controls: the Gaia BH1 period is recovered and its mass is about 8% above the published 9.6 Msun (10.41 Msun; same direction as our pipeline), and Gaia BH3 is recovered. The two tier-A stars agree with harv: 5721956474857982080 within 0.3 sigma (harv M2 8.80 / 10.40 / 12.78 Msun) and 4056610153216979328 within 0.2 sigma (3.17 / 3.87 / 5.15 Msun; its largest offset is e at 0.21 sigma). 4104189869561306752 is marginal (harv M2 p05 1.94 Msun, period 1.5 sigma off). 5854501021078538496 disagrees: harv finds P 221.8 d, e 0.41, M2 3.34 Msun, against our 217.5 d, 0.84, 5.08 Msun; it stays tier B but is weakened. For 475814314053968768 and 3119591397430544512 harv gives M2 1.01 and 1.29 Msun, supporting their demotion. HD 18352, 5953500012917549824 and 5977135497163587712 agree. Limitations: harv used the same binned input data and the same parallax-bias and error-inflation conventions, so shared systematics there would not show; astrometry only; one eccentricity prior; later serial runs trimmed the BFGS refinement (the tier-A stars were fitted before the trim). Harv masses are in the CSV columns M2_harv_*.
 - RV amplitude ratios K_obs/K_pred are 1.21 to 1.70 for all five stars with valid RVs. A ratio above 1 is what a luminous companion diluting the photocentre orbit produces; errors in sin i, parallax or e also produce it.
 - The v1.0.0 "K ratio" column was the amplitude with the RV-curve shape fixed to the astrometric orbit, over K_pred computed with the re-vet parallax (the RV gate of interim_vet/revet2.py). Those values (kept in the CSV column rv_gate_K_ratio_v100) differ from K_obs/K_pred of the stored fits; for HD 154385 they are 0.67 and 1.53. All stars pass the 0.6 to 2.0 gate under either definition.
 - Checked for novelty: Gaia DR3/DR4 NSS tables, the DR4 black-hole list and SIMBAD (first six stars), and an arXiv and Zenodo literature check (all nine, December 2026) that found none of the nine in a published black-hole or dark-companion list. X-ray and radio catalogues were not searched systematically.

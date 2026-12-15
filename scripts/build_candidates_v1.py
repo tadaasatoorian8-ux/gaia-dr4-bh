@@ -9,6 +9,7 @@ Sources (all in this repo unless noted):
   docs/v101_checks/rv_audit.json   (scripts/v101_rv_audit.py) RV quantities recomputed from the stored fit and the epoch RVs
   docs/v101_checks/amrf_bias.json  (scripts/v101_amrf_bias.py) luminous-companion triage, primary-mass and BH1 bias checks
   docs/blind_rerun_2_results.md    independent (round-2) verdicts and M2 quantiles
+  docs/xcheck_harv/results_all.json  harv independent-fitter cross-check (parallax-bias corrected), report docs/independent_fitter_xcheck.md
 Every overlapping quantity is cross-checked; the script stops on a mismatch."""
 import json, sys, csv, sqlite3, math
 import pandas as pd
@@ -24,6 +25,7 @@ assert set(T) == set(IDS), set(IDS) - set(T)
 DB = sqlite3.connect("file:interim_vet/final/state_final_20261214.sqlite?mode=ro", uri=True); DB.row_factory = sqlite3.Row
 RVA = json.load(open("docs/v101_checks/rv_audit.json"))
 AMRF = json.load(open("docs/v101_checks/amrf_bias.json"))["stars"]
+HARV = {x["name"]: x for x in json.load(open("docs/xcheck_harv/results_all.json"))}
 
 # round-2 tiers (docs/blind_rerun_2_results.md)
 TIER = {"5721956474857982080": "A", "4056610153216979328": "A", "4104189869561306752": "A", "466229424522231296": "A",
@@ -63,6 +65,13 @@ NOTES = {
  "5953500012917549824": ("Faint (G 16.0) dwarf primary, M1 0.89 Msun; a 3 Msun main-sequence companion would be far brighter than the primary, and the AMRF check excludes a luminous main-sequence companion or triple in all 24 parameter combinations. Bootstrap exactly 80.0% (threshold; round 2 got 0.78), RUWE 1.48, no valid RVs (1 DR4 epoch RV, flagged invalid), P 143.9 d is 1.5% from 0.4 yr. Three DR4 neighbours of similar brightness at 2.21 (dG -0.32), 2.46 and 2.96 arcsec, outside the Gaia window; a PSF-wing blend model does not reproduce the orbit (dchi2 of the orbit 479 with blend terms).", "not checked in SIMBAD (Stage 3 star)"),
  "3119591397430544512": ("Demoted. M2 (2.4-4.1 Msun posterior) is below the primary's 3.9 Msun. Posterior e (median 0.97, ESS 258) differs strongly from the best-fit e (0.67); the M2 interval comes from that high-e posterior. The best-fit orbit gives M2 about 1.14 Msun and the independent round-2 run gives M2 p16 1.04 Msun: if dark, more likely a neutron star or white dwarf. AMRF check: at the best fit a 1.17 Msun main-sequence companion reproduces the orbit, so a luminous companion is not excluded. Needs a spectrum.", "not checked in SIMBAD (Stage 3 star)"),
 }
+HARV_NOTE = {
+ "5721956474857982080": "agree (all parameters within 0.3 sigma)", "4056610153216979328": "agree (all parameters within 0.3 sigma; largest offset e, 0.21 sigma)",
+ "4104189869561306752": "marginal: M2 agrees, but period 1.5 sigma off and M2 p05 1.94", "466229424522231296": "agree",
+ "5977135497163587712": "agree within 1 sigma; harv M2 lower (6.42 vs 8.23)",
+ "5854501021078538496": "disagree: harv P 221.8 d, e 0.41, M2 3.34 vs ours 217.5, 0.84, 5.08",
+ "475814314053968768": "disagree: harv M2 1.01, supporting demotion", "5953500012917549824": "agree",
+ "3119591397430544512": "period agrees; harv M2 1.29, supporting demotion"}
 rows = []
 for sid in IDS:
     j = json.load(open(f"interim_vet/out3/revet_{sid}.json"))
@@ -112,6 +121,9 @@ for sid in IDS:
         a0_post_p16_mas=j["a0post"][0], a0_post_p50_mas=j["a0post"][1], a0_post_p84_mas=j["a0post"][2], a0_sigma_post=j["a0_signif_post"],
         M2_bestfit_Msun=round(float(j["M2_dark_pt"]), 2), M2_p16_Msun=M2[0], M2_p50_Msun=M2[1], M2_p84_Msun=M2[2], posterior_ess=round(j["ess"], 1),
         M2_indep_p16_Msun=ip[0], M2_indep_p50_Msun=ip[1], M2_indep_p84_Msun=ip[2], round2_verdict=ip[3],
+        M2_harv_p16_Msun=round(HARV[sid]["M2"][0], 2), M2_harv_p50_Msun=round(HARV[sid]["M2"][1], 2), M2_harv_p84_Msun=round(HARV[sid]["M2"][2], 2),
+        M2_harv_p05_Msun=round(HARV[sid]["M2_p05"], 2), harv_P_p50_d=round(HARV[sid]["P"][1], 2), harv_e_p50=round(HARV[sid]["e"][1], 3),
+        harv_agreement=HARV_NOTE[sid],
         M2_bh1scaled_p16_Msun=bh1[0], M2_bh1scaled_p50_Msun=bh1[1], M2_bh1scaled_p84_Msun=bh1[2],
         M2_at_M1_minus_sigma_Msun=am["M2_at_M1_minus_plus_sigma"][0], M2_at_M1_plus_sigma_Msun=am["M2_at_M1_minus_plus_sigma"][1],
         amrf_A=am["AMRF_A"], luminous_MS_companion_fits=f"{am['n_combinations_explained']['single_MS']}/{am['n_combinations']}", luminous_MS_triple_fits=f"{am['n_combinations_explained']['triple_MS']}/{am['n_combinations']}",
