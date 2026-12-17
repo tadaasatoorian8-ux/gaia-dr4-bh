@@ -1,4 +1,4 @@
-\begin{thebibliography}{13}
+\begin{thebibliography}{17}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -20,6 +20,13 @@ F.~Arenou, P.~Panuzzo, N.~Leclerc, J.-L. Halbwachs, S.~Faes, W.~Roux,
   R.~Geyer, et~al.
 \newblock {Gaia} {DR4}: Astrometric binary processing.
 \newblock arXiv:2612.04623, 2026.
+
+\bibitem[Asatoorian(2026)]{zenodo101}
+Tada Asatoorian.
+\newblock {Gaia} {DR4} acceleration-only dark-companion search: candidate list
+  v1 (version 1.0.1).
+\newblock Zenodo, 2026.
+\newblock doi:10.5281/zenodo.25225349.
 
 \bibitem[Barr et~al.(2024)Barr, Dutta, Freire, Cadelano, Gautam, Kramer,
   Pallanca, Ransom, Ridolfi, Stappers, et~al.]{barr2024}
@@ -61,6 +68,18 @@ Kareem El-Badry, Hans-Walter Rix, Yvette Cendes, Antonio~C. Rodriguez, Charlie
 \newblock \doi{10.1093/mnras/stad799}.
 \newblock arXiv:2302.07880.
 
+\bibitem[El-Badry et~al.(2026)El-Badry, Latham, Rix, Bieryla, Buchhave, Shahaf,
+  Mazeh, M{\"u}ller-Horn, Nagarajan, Yamaguchi, Lam, Rowan, Simon, Lu, and
+  Isaacson]{elbadry2026fu}
+Kareem El-Badry, David~W. Latham, Hans-Walter Rix, Allyson Bieryla, Lars~A.
+  Buchhave, Sahar Shahaf, Tsevi Mazeh, Johanna M{\"u}ller-Horn, Pranav
+  Nagarajan, Natsuko Yamaguchi, Casey~Y. Lam, Dominick Rowan, Joshua~D. Simon,
+  Jessica~R. Lu, and Howard Isaacson.
+\newblock Spectroscopic follow-up of compact object binary candidates from
+  {Gaia} {DR3}: White dwarfs, neutron stars, black holes, and the parallax
+  zeropoint.
+\newblock arXiv:2608.06453, 2026.
+
 \bibitem[Farr et~al.(2011)Farr, Sravan, Cantrell, Kreidberg, Bailyn, Mandel,
   and Kalogera]{farr2011}
 Will~M. Farr, Niharika Sravan, Andrew Cantrell, Laura Kreidberg, Charles~D.
@@ -92,6 +111,12 @@ Feryal {\"O}zel, Dimitrios Psaltis, Ramesh Narayan, and Jeffrey~E. McClintock.
 \newblock \doi{10.1088/0004-637X/725/2/1918}.
 \newblock arXiv:1006.2834.
 
+\bibitem[Price-Whelan(2026)]{harv}
+Adrian~M. Price-Whelan.
+\newblock harv: Fast orbit sampling for binary stars, exoplanets, and compact
+  object companions with radial velocities and {Gaia} epoch astrometry.
+\newblock arXiv:2611.35085, 2026.
+
 \bibitem[Shahaf et~al.(2019)Shahaf, Mazeh, Faigler, and Holl]{shahaf2019}
 S.~Shahaf, T.~Mazeh, S.~Faigler, and B.~Holl.
 \newblock Triage of astrometric binaries -- how to find triple systems and
@@ -99,6 +124,16 @@ S.~Shahaf, T.~Mazeh, S.~Faigler, and B.~Holl.
 \newblock \emph{Monthly Notices of the Royal Astronomical Society},
   487:\penalty0 5610, 2019.
 \newblock arXiv:1905.08542.
+
+\bibitem[Shahaf et~al.(2023)Shahaf, Bashi, Mazeh, Faigler, Arenou, El-Badry,
+  and Rix]{shahaf2023}
+S.~Shahaf, D.~Bashi, T.~Mazeh, S.~Faigler, F.~Arenou, K.~El-Badry, and H.-W.
+  Rix.
+\newblock Triage of the {Gaia} {DR3} astrometric orbits -- {I}. a sample of
+  binaries with probable compact companions.
+\newblock \emph{Monthly Notices of the Royal Astronomical Society},
+  518:\penalty0 2991--3003, 2023.
+\newblock arXiv:2209.00828.
 
 \bibitem[Shahaf et~al.(2026)Shahaf, Hallakoun, Binnenfeld, M{\"u}ller-Horn,
   Rix, Mazeh, Yamaguchi, and El-Badry]{shahaf2026}
